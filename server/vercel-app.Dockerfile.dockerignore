@@ -1,0 +1,15 @@
+*
+!care
+!plugs/*/backend/src
+!server/plugs.env
+!server/vercel-app.sh
+!server/vercel_settings.py
+**/.git
+**/__pycache__
+**/tests
+**/*.env
+!server/plugs.env
+care/docker
+care/data/dummy
+care/jwks.b64.txt
+care/staticfiles

@@ -1,11 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "server/vercel-screens.sh install",
-  "buildCommand": "server/vercel-screens.sh build",
-  "outputDirectory": "server/vercel-www",
+  "regions": ["sin1"],
+  "services": {
+    "screens": {
+      "root": ".",
+      "installCommand": "server/vercel-screens.sh install",
+      "buildCommand": "server/vercel-screens.sh build",
+      "outputDirectory": "server/vercel-www",
+      "rewrites": [
+        { "source": "/((?!apps/|locale/|assets/|\\.well-known/).*)", "destination": "/index.html" }
+      ]
+    },
+    "app": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "server/vercel-app.Dockerfile"
+    }
+  },
   "rewrites": [
-    { "source": "/((?!api/|apps/|locale/|assets/|staticfiles/|\\.well-known/).*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": { "service": "app" } },
+    { "source": "/staticfiles/(.*)", "destination": { "service": "app" } },
+    { "source": "/.well-known/jwks.json", "destination": { "service": "app" } },
+    { "source": "/(.*)", "destination": { "service": "screens" } }
   ],
   "headers": [
     {
