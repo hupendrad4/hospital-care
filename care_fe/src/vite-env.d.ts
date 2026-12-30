@@ -10,6 +10,9 @@ interface ImportMetaEnv {
   readonly REACT_CARE_API_URL?: string;
   readonly REACT_CARE_URL_MAP?: string;
   readonly REACT_MAIN_LOGO?: string;
+  readonly REACT_HOSPITAL_NAME?: string;
+  readonly REACT_HOSPITAL_KIND?: string;
+  readonly REACT_HOSPITAL_CITY?: string;
   readonly REACT_STATE_LOGO?: string;
   readonly REACT_CUSTOM_LOGO?: string;
   readonly REACT_CUSTOM_LOGO_ALT?: string;

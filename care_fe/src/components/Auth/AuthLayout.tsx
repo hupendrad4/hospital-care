@@ -1,5 +1,4 @@
 import careConfig from "@careConfig";
-import { Link } from "@tanstack/react-router";
 import { Globe } from "lucide-react";
 import { ReactNode, useEffect, useId } from "react";
 import { useTranslation } from "react-i18next";
@@ -28,7 +27,7 @@ const availableLocales = keysOf(LANGUAGES).filter((locale) =>
 // source counts as the instance's own logo. When set, it replaces the Care
 // logotype at the top (upstream is credited on /licenses); instance
 // logos are often square emblems, so they get more height than the wordmark.
-const { mainLogo } = careConfig;
+const { hospital, mainLogo } = careConfig;
 const hasInstanceLogo = [mainLogo?.dark, mainLogo?.light].some(
   (source) => source && source !== "/images/care_logo.svg",
 );
@@ -36,12 +35,12 @@ const brandLogo = hasInstanceLogo
   ? {
       onLight: mainLogo?.dark ?? mainLogo?.light,
       onDark: mainLogo?.light ?? mainLogo?.dark,
-      className: "h-16 w-auto max-w-56 object-contain",
+      className: "h-16 w-auto md:h-20 max-w-56 shrink-0 object-contain",
     }
   : {
       onLight: "/images/care_logo_on_light.svg",
       onDark: "/images/care_logo_on_dark.svg",
-      className: "h-auto w-28",
+      className: "h-auto w-36",
     };
 
 const deploymentLogos = [careConfig.stateLogo, careConfig.customLogo].filter(
@@ -72,37 +71,24 @@ function LanguageSelect() {
   };
 
   return (
-    <section
-      aria-labelledby={labelId}
-      className="relative z-10 flex w-full max-w-sm items-center justify-center gap-3 rounded-xl p-2 md:max-w-none"
-    >
-      <div
-        id={labelId}
-        className="flex shrink-0 items-center gap-1.5 text-sm font-normal text-muted-foreground"
-      >
-        <Globe aria-hidden="true" className="size-4" strokeWidth={1.5} />
+    <div className="w-36 shrink-0">
+      <span id={labelId} className="sr-only">
         {t("language")}
-      </div>
-      <Separator
-        orientation="vertical"
-        aria-hidden="true"
-        className="h-8 shrink-0 data-vertical:self-center"
-      />
-      <div className="min-w-0 flex-1 md:w-48 md:flex-none">
-        <Select value={current} onValueChange={changeLanguage}>
-          <SelectTrigger aria-labelledby={labelId} className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false}>
-            {availableLocales.map((locale) => (
-              <SelectItem key={locale} value={locale} lang={locale}>
-                {LANGUAGES[locale]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-    </section>
+      </span>
+      <Select value={current} onValueChange={changeLanguage}>
+        <SelectTrigger aria-labelledby={labelId} className="w-full">
+          <Globe aria-hidden="true" className="size-4" strokeWidth={1.5} />
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent alignItemWithTrigger={false}>
+          {availableLocales.map((locale) => (
+            <SelectItem key={locale} value={locale} lang={locale}>
+              {LANGUAGES[locale]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }
 
@@ -116,60 +102,73 @@ export function AuthLayout({ children }: { children: ReactNode }) {
   const customDescriptionHtml = __CUSTOM_DESCRIPTION_HTML__;
 
   return (
-    <div className="flex min-h-svh bg-background md:h-dvh md:min-h-0 md:overflow-hidden">
-      <main className="relative flex min-h-0 min-w-0 flex-1 flex-col items-center gap-4 p-4 md:overflow-x-hidden md:overflow-y-auto md:px-8 md:pt-12 md:pb-6">
-        {/* min-h reserves the staff-form height so shorter cards keep the same top edge */}
-        <div className="relative z-10 flex w-full max-w-xl flex-col items-center gap-2 md:my-auto md:min-h-155">
-          <div className="flex w-full max-w-sm flex-col gap-4">
-            <div className="flex items-center justify-center gap-4">
-              {deploymentLogos.map((logo, index) => (
-                <div key={index} className="flex items-center">
-                  <img
-                    src={logo?.dark ?? logo?.light}
-                    alt={t("state_logo")}
-                    className="h-10 w-auto dark:hidden"
-                  />
-                  <img
-                    src={logo?.light ?? logo?.dark}
-                    alt={t("state_logo")}
-                    className="hidden h-10 w-auto dark:block"
-                  />
-                </div>
-              ))}
-              {deploymentLogos.length > 0 && (
-                <Separator
-                  orientation="vertical"
-                  aria-hidden="true"
-                  className="h-8"
+    <div className="flex min-h-svh flex-col bg-background lg:h-dvh lg:min-h-0 lg:flex-row lg:overflow-hidden">
+      <main className="relative flex min-w-0 flex-1 flex-col items-center gap-4 p-5 lg:min-h-0 lg:overflow-x-hidden lg:overflow-y-auto lg:px-10 lg:py-5">
+        <div className="flex w-full max-w-md flex-1 flex-col gap-4">
+          <div className="flex min-w-0 items-center gap-4">
+            {deploymentLogos.map((logo, index) => (
+              <div key={index} className="flex items-center">
+                <img
+                  src={logo?.dark ?? logo?.light}
+                  alt={t("state_logo")}
+                  className="h-10 w-auto dark:hidden"
                 />
-              )}
-              <img
-                src={brandLogo.onLight}
-                alt={t("care")}
-                className={cn(brandLogo.className, "dark:hidden")}
+                <img
+                  src={logo?.light ?? logo?.dark}
+                  alt={t("state_logo")}
+                  className="hidden h-10 w-auto dark:block"
+                />
+              </div>
+            ))}
+            {deploymentLogos.length > 0 && (
+              <Separator
+                orientation="vertical"
+                aria-hidden="true"
+                className="h-8"
               />
-              <img
-                src={brandLogo.onDark}
-                alt={t("care")}
-                className={cn(brandLogo.className, "hidden dark:block")}
-              />
-            </div>
-            {children}
+            )}
+            <img
+              src={brandLogo.onLight}
+              alt={hospital.name ? "" : t("care")}
+              className={cn(brandLogo.className, "dark:hidden")}
+            />
+            <img
+              src={brandLogo.onDark}
+              alt={hospital.name ? "" : t("care")}
+              className={cn(brandLogo.className, "hidden dark:block")}
+            />
+            {hospital.name && (
+              <p className="min-w-0 [font-family:var(--font-heading)]">
+                <span
+                  className={cn(
+                    "block font-bold text-balance text-primary",
+                    hospital.name.length > 16
+                      ? "text-xl leading-7 md:text-2xl md:leading-8"
+                      : "text-3xl leading-9 tracking-tight md:text-4xl md:leading-11",
+                  )}
+                >
+                  {hospital.name}
+                </span>
+                {hospital.kind && (
+                  <span className="block text-lg leading-6 font-semibold">
+                    {hospital.kind}
+                  </span>
+                )}
+                {hospital.city && (
+                  <span className="block text-base text-muted-foreground">
+                    {hospital.city}
+                  </span>
+                )}
+              </p>
+            )}
           </div>
-          <LanguageSelect />
+          <div className="w-full lg:my-auto">{children}</div>
         </div>
-        <footer className="relative z-10 mt-auto flex w-full max-w-2xl flex-col items-center gap-2 py-2 text-center text-sm leading-6 text-muted-foreground md:mt-0">
+        <footer className="z-10 bg-background py-2 lg:sticky lg:bottom-0 flex w-full max-w-md flex-col items-center gap-2 text-center text-sm leading-6 text-muted-foreground">
           {customDescriptionHtml && (
             <div dangerouslySetInnerHTML={{ __html: customDescriptionHtml }} />
           )}
-          <Link
-            to="/licenses"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs underline underline-offset-4 hover:text-foreground"
-          >
-            {t("third_party_software_licenses")}
-          </Link>
+          <LanguageSelect />
         </footer>
       </main>
       <AuthPanel />

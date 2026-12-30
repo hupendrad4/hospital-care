@@ -49,7 +49,7 @@ for f in Facility.objects.filter(name__startswith='OHC '): f.name=f.name.replace
     (cd care_fe && REACT_CARE_API_URL=$a REACT_PUBLIC_URL=$a REACT_APP_COVER_IMAGE=$a/images/icons/pwa-512x512.png REACT_ENABLED_APPS= REACT_SBOM_BASE_URL=$a/sbom NODE_OPTIONS=--max-old-space-size=4096 NODE_ENV=production sh -c 'npm run -s build:meta && npx vite build --outDir ../local/nashik-www --emptyOutDir' > ../local/nashik-build.log 2>&1) || { tail -20 local/nashik-build.log; exit 1; }
     apps=$(sed -n 's/^REACT_ENABLED_APPS="\(.*\)"/\1/p' care_fe/.env.local)
     cat > local/nashik-www/runtime-env.js <<X
-window.__CARE_RUNTIME_ENV__ = {REACT_CARE_API_URL:"http://localhost:9030",REACT_PUBLIC_URL:"http://localhost:4200",REACT_APP_TITLE:"Hospital Manager",REACT_ENABLED_APPS:"$apps",REACT_SBOM_BASE_URL:"http://localhost:4200/sbom",REACT_APP_COVER_IMAGE:"http://localhost:4200/images/icons/pwa-512x512.png",REACT_ENABLE_MINIMAL_PATIENT_REGISTRATION:"true",REACT_AUTO_REFRESH_BY_DEFAULT:"true"};
+window.__CARE_RUNTIME_ENV__ = {REACT_CARE_API_URL:"http://localhost:9030",REACT_PUBLIC_URL:"http://localhost:4200",REACT_APP_TITLE:"Hospital Manager",REACT_HOSPITAL_NAME:"Arunatara",REACT_HOSPITAL_KIND:"Multispeciality Hospital",REACT_HOSPITAL_CITY:"Hyderabad",REACT_MAIN_LOGO:JSON.stringify({light:location.origin+"/images/hospitals/arunatara.svg",dark:location.origin+"/images/hospitals/arunatara.svg"}),REACT_ENABLED_APPS:"$apps",REACT_SBOM_BASE_URL:"http://localhost:4200/sbom",REACT_APP_COVER_IMAGE:"http://localhost:4200/images/icons/pwa-512x512.png",REACT_ENABLE_MINIMAL_PATIENT_REGISTRATION:"true",REACT_AUTO_REFRESH_BY_DEFAULT:"true"};
 X
     ;;
   start)

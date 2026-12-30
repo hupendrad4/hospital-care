@@ -13,12 +13,14 @@ function PasswordInput({
   className,
   ref,
   disabled,
+  icon,
   ...props
-}: React.ComponentProps<"input">) {
+}: React.ComponentProps<"input"> & { icon?: React.ReactNode }) {
   const { t } = useTranslation();
   const [showPassword, setShowPassword] = React.useState(false);
   return (
     <InputGroup>
+      {icon && <InputGroupAddon>{icon}</InputGroupAddon>}
       <InputGroupInput
         type={showPassword ? "text" : "password"}
         className={className}

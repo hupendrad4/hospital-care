@@ -15,6 +15,10 @@ setup() {
   local host=${1:-} files=${2:-} mail=${3:-}
   [ -n "$host" ] || read -rp "Web address of the hospital app (such as app.myhospital.in): " host
   [ -n "$files" ] || read -rp "Second address for documents [files.$host]: " files; files=${files:-files.$host}
+  local name=${HOSPITAL_NAME:-} city=${HOSPITAL_CITY:-}
+  [ -n "$name" ] || read -rp "Name of the hospital, shown on the sign-in page: " name
+  [ -n "$city" ] || read -rp "City: " city
+  name=$(printf %s "$name" | tr -d '"$#\\'); city=$(printf %s "$city" | tr -d '"$#\\')
   local https=${HTTPS_PORT:-443} port="" tls="" global=""
   [ "$https" = 443 ] || port=":$https"
   if [ -n "${PRIVATE_CERTIFICATE:-}" ]; then tls="tls internal"
@@ -55,6 +59,8 @@ ADMIN_PATH=$admin
 CADDY_TLS=$tls
 CADDY_GLOBAL=$global
 REACT_CARE_API_URL=https://$host$port
+REACT_HOSPITAL_NAME=$name
+REACT_HOSPITAL_CITY=$city
 REACT_ENABLED_APPS=$(cat www-apps.txt)
 REACT_RECAPTCHA_SITE_KEY=
 REACT_APP_STORE_API_URL=

@@ -8593,5 +8593,9 @@
 "Small hospital": 8592,
 "Big hospital": 8593,
 "This patient is a man, but {{ward}} is for women. Check before you go on.": 8594,
-"This patient is a woman, but {{ward}} is for men. Check before you go on.": 8595
+"This patient is a woman, but {{ward}} is for men. Check before you go on.": 8595,
+"Can't sign in? Ask the person who manages staff logins at your hospital.": 8596,
+"Appointments, beds, medicines, lab reports and bills. Your whole hospital in one simple system.": 8597,
+"Appointments, prescriptions and bills. Your whole clinic in one simple system.": 8598,
+"Less paperwork. More patient care.": 8599
 }

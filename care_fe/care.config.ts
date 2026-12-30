@@ -75,6 +75,13 @@ const careConfig = {
   apiUrl: resolveApiUrl(),
   sbomBaseUrl: env.REACT_SBOM_BASE_URL || "https://sbom.ohc.network",
 
+  // Shown on the sign-in page; without a name it shows the product logo.
+  hospital: {
+    name: env.REACT_HOSPITAL_NAME?.trim(),
+    kind: env.REACT_HOSPITAL_KIND?.trim(),
+    city: env.REACT_HOSPITAL_CITY?.trim(),
+  },
+
   mainLogo: logo(env.REACT_MAIN_LOGO, {
     light: "/images/care_logo.svg",
     dark: "/images/care_logo.svg",

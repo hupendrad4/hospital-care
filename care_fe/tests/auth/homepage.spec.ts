@@ -5,6 +5,6 @@ test.describe("Homepage", () => {
     await page.goto("/");
 
     // Verify the page loaded
-    await expect(page).toHaveTitle(/CARE/);
+    await expect(page).toHaveTitle(/Hospital Manager/);
   });
 });

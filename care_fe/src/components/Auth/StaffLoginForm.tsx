@@ -1,11 +1,16 @@
 import careConfig from "@careConfig";
+import { LockKeyhole, UserRound } from "lucide-react";
 import { useState } from "react";
 import ReCaptcha from "react-google-recaptcha";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { PasswordInput } from "@/components/ui/input-password";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -78,24 +83,29 @@ export function StaffLoginForm({
       <form noValidate className="grid gap-6" onSubmit={handleSubmit}>
         <Field data-invalid={!!errors.username}>
           <FieldLabel htmlFor="username">{t("username")}</FieldLabel>
-          <Input
-            id="username"
-            name="username"
-            type="text"
-            autoComplete="username"
-            autoCapitalize="none"
-            spellCheck={false}
-            autoFocus
-            required
-            placeholder={t("enter_your_username")}
-            value={username}
-            onChange={(event) => {
-              onUsernameChange(event.target.value.toLowerCase());
-              setErrors((current) => ({ ...current, username: undefined }));
-            }}
-            aria-invalid={!!errors.username}
-            aria-describedby={errors.username ? "username-error" : undefined}
-          />
+          <InputGroup>
+            <InputGroupAddon>
+              <UserRound aria-hidden="true" />
+            </InputGroupAddon>
+            <InputGroupInput
+              id="username"
+              name="username"
+              type="text"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              autoFocus
+              required
+              placeholder={t("enter_your_username")}
+              value={username}
+              onChange={(event) => {
+                onUsernameChange(event.target.value.toLowerCase());
+                setErrors((current) => ({ ...current, username: undefined }));
+              }}
+              aria-invalid={!!errors.username}
+              aria-describedby={errors.username ? "username-error" : undefined}
+            />
+          </InputGroup>
           {errors.username && (
             <FieldError id="username-error">{errors.username}</FieldError>
           )}
@@ -104,6 +114,7 @@ export function StaffLoginForm({
         <Field data-invalid={!!errors.password}>
           <FieldLabel htmlFor="password">{t("password")}</FieldLabel>
           <PasswordInput
+            icon={<LockKeyhole aria-hidden="true" />}
             id="password"
             name="password"
             autoComplete="current-password"
@@ -119,6 +130,14 @@ export function StaffLoginForm({
           {errors.password && (
             <FieldError id="password-error">{errors.password}</FieldError>
           )}
+          <Button
+            type="button"
+            variant="link"
+            className="ml-auto w-fit! px-0"
+            onClick={onForgotPassword}
+          >
+            {t("forgot_password")}
+          </Button>
         </Field>
 
         {captchaRequired && careConfig.reCaptchaSiteKey && (
@@ -132,15 +151,15 @@ export function StaffLoginForm({
         )}
 
         <div className="flex flex-col gap-4">
-          <Button type="submit" disabled={isAuthenticating}>
+          <Button type="submit" size="lg" disabled={isAuthenticating}>
             {isAuthenticating && (
               <Spinner data-icon="inline-start" aria-hidden="true" />
             )}
             {t("sign_in")}
           </Button>
-          <Button type="button" variant="tertiary" onClick={onForgotPassword}>
-            {t("forgot_password")}
-          </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            {t("sign_in_help")}
+          </p>
         </div>
       </form>
     </AuthCard>

@@ -12,9 +12,7 @@ test.describe("Login", () => {
     await username.focus();
     await page.setViewportSize({ width: 390, height: 420 });
 
-    const footer = page.getByRole("link", {
-      name: /open healthcare network/i,
-    });
+    const footer = page.getByRole("combobox", { name: /language/i });
     await expect(footer).not.toBeInViewport();
     await footer.scrollIntoViewIfNeeded();
     await expect(footer).toBeInViewport();
@@ -33,7 +31,7 @@ test.describe("Login", () => {
       page.getByRole("textbox", { name: /username/i }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /open healthcare network/i }),
+      page.getByRole("combobox", { name: /language/i }),
     ).toBeInViewport();
   });
 

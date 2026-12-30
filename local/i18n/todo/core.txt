@@ -481,6 +481,9 @@
 797	Attempted to update non-existent processing step
 801	Please grant microphone permission to record audio.
 809	Audit Information
+8597	Appointments, beds, medicines, lab reports and bills. Your whole hospital in one simple system.
+8598	Appointments, prescriptions and bills. Your whole clinic in one simple system.
+8599	Less paperwork. More patient care.
 813	Author role
 814	Show responses from authors in this role organization.
 816	Auto-fill slot duration

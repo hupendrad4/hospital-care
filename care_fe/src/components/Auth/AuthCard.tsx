@@ -25,7 +25,7 @@ export function AuthCard({
   return (
     <div className="w-full">
       <section aria-labelledby={titleId} className="relative w-full">
-        <div className="flex flex-col gap-5 py-4">
+        <div className="flex flex-col gap-5 py-2">
           {back && (
             <Button
               type="button"
@@ -39,11 +39,14 @@ export function AuthCard({
           )}
           <header className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1 space-y-1">
-              <h1 id={titleId} className="text-3xl leading-9">
+              <h1
+                id={titleId}
+                className="text-3xl leading-10 md:text-4xl md:leading-12"
+              >
                 {title}
               </h1>
               {description && (
-                <p className="text-sm text-muted-foreground">{description}</p>
+                <p className="text-base text-muted-foreground">{description}</p>
               )}
             </div>
           </header>

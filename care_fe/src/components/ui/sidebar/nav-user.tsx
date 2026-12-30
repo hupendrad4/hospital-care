@@ -6,6 +6,7 @@ import {
   Globe,
   LogOut,
   RefreshCw,
+  ScrollText,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -152,6 +153,12 @@ export function FacilityNavUser({
                 ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link to="/licenses" target="_blank" rel="noopener noreferrer">
+                <ScrollText />
+                {t("third_party_software_licenses")}
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={signOut}>
               <LogOut />
               {t("logout")}
@@ -272,6 +279,12 @@ export function PatientNavUser() {
               </DropdownMenuSub>
             )}
             <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link to="/licenses" target="_blank" rel="noopener noreferrer">
+                <ScrollText />
+                {t("third_party_software_licenses")}
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={signOut}>
               <LogOut />
               {t("logout")}
