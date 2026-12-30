@@ -18,4 +18,5 @@ export CURRENT_DOMAIN="https://$host" BACKEND_DOMAIN="$host" DJANGO_SECURE_HSTS_
 export BUCKET_REGION=${AWS_REGION:-ap-southeast-1} BUCKET_KEY=${AWS_ACCESS_KEY_ID:-} BUCKET_SECRET=${AWS_SECRET_ACCESS_KEY:-} BUCKET_ENDPOINT=${AWS_ENDPOINT_URL_S3:-}
 export FILE_UPLOAD_BUCKET=patient-bucket FACILITY_S3_BUCKET=facility-bucket
 export AUDIT_LOG_ENABLED=true RATELIMIT_IP_META_KEY=HTTP_X_REAL_IP BED_STATUS_AFTER_DISCHARGE=H OTP_QUERYSET_ENABLED=true USE_SMS=False
+[ -z "$BUCKET_ENDPOINT" ] || python /server/vercel_files.py &
 exec gunicorn --config python:config.gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-80}" --workers 1 --threads 8 --timeout 280 --worker-tmp-dir /dev/shm --access-logfile - --error-logfile -

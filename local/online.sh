@@ -36,6 +36,7 @@ P
     docker exec -e url care-db-1 sh -c 'pg_dump -U postgres --no-owner --no-acl nashik_online | psql -q "$url" -v ON_ERROR_STOP=1 --single-transaction >/dev/null'
     q="select (select count(*) from emr_patient)||' patients, '||(select count(*) from emr_encounter)||' visits, '||(select count(*) from emr_invoice)||' bills, '||(select count(*) from users_user)||' logins'"; export q
     echo "here:   $(sql -d nashik_online -Atc "$q")"; echo "online: $(docker exec -e url -e q care-db-1 sh -c 'psql "$url" -Atc "$q"')"
+    [ -n "$(val AWS_ENDPOINT_URL_S3)" ] || { echo "No file storage settings (AWS_...) in local/online-neon.env, so no files were copied."; exit 0; }
     AWS_ENDPOINT_URL_S3=$(val AWS_ENDPOINT_URL_S3) AWS_ACCESS_KEY_ID=$(val AWS_ACCESS_KEY_ID) AWS_SECRET_ACCESS_KEY=$(val AWS_SECRET_ACCESS_KEY) AWS_REGION=$(val AWS_REGION)
     export AWS_ENDPOINT_URL_S3 AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_REGION
     docker exec -i -e E="$AWS_ENDPOINT_URL_S3" -e K="$AWS_ACCESS_KEY_ID" -e S="$AWS_SECRET_ACCESS_KEY" -e R="$AWS_REGION" nashik-backend-1 python manage.py shell 2>/dev/null <<'P'
