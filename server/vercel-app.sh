@@ -10,6 +10,11 @@ if [ "${1:-}" = prepare ]; then
   JWKS_BASE64=$(python -c 'from care.utils.jwks.generate_jwk import generate_encoded_jwks as g; print(g())'); export JWKS_BASE64
   python manage.py collectstatic --noinput -v 0; python manage.py compilemessages -v 0; exit
 fi
+# Neon is connected with the prefix HOSPITAL_, because its storage keys arrive empty under their usual AWS_ names.
+for n in DATABASE_URL AWS_REGION AWS_ENDPOINT_URL_S3 AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+  p=HOSPITAL_$n; [ -z "${!p:-}" ] || export "$n=${!p}"; [ -n "${!n:-}" ] || echo "setting $n is empty" >&2
+done
+export AWS_CONFIG_FILE=/server/vercel-aws.ini
 : "${DATABASE_URL:?}" "${DJANGO_SECRET_KEY:?}" "${JWKS_BASE64:?}" "${DJANGO_ADMIN_URL:?}"
 host=${SITE_HOST:-${VERCEL_PROJECT_PRODUCTION_URL:?}}
 export REDIS_URL=${REDIS_URL:-${KV_URL:?}}

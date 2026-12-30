@@ -18,7 +18,7 @@ RUN addgroup --system django && adduser --system --ingroup django django \
 COPY --from=builder /app/.venv /app/.venv
 COPY care /app
 COPY plugs /plugs
-COPY server/plugs.env server/vercel-app.sh server/vercel_settings.py server/vercel_files.py server/vercel-files.txt /server/
+COPY server/plugs.env server/vercel-app.sh server/vercel_settings.py server/vercel_files.py server/vercel-files.txt server/vercel-aws.ini /server/
 # Prepared now, so the program starts quickly after it was asleep.
 RUN for d in /plugs/*; do ln -s backend/src "$d/src"; done; python -m compileall -q /app/.venv/lib /app/care /app/config /plugs /server; bash /server/vercel-app.sh prepare && chown -R django:django /app/staticfiles
 ENV PYTHONDONTWRITEBYTECODE=1

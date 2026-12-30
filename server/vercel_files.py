@@ -15,7 +15,7 @@ s3 = boto3.client(
     region_name=E["BUCKET_REGION"],
     aws_access_key_id=E["BUCKET_KEY"],
     aws_secret_access_key=E["BUCKET_SECRET"],
-    config=Config(s3={"addressing_style": "path"}, connect_timeout=5, read_timeout=20),
+    config=Config(connect_timeout=5, read_timeout=20),
 )
 RULE = {
     "AllowedOrigins": [E["CURRENT_DOMAIN"]],
