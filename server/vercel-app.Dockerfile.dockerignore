@@ -1,10 +1,16 @@
+# Vercel's builder needs whole folders let in first, then the unwanted parts taken out.
 *
 !care
-!plugs/*/backend/src
-!server/plugs.env
-!server/vercel-app.sh
-!server/vercel_settings.py
+!plugs
+!server
+plugs/*/frontend
+plugs/*/backend/tests
+server/*.tar.gz
+server/vercel-www
+server/web
+server/backup
 **/.git
+**/node_modules
 **/__pycache__
 **/tests
 **/*.env
