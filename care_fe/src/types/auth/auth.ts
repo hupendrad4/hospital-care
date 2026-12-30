@@ -9,6 +9,32 @@ export interface JwtTokenObtainPair {
   refresh: string;
 }
 
+export type DemoStaffRole =
+  | "admin"
+  | "doctor"
+  | "nurse"
+  | "reception"
+  | "billing"
+  | "pharmacy"
+  | "lab"
+  | "store"
+  | "accounts"
+  | "payroll"
+  | "insurance"
+  | "kitchen"
+  | "ambulance"
+  | "blood_bank"
+  | "duty";
+
+export interface DemoLoginRequest {
+  demo_role: DemoStaffRole;
+}
+
+export interface DemoPatientLoginResponse {
+  access: string;
+  phone_number: string;
+}
+
 export interface LoginRequest {
   username: string;
   password: string;

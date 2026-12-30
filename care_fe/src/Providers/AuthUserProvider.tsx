@@ -35,7 +35,9 @@ import mutate from "@/Utils/request/mutate";
 import query, { callApi } from "@/Utils/request/query";
 import { userAtom } from "@/atoms/user-atom";
 import {
+  DemoLoginRequest,
   JwtTokenObtainPair,
+  LoginRequest,
   LoginResponse,
   MfaAuthenticationToken,
 } from "@/types/auth/auth";
@@ -212,7 +214,10 @@ export default function AuthUserProvider({ children }: Props) {
   }, []);
 
   const { mutateAsync: signIn, isPending: isAuthenticating } = useMutation({
-    mutationFn: mutate(authApi.login),
+    mutationFn: (creds: LoginRequest | DemoLoginRequest) =>
+      "demo_role" in creds
+        ? mutate(authApi.demoLogin)(creds)
+        : mutate(authApi.login)(creds),
     onSuccess: async (data: LoginResponse) => {
       queryClient.invalidateQueries({ queryKey: ["enabled-plugins"] });
       if (isMFAResponse(data)) {

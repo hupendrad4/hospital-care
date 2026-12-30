@@ -304,6 +304,11 @@ const careConfig = {
   ),
 
   /**
+   * Demo sites only: choose a role on the sign-in page instead of typing a password
+   */
+  demoLogin: booleanFromString(env.REACT_DEMO_LOGIN, false),
+
+  /**
    * Enable auto refresh if set to "true"
    */
   enableAutoRefresh: booleanFromString(

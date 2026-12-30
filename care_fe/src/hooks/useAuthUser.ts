@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 
 import {
+  DemoLoginRequest,
   LoginRequest,
   LoginResponse,
   MfaLoginRequest,
@@ -10,7 +11,7 @@ import { CurrentUserRead } from "@/types/user/user";
 
 export interface AuthContextType {
   user: CurrentUserRead | undefined;
-  signIn: (creds: LoginRequest) => Promise<LoginResponse>;
+  signIn: (creds: LoginRequest | DemoLoginRequest) => Promise<LoginResponse>;
   verifyMFA: (data: MfaLoginRequest) => Promise<LoginResponse>;
   isAuthenticating: boolean;
   isVerifyingMFA: boolean;

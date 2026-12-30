@@ -4,7 +4,9 @@
 set -euo pipefail
 cd /app
 while IFS='=' read -r k v; do case $k in ''|\#*) ;; *) export "$k=$v" ;; esac; done < /server/plugs.env
-export PYTHONPATH="/server:$PYTHONPATH" DJANGO_SETTINGS_MODULE=vercel_settings DJANGO_DEBUG=False
+# The demo's role buttons. Loaded here only: a real hospital's installation does not have them.
+export ADDITIONAL_PLUGS="${ADDITIONAL_PLUGS%]},{\"name\":\"care_demo\",\"package_name\":\"/server/demo\",\"version\":\"\"}]"
+export PYTHONPATH="/server:/server/demo:$PYTHONPATH" DJANGO_SETTINGS_MODULE=vercel_settings DJANGO_DEBUG=False
 if [ "${1:-}" = prepare ]; then
   export DATABASE_URL=postgres://none:none@localhost/none DJANGO_SECRET_KEY=only-while-building
   JWKS_BASE64=$(python -c 'from care.utils.jwks.generate_jwk import generate_encoded_jwks as g; print(g())'); export JWKS_BASE64

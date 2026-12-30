@@ -21,6 +21,7 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { Spinner } from "@/components/ui/spinner";
 
 import { AuthCard } from "@/components/Auth/AuthCard";
+import { DemoPatient } from "@/components/Auth/DemoRoles";
 import { otpErrorMessages } from "@/components/Auth/otpErrorMessages";
 
 import { useAuthContext } from "@/hooks/useAuthUser";
@@ -114,6 +115,10 @@ export function PatientLoginForm({ redirectTo }: PatientLoginFormProps = {}) {
     }
     verifyOtp({ phone_number: phone, otp });
   };
+
+  if (careConfig.demoLogin) {
+    return <DemoPatient redirectTo={redirectTo ?? afterSignIn()} />;
+  }
 
   if (step === "phone") {
     return (

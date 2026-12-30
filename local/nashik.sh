@@ -5,6 +5,8 @@ root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root" || exit 1
 export PATH="$root/care_fe/.node24/bin:$PATH" run="$root/local/run"
 env_of() { docker inspect care-backend-1 -f '{{range .Config.Env}}{{println .}}{{end}}' | sed -n "s/^$1=//p"; }
 export CARE_PYTHONPATH="$(env_of PYTHONPATH)" CARE_PLUGS="$(env_of ADDITIONAL_PLUGS)"
+# The role buttons on the sign-in page (server/demo), for the demo only.
+CARE_PYTHONPATH+=":/demo"; CARE_PLUGS="${CARE_PLUGS%]},{\"name\":\"care_demo\",\"package_name\":\"/demo\",\"version\":\"\"}]"
 export CARE_NETWORK="$(docker inspect care-backend-1 -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')"
 dc() { docker compose -f local/nashik.yaml "$@"; }
 sql() { docker exec -i care-db-1 psql -U postgres -v ON_ERROR_STOP=1 "$@"; }
@@ -49,7 +51,7 @@ for f in Facility.objects.filter(name__startswith='OHC '): f.name=f.name.replace
     (cd care_fe && REACT_CARE_API_URL=$a REACT_PUBLIC_URL=$a REACT_APP_COVER_IMAGE=$a/images/icons/pwa-512x512.png REACT_ENABLED_APPS= REACT_SBOM_BASE_URL=$a/sbom NODE_OPTIONS=--max-old-space-size=4096 NODE_ENV=production sh -c 'npm run -s build:meta && npx vite build --outDir ../local/nashik-www --emptyOutDir' > ../local/nashik-build.log 2>&1) || { tail -20 local/nashik-build.log; exit 1; }
     apps=$(sed -n 's/^REACT_ENABLED_APPS="\(.*\)"/\1/p' care_fe/.env.local)
     cat > local/nashik-www/runtime-env.js <<X
-window.__CARE_RUNTIME_ENV__ = {REACT_CARE_API_URL:"http://localhost:9030",REACT_PUBLIC_URL:"http://localhost:4200",REACT_APP_TITLE:"Hospital Manager",REACT_HOSPITAL_NAME:"Arunatara",REACT_HOSPITAL_KIND:"Multispeciality Hospital",REACT_HOSPITAL_CITY:"Hyderabad",REACT_MAIN_LOGO:JSON.stringify({light:location.origin+"/images/hospitals/arunatara.svg",dark:location.origin+"/images/hospitals/arunatara.svg"}),REACT_ENABLED_APPS:"$apps",REACT_SBOM_BASE_URL:"http://localhost:4200/sbom",REACT_APP_COVER_IMAGE:"http://localhost:4200/images/icons/pwa-512x512.png",REACT_ENABLE_MINIMAL_PATIENT_REGISTRATION:"true",REACT_AUTO_REFRESH_BY_DEFAULT:"true"};
+window.__CARE_RUNTIME_ENV__ = {REACT_CARE_API_URL:"http://localhost:9030",REACT_PUBLIC_URL:"http://localhost:4200",REACT_APP_TITLE:"Hospital Manager",REACT_HOSPITAL_NAME:"Arunatara",REACT_HOSPITAL_KIND:"Multispeciality Hospital",REACT_HOSPITAL_CITY:"Hyderabad",REACT_MAIN_LOGO:JSON.stringify({light:location.origin+"/images/hospitals/arunatara.svg",dark:location.origin+"/images/hospitals/arunatara.svg"}),REACT_ENABLED_APPS:"$apps",REACT_SBOM_BASE_URL:"http://localhost:4200/sbom",REACT_APP_COVER_IMAGE:"http://localhost:4200/images/icons/pwa-512x512.png",REACT_ENABLE_MINIMAL_PATIENT_REGISTRATION:"true",REACT_AUTO_REFRESH_BY_DEFAULT:"true",REACT_DEMO_LOGIN:"true"};
 X
     ;;
   start)

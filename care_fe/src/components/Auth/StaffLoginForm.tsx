@@ -15,15 +15,12 @@ import { PasswordInput } from "@/components/ui/input-password";
 import { Spinner } from "@/components/ui/spinner";
 
 import { AuthCard } from "@/components/Auth/AuthCard";
+import { DemoStaffRoles } from "@/components/Auth/DemoRoles";
+import { clearSessionCaches } from "@/components/Auth/clearSessionCaches";
 
 import { useAuthContext } from "@/hooks/useAuthUser";
 
-import FiltersCache from "@/Utils/FiltersCache";
-import ViewCache from "@/Utils/ViewCache";
-import { clearQueryPersistenceCache } from "@/Utils/request/queryClient";
 import { HTTPError } from "@/Utils/request/types";
-import { invalidateAllPaymentReconcilationLocationCaches } from "@/atoms/paymentReconcilationLocationAtom";
-import { clearQueuePractitionerCache } from "@/atoms/queuePractitionerAtom";
 
 interface StaffLoginFormProps {
   username: string;
@@ -55,11 +52,7 @@ export function StaffLoginForm({
     setErrors(nextErrors);
     if (nextErrors.username || nextErrors.password) return;
 
-    ViewCache.invalidateAll();
-    FiltersCache.invalidateAll();
-    invalidateAllPaymentReconcilationLocationCaches();
-    clearQueuePractitionerCache();
-    clearQueryPersistenceCache();
+    clearSessionCaches();
     try {
       await signIn({
         username,
@@ -80,6 +73,7 @@ export function StaffLoginForm({
       title={t("staff_sign_in")}
       description={t("staff_sign_in_description")}
     >
+      {careConfig.demoLogin && <DemoStaffRoles />}
       <form noValidate className="grid gap-6" onSubmit={handleSubmit}>
         <Field data-invalid={!!errors.username}>
           <FieldLabel htmlFor="username">{t("username")}</FieldLabel>
@@ -94,7 +88,7 @@ export function StaffLoginForm({
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
-              autoFocus
+              autoFocus={!careConfig.demoLogin}
               required
               placeholder={t("enter_your_username")}
               value={username}

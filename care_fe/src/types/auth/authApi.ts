@@ -2,6 +2,8 @@ import { HttpMethod, Type } from "@/Utils/request/types";
 import {
   BackupCodesResponse,
   CheckResetTokenRequest,
+  DemoLoginRequest,
+  DemoPatientLoginResponse,
   ForgotPasswordRequest,
   JwtTokenObtainPair,
   LoginRequest,
@@ -26,6 +28,21 @@ export default {
     noAuth: true,
     TRes: Type<LoginResponse>(),
     TBody: Type<LoginRequest>(),
+  },
+  /** Only the demo sites' server has this (server/demo). */
+  demoLogin: {
+    path: "/api/care_demo/sign-in/",
+    method: HttpMethod.POST,
+    noAuth: true,
+    TRes: Type<LoginResponse>(),
+    TBody: Type<DemoLoginRequest>(),
+  },
+  demoPatientLogin: {
+    path: "/api/care_demo/sign-in/",
+    method: HttpMethod.POST,
+    noAuth: true,
+    TRes: Type<DemoPatientLoginResponse>(),
+    TBody: Type<{ demo_role: "patient" }>(),
   },
   logout: {
     path: "/api/v1/auth/logout/",

@@ -19,7 +19,7 @@ x-app: &app
     AUDIT_LOG_ENABLED: "true"
     BED_STATUS_AFTER_DISCHARGE: "H"
     OTP_QUERYSET_ENABLED: "true"
-  volumes: ["../care:/app", "../plugs:/plugs:ro"]
+  volumes: ["../care:/app", "../plugs:/plugs:ro", "../server/demo:/demo:ro"]
   networks: [care]
 services:
   backend:
