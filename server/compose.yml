@@ -1,0 +1,79 @@
+# The hospital's real server. Separate from the demo in local/: other name, data and passwords.
+# Use hospital.sh, not this file directly. Never run "down -v": it deletes the hospital's data.
+name: ${STACK_NAME:-hospital}
+
+x-app: &app
+  image: hospital-app:${VERSION:-latest}
+  restart: unless-stopped
+  env_file: [hospital.env]
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  logging: &logs { driver: json-file, options: { max-size: 20m, max-file: "10" } }
+
+services:
+  web:
+    image: hospital-web:${VERSION:-latest}
+    restart: unless-stopped
+    env_file: [web.env]
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${HTTP_PORT:-80}:80"
+      - "${BIND_IP:-0.0.0.0}:${HTTPS_PORT:-443}:443"
+    volumes: [web-data:/data, web-config:/config]
+    depends_on: [backend, files]
+    logging: *logs
+  beat: # also prepares the database after an update
+    <<: *app
+    entrypoint: [bash, celery_beat.sh]
+    healthcheck: { test: [CMD, ./healthcheck.sh], interval: 10s, timeout: 5s, start_period: 300s, retries: 30 }
+  backend:
+    <<: *app
+    entrypoint: [bash, start.sh]
+    depends_on:
+      beat: { condition: service_healthy }
+      files: { condition: service_healthy }
+  worker:
+    <<: *app
+    entrypoint: [bash, celery_worker.sh]
+    healthcheck: { test: [CMD, ./healthcheck.sh], interval: 60s, timeout: 30s, start_period: 60s, retries: 3 }
+    depends_on:
+      beat: { condition: service_healthy }
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: [db.env]
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck: { test: [CMD-SHELL, "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"], interval: 10s, timeout: 5s, start_period: 30s, retries: 5 }
+    logging: *logs
+  redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    volumes: [redis-data:/data]
+    healthcheck: { test: [CMD, valkey-cli, ping], interval: 10s, timeout: 5s, retries: 5 }
+    logging: *logs
+  files: # patient documents and pictures
+    image: hospital-files:${VERSION:-latest}
+    restart: unless-stopped
+    env_file: [files.env]
+    volumes: [files-data:/data]
+    healthcheck: { test: [CMD, curl, -f, "http://localhost:9000/minio/health/ready"], interval: 10s, timeout: 10s, start_period: 20s, retries: 10 }
+    logging: *logs
+  backup:
+    image: hospital-backup:${VERSION:-latest}
+    restart: unless-stopped
+    env_file: [db.env, files.env, backup.env]
+    volumes:
+      - "${BACKUP_FOLDER:-./backups}:/backups"
+    depends_on: # the first backup must not run while the database is still being made
+      beat: { condition: service_healthy }
+      db: { condition: service_healthy }
+      files: { condition: service_healthy }
+    healthcheck: { test: [CMD, sh, /backup.sh, check], interval: 10m, timeout: 10s, start_period: 5m, retries: 1 }
+    logging: *logs
+
+volumes:
+  db-data:
+  redis-data:
+  files-data:
+  web-data:
+  web-config:

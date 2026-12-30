@@ -1,0 +1,20 @@
+# The provider's panel. Runs on the provider's own server, never on a hospital's.
+name: ${STACK_NAME:-provider-panel}
+services:
+  panel:
+    image: hospital-panel:${VERSION:-latest}
+    restart: unless-stopped
+    environment: {PANEL_ADDRESS: "https://${PANEL_HOST}"}
+    volumes: [panel-data:/data]
+    logging: &logs {driver: json-file, options: {max-size: 20m, max-file: "5"}}
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${PANEL_HOST} --to panel:8000
+    ports: ["${BIND_IP:-0.0.0.0}:80:80", "${BIND_IP:-0.0.0.0}:443:443"]
+    volumes: [web-data:/data, web-config:/config]
+    logging: *logs
+volumes:
+  panel-data:
+  web-data:
+  web-config:

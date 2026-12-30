@@ -1,0 +1,8 @@
+// Blood bank: enter tests, own confirmation refused, wrong group stopped, second person confirms; the emergency box.
+import {as,B,F} from "./b0.mjs"; import {root} from "./step.mjs"; const W=(q,n=900)=>q.waitForTimeout(n); const pic=(q,n)=>q.screenshot({path:`${root}docs/screenshots/new-blood-${n}.png`});
+const flat=async l=>(await l.innerText()).replace(/\n+/g," | "); const main=q=>q.locator("main").last(); const U="/blood-bank/units/f47db41b-2860-4006-955e-16aad3dd5d0a";
+const errs=q=>q.on("response",async r=>{if(r.request().method()!=="GET"&&r.status()>=400)console.log("  server:",r.status(),(await r.text()).slice(0,230))});
+const confirm=async(q,T,g)=>{const c=q.getByRole("button",{name:"Confirm as second person"});if(!(await c.count())||!(await c.isEnabled()))return console.log("  confirm button not available");await c.click();const d=q.getByRole("dialog");await d.getByText(g,{exact:true}).click();await d.getByRole("button",{name:"The results are right, confirm"}).click();await W(q);console.log("  said",g,"->",await T(),"| box open:",await q.getByRole("dialog").count());await q.keyboard.press("Escape");await W(q,400)};
+await as("care-blood2",async(q,T)=>{errs(q);await q.goto(B+F+U);await W(q,1200);console.log("second person, right group:");await confirm(q,T,"A +");const m=await flat(main(q));console.log("  bag now:",m.slice(m.indexOf("DEMO-B028")).slice(0,160))});
+
+process.exit(0);

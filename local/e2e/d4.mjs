@@ -1,0 +1,5 @@
+// Each person's add-on menu items, and the box on a chart bar.
+import {as,B,F} from "./b0.mjs"; const names=["Beds","Insurance","Reports","Staff duty","Theatre","Attendance and pay","Kitchen","Ambulance","Blood bank","Accounts"];
+for(const g of [["care-nurse","care-reception","care-store"],["care-lab","care-accounts","care-admin"]]) await Promise.all(g.map(u=>as(u,async(q,T,shot)=>{await q.goto(B+F+"/duty");await q.getByRole("heading",{name:"Staff duty"}).waitFor();await q.waitForTimeout(2500);const x=[];for(const n of names)if(await q.getByRole("link",{name:n,exact:true}).count())x.push(n);console.log(u,x.join(", "));
+if(u==="care-admin"){await q.goto(B+F+"/reports");await q.getByRole("button",{name:"Money"}).click();await q.getByRole("button",{name:"Last 12 months"}).click();await q.waitForTimeout(2000);const bar=q.locator("ul li[tabindex]").last();await bar.scrollIntoViewIfNeeded();await bar.hover();await q.waitForTimeout(400);console.log("box:",(await bar.innerText()).replace(/\n+/g," | "));await shot("report-year")}})));
+process.exit(0);

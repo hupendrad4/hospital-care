@@ -1,0 +1,4 @@
+// The patient sees the hospital's answer. English and Hindi.
+import {open,root,B} from "./step.mjs"; const {b}=await open(); const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,storageState:"/private/tmp/claude-501/s/145023131473/scratchpad/patient.json"}); const q=await c.newPage(); q.setDefaultTimeout(9000);
+for(const [l,n] of [["hi","बीमा"],["mr","विमा"]]){ await q.goto(B+"/patient/bills"); await q.evaluate(x=>localStorage.setItem("i18nextLng",x),l); await q.reload(); await q.waitForTimeout(2000); await q.getByRole("tab").or(q.getByRole("button",{name:n})).nth(1).click().catch(e=>console.log(e.message.slice(0,100))); await q.waitForTimeout(1500); await q.screenshot({path:`${root}docs/screenshots/patient-ins-answer-${l}.png`,fullPage:true}); console.log(l,(await q.locator("body").innerText()).replace(/\n+/g," | ").slice(0,900)); }
+process.exit(0);

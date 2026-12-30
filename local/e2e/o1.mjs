@@ -1,0 +1,9 @@
+// One patient from booking on a phone, over the reception's tablet, to the TV.
+import {as,B,F} from "./b0.mjs"; import {open,root} from "./step.mjs";
+const pic=(q,n)=>q.screenshot({path:`${root}docs/screenshots/opd-${n}.png`}); const {b}=await open(); const step=process.argv[2];
+if(step==="look") await Promise.all([
+ as("care-reception",async q=>{await q.setViewportSize({width:820,height:1180});for(const [u,n] of [["/overview","home-tab"],["/opd","today-tab"],["/patient/create","new-tab"]]){await q.goto(B+F+u);await q.waitForLoadState("networkidle",{timeout:3500}).catch(()=>{});await q.waitForTimeout(700);await pic(q,n);console.log(n,"overflow",await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth))}
+  await q.setViewportSize({width:390,height:844});for(const [u,n] of [["/overview","home-phone"],["/opd","today-phone"]]){await q.goto(B+F+u);await q.waitForLoadState("networkidle",{timeout:3500}).catch(()=>{});await q.waitForTimeout(700);await pic(q,n);console.log(n,"overflow",await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth))}}),
+ (async()=>{const c=await b.newContext({viewport:{width:390,height:844}});const q=await c.newPage();await q.goto(B+F);await q.waitForTimeout(3500);await pic(q,"patient-1");console.log((await q.locator("body").innerText()).replace(/\n+/g," | ").slice(0,900));await c.close()})()]);
+if(step==="tv"){const c=await b.newContext({viewport:{width:1920,height:1080}});const q=await c.newPage();const errs=[];q.on("pageerror",e=>errs.push(e.message));await q.goto(process.argv[3]);await q.waitForTimeout(2500);await pic(q,"tv");await q.setViewportSize({width:390,height:844});await q.waitForTimeout(400);await pic(q,"tv-phone");console.log("errors",errs,(await q.locator("body").innerText()).replace(/\n+/g," | ").slice(0,600));await c.close()}
+process.exit(0);

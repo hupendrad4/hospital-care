@@ -1,0 +1,64 @@
+{
+	{$CADDY_GLOBAL}
+}
+
+(safe) {
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+{$SITE_HOST} {
+	{$CADDY_TLS}
+	import safe
+	header {
+		X-Frame-Options SAMEORIGIN
+		Permissions-Policy "geolocation=(self), microphone=(self), camera=(self)"
+	}
+	encode zstd gzip
+
+	# The server program. Its health and figures pages stay inside.
+	@app path /api/* /{$ADMIN_PATH}/* /staticfiles/* /.well-known/jwks.json
+	handle @app {
+		request_body {
+			max_size 30MB
+		}
+		reverse_proxy backend:9000 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle {
+		root * /srv
+		@fresh path / /index.html /runtime-env.js /service-worker.js /registerSW.js /build-meta.json /locale/* /apps/*/assets/remoteEntry.js /apps/*/locale/*
+		header @fresh Cache-Control "no-cache"
+		@kept path_regexp /assets/.+-[A-Za-z0-9_-]{8,}\.(js|css|woff2?)$
+		header @kept Cache-Control "public, max-age=31536000, immutable"
+		# A missing add-on file must be "not found", not the front page.
+		@addon path /apps/* /locale/*
+		handle @addon {
+			file_server
+		}
+		handle {
+			try_files {path} /index.html
+			file_server
+		}
+	}
+}
+
+# Patient documents. Each link is signed and stops working after a while.
+{$FILES_HOST} {
+	{$CADDY_TLS}
+	import safe
+	@console path /minio/admin/* /minio/metrics/* /minio/v2/* /minio/v3/*
+	respond @console 404
+	# Pictures may be opened by their own link, but nobody gets the list of them.
+	@list path_regexp ^/[^/]*/?$
+	respond @list 403
+	request_body {
+		max_size 200MB
+	}
+	reverse_proxy files:9000
+}

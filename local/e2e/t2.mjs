@@ -1,0 +1,2 @@
+// The sign-in page, wide and on a phone.
+import {open,root} from "./step.mjs"; const {b}=await open(); for(const [n,w,h] of [["login",1380,850],["login-phone",390,844]]){const c=await b.newContext({viewport:{width:w,height:h}});const q=await c.newPage();await q.goto("http://localhost:4000/login");await q.waitForTimeout(3000);await q.screenshot({path:`${root}docs/screenshots/look-${n}.png`});await c.close()}process.exit(0);

@@ -1,0 +1,98 @@
+{
+  "licensed_source": {
+    "repository": "https://github.com/ohcnetwork/care_fe",
+    "commit": "db2dfd2e1bae399d38d3a8a4bdffbeeae8a6858f",
+    "license": "MIT",
+    "license_file": "CARE-UI-LICENSE"
+  },
+  "components": [
+    {
+      "path": "src/components/ui/alert.tsx",
+      "sha256": "95810716188b4f5a6c575b56b03d03605b3f67faa713cb7bed207a182c19a46b",
+      "upstream_path": "src/components/ui/alert.tsx"
+    },
+    {
+      "path": "src/components/ui/badge.tsx",
+      "sha256": "1bdd155c39f63943dba2eb77049d0520039e9ff953b4479efda8103cc73c738e",
+      "upstream_path": "src/components/ui/badge.tsx"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "926b213589632edc738e12c59423dae0e15b7c82846b9bb081f12a20dd195541",
+      "upstream_path": "src/components/ui/button.tsx"
+    },
+    {
+      "path": "src/components/ui/card.tsx",
+      "sha256": "5eb88256f276ae91ebe7d5af81e6ace072cc5421fcc8dc1dae250598a1cb3639",
+      "upstream_path": "src/components/ui/card.tsx"
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "sha256": "96b499eb84e6dd9e4659d6b686453d3ddc12d8d04e869c29862597a890ff0a0a",
+      "upstream_path": "src/components/ui/dialog.tsx"
+    },
+    {
+      "path": "src/components/ui/empty.tsx",
+      "sha256": "d4df3f3b0ff87ad744362f8af2302328624366868be18631261dd32559371278",
+      "upstream_path": "src/components/ui/empty.tsx"
+    },
+    {
+      "path": "src/components/ui/field-trigger-styles.ts",
+      "sha256": "878ccf1d407571519f8f48b60c5ec4054297bb378f38598beaee692f4d53ea05",
+      "upstream_path": "src/components/ui/field-trigger-styles.ts"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "sha256": "499b7a12d7576319ef18f3978a4106455168b5d8e4c4aa39e32ba19cbbbbe7e6",
+      "upstream_path": "src/components/ui/input.tsx"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "sha256": "c2efba74f0e5c7ba0305d3a2c2fd93242328490a766863d7ba1bb2d9afe62237",
+      "upstream_path": "src/components/ui/label.tsx"
+    },
+    {
+      "path": "src/components/ui/overlay-compat.tsx",
+      "sha256": "26c6c7d2837b71a9971bb0d00a3497a6f9144ce4443551a0926f7ee0cdd0c1cb",
+      "upstream_path": "src/components/ui/overlay-compat.tsx"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "sha256": "79ba34e8001fbaf86067d03b00a27fa9391bd8393f22f9c8b36df9ff73edecd5",
+      "upstream_path": "src/components/ui/select.tsx"
+    },
+    {
+      "path": "src/components/ui/spinner.tsx",
+      "sha256": "6d11e09dba351d9f15a719dd82a81fbfebc6ee75cf2781adf222f4d9ced82ff4",
+      "upstream_path": "src/components/ui/spinner.tsx"
+    },
+    {
+      "path": "src/components/ui/table.tsx",
+      "sha256": "b61ad8d2899ddac7b709e533b394c0e83f3e0e26c397ade197b3bc0428fa8aff",
+      "upstream_path": "src/components/ui/table.tsx"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "sha256": "2ba964ac0ceef25edf66aaf4f1a14bdc58459271b020e30d6db0bd607f371acb",
+      "upstream_path": "src/components/ui/textarea.tsx"
+    },
+    {
+      "path": "src/hooks/use-auto-space.ts",
+      "sha256": "d98f9f2a500e1bd8624a01a195c42a35ad2e1aeae3035d690c021327f40487f6",
+      "upstream_path": "src/hooks/use-auto-space.ts"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
+      "upstream_path": "src/lib/utils.ts"
+    }
+  ],
+  "state_variants": {
+    "package": "shadcn",
+    "version": "4.23.1",
+    "upstream_path": "dist/tailwind.css",
+    "path": "src/components/ui/careui-state-variants.css",
+    "sha256": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,2 @@
+8594	This patient is a man, but {{ward}} is for women. Check before you go on.
+8595	This patient is a woman, but {{ward}} is for men. Check before you go on.

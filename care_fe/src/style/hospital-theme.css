@@ -1,0 +1,127 @@
+/*
+ * The look of Hospital Manager: easy to read for people who seldom use a computer.
+ * One plain bold font that also has the Indian scripts, larger text and buttons,
+ * white boxes with a clear line on a light grey page.
+ * Every screen and add-on reads these variables, so this is the one place to change the look.
+ *
+ * The colour vision themes ([data-theme]) and high contrast keep their own colours, so the
+ * selectors here leave them out. Loaded last, after careui.css.
+ */
+:root {
+  --font-heading:
+    "Noto Sans Variable", "Noto Sans Devanagari Variable", sans-serif;
+  --font-body:
+    "Noto Sans Variable", "Noto Sans Devanagari Variable", sans-serif;
+  --radius: 0.5rem;
+  /* The two smallest sizes, a little larger than usual. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+}
+
+/* Brand teal, light and dark */
+:root:not([data-theme]) {
+  --primary-50: #eff8f6;
+  --primary-100: #dcefeb;
+  --primary-200: #b9dfd8;
+  --primary-300: #86c6bc;
+  --primary-400: #45a69a;
+  --primary-500: #158a7e;
+  --primary-600: #0b766c;
+  --primary-700: #0d665f;
+  --primary-800: #0f5752;
+  --primary-900: #0e4744;
+  --primary-950: #082f2e;
+}
+
+/* Greys with a little green in them. `gray` and `neutral` are both used in CARE. */
+:root:not([data-theme]) {
+  --color-neutral-50: #f5f8f7;
+  --color-neutral-100: #edf2f0;
+  --color-neutral-200: #dfe6e3;
+  --color-neutral-300: #c9d3cf;
+  --color-neutral-400: #9aa7a3;
+  --color-neutral-500: #6a7774;
+  --color-neutral-600: #52605d;
+  --color-neutral-700: #3f4c49;
+  --color-neutral-800: #283432;
+  --color-neutral-900: #182422;
+  --color-neutral-950: #0f1a19;
+  --color-gray-50: var(--color-neutral-50);
+  --color-gray-100: var(--color-neutral-100);
+  --color-gray-200: var(--color-neutral-200);
+  --color-gray-300: var(--color-neutral-300);
+  --color-gray-400: var(--color-neutral-400);
+  --color-gray-500: var(--color-neutral-500);
+  --color-gray-600: var(--color-neutral-600);
+  --color-gray-700: var(--color-neutral-700);
+  --color-gray-800: var(--color-neutral-800);
+  --color-gray-900: var(--color-neutral-900);
+  --color-gray-950: var(--color-neutral-950);
+
+  /* Charts: teal, rust, gold, pale teal, rose */
+  --chart-1: #007a6d;
+  --chart-2: #d9704a;
+  --chart-3: #c79a35;
+  --chart-4: #7fbdb4;
+  --chart-5: #b8476a;
+}
+
+:root:not([data-theme], .dark, .high-contrast) {
+  --card: var(--color-white);
+  --border: #cdd8d4;
+  --strong-border: #aebdb8;
+  --input: #93a39e;
+  --sidebar: var(--color-white);
+  --sidebar-accent: var(--color-primary-50);
+  --sidebar-accent-foreground: var(--color-primary-900);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* Headings and dialog or card titles. Not form labels or menu items. */
+h1,
+h2,
+h3,
+[data-slot="card-title"],
+[data-slot="dialog-title"],
+[data-slot="sheet-title"],
+[data-slot="alert-dialog-title"],
+[data-slot="drawer-title"],
+[data-slot="empty-title"] {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+/* Buttons and cards are flat; the line around them is enough. */
+[data-slot="button"],
+[data-slot="card"] {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Digits of equal width, so amounts line up in lists. */
+table,
+[data-slot="table"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Big numbers in tiles, such as "46 of 70". Used by the add-ons. */
+.hm-figure {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+/* A light grey page, so that the white boxes on it are easy to see. */
+:root:not(.dark, .high-contrast, [data-theme])
+  :is([data-slot="sidebar-inset"], [data-slot="sidebar-inset"] > header) {
+  background-color: #f1f5f4;
+}
+
+/* Example text inside empty boxes was too dark to read on a dark page. */
+.dark {
+  --placeholder-foreground: var(--color-neutral-400);
+}

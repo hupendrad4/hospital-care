@@ -1,0 +1,4 @@
+*.env
+!plugs.env
+backups/
+hospital-images.tar.gz

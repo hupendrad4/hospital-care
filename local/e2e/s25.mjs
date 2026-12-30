@@ -1,0 +1,1 @@
+import {open,dump,B,F} from "./step.mjs"; const {c,bad}=await open(); const p=await c.newPage(); try{ await p.goto(`${B}${F}/billing/account/c1650eee-b952-4df1-adcd-6f0f9804b76c/invoices/create`); await p.waitForTimeout(3500);}catch(e){console.log("FAIL",e.message.slice(0,300))} await dump(p,"25-create-invoice",bad); await p.close(); process.exit(0);

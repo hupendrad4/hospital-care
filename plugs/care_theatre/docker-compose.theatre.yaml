@@ -1,0 +1,14 @@
+# Development override. Use it after CARE's own compose files (see README.md).
+# Paths here resolve against the care folder, the first -f file's directory.
+x-theatre: &theatre
+  volumes:
+    - ../plugs/care_theatre/backend:/plugs/care_theatre/backend:ro
+  environment:
+    PYTHONPATH: ${CARE_PLUGS_PYTHONPATH:-/plugs/care_theatre/backend/src}
+    ADDITIONAL_PLUGS: ${CARE_PLUGS:-[{"name":"care_theatre","package_name":"/plugs/care_theatre/backend","version":""}]}
+
+services:
+  backend:
+    <<: *theatre
+  celery:
+    <<: *theatre

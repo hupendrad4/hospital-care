@@ -1,0 +1,13 @@
+{% extends "hospitals/base.html" %}
+{% block title %}Add a hospital{% endblock %}
+{% block main %}
+<form method="post" class="stack narrow">
+{% csrf_token %}<a href="{% url 'hospitals' %}">All hospitals</a><h1>Add a hospital</h1>
+<label>Name of the hospital or clinic<input type="text" name="name" maxlength="120" value="{{ form.name.value|default:'' }}" required></label>
+{% for e in form.name.errors %}<p class="note bad">{{ e }}</p>{% endfor %}
+<label>Town or city<input type="text" name="place" maxlength="120" value="{{ form.place.value|default:'' }}"></label>
+<div class="pick" role="radiogroup" aria-label="Package"><h2>Package</h2><p class="soft small">You can switch single parts on and off later.</p>
+{% for key, name, parts, picked in packages %}<label><input type="radio" name="package" value="{{ key }}" {% if picked %}checked{% endif %}>{{ name }}<span class="soft small">{{ parts }}</span></label>{% endfor %}</div>
+<button class="main" style="justify-self:start">Add hospital</button>
+</form>
+{% endblock %}

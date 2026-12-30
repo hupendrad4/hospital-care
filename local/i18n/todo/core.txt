@@ -1,0 +1,4307 @@
+1	2FA Backup Code
+20	Customize how this service appears in the UI
+35	DD/MM/YYYY
+38	ABDM Records
+70	Highest Severity category first
+71	Latest created date first
+72	Latest updated date first
+74	Latest review date first
+75	Latest taken date first
+77	Lowest Severity category first
+78	Oldest created date first
+79	Oldest updated date first
+81	Oldest review date first
+82	Oldest taken date first
+94	Government
+96	Product Supplier
+99	Select the locations where this service is available
+100	Specify the requirements for this activity
+103	Linked Hospitals
+106	Security
+107	Linked Skills
+108	Theme
+110	Abandoned
+112	Aborted
+113	About the patient
+114	Absolute Date
+115	Accept
+116	Assignments
+117	Accession identifier
+123	Failed to rebalance account
+124	Account rebalanced successfully
+125	Account Report
+128	Accurate diagnostic tests across departments.
+130	Add instruction
+131	Runs on every submission
+132	Add a condition to run this only in certain cases.
+133	Back to conditions
+134	Runs for
+135	The context and the on-demand setting are fixed once created.
+136	This action configuration uses a trigger that is not supported in this release. Its saved configuration has been preserved.
+137	Action configuration created
+138	Delete this configuration?
+139	“{{name}}” stops running. Records it already acted on are not changed.
+140	Action configuration deleted
+141	Actions run when the record is created — for example, tag the patient when an appointment is booked for someone over 60.
+142	New action configuration
+143	On demand
+144	Can be run on demand
+145	Lets staff trigger this configuration on a record by hand, besides its automatic run.
+146	Action configuration updated
+148	Automations that run on other records — an appointment being booked, for example. Each configuration is a list of actions evaluated for its context.
+149	No action configurations yet
+150	Create one to run actions when an appointment is booked.
+152	Evaluated when an appointment is booked.
+154	Evaluated when a visit is created.
+156	Stored, but nothing runs patient configurations yet.
+157	This submission
+158	{{count}} action
+159	{{count}} actions
+160	This condition was written as an expression — edit it as text.
+161	Edit as expression
+162	Expression
+163	Answers are q_<link ID> (for example q_fever == True); patient details use square brackets, for example patient["age"] > 18. Combine with and / or.
+164	f"…{q_link_id}…"
+166	Answers
+167	Patient details
+168	Instruction
+169	This instruction cannot run for the selected trigger. Choose a compatible instruction.
+170	Log a message (test)
+171	Choose what to do
+172	{{count}} instruction results
+173	Set visit priority
+174	Show a message
+175	Tag the visit
+176	Tag the patient
+177	This instruction is no longer available — pick another
+178	An action needs a condition — use “Runs on every submission” to run it always
+179	Actions can't use a question that is only shown in some cases
+180	An action step is missing what it applies to
+181	Write patient["age"], not patient.age, in the action's expression
+182	The action's expression has a syntax error
+183	Choose what each action step does
+184	An action step uses an instruction that is no longer available
+185	An action needs at least one step
+186	Fill in the required inputs of the action's steps
+187	Actions can't reference a repeating group's child as a single answer
+188	An action refers to a question that no longer exists
+189	Keep expression
+190	Mark “{{question}}” required
+191	Action {{n}}
+192	Nothing can be referenced yet — add a question that records an answer.
+193	Contains
+194	Does not contain
+195	Answer of “{{question}}”
+196	Use a fixed value
+197	Custom expression…
+198	Insert an answer or patient detail
+199	Enter valid JSON
+200	Preview:
+201	does nothing yet
+202	“{{field}}” {{operator}} “{{value}}”
+203	{{when}} → {{then}}
+204	Runs when {{rules}}
+205	Runs when {{expression}}
+206	This answer is needed by the form's actions
+207	Remove action {{n}}?
+208	This removes the action from the list only. Click Save to apply the changes.
+209	Remove step
+210	Replace with conditions
+211	This expression can't be shown as conditions. Restore the last valid conditions? The current expression will be discarded.
+212	“{{question}}” is only shown in some cases, so an action can't depend on it — it would fail every submission where the question is hidden.
+213	“{{question}}” must be answered in every submission that runs this action — if it is left blank, the submission fails.
+214	Run when
+215	Applies to: {{context}}
+216	No active tags for this yet — create one under Tags.
+217	This tag is no longer available
+218	Then
+221	Redirect
+224	coded list
+225	link ID
+226	inside a repeating section
+227	no answer
+230	Actions run after a submission — for example, show a message when an answer needs attention.
+231	No actions yet
+232	Some actions need attention
+233	Run after this form is submitted.
+234	Couldn't load the available actions. Existing actions are shown; try again later to edit them.
+235	Actions run only for patient and visit forms.
+237	Active Credit Notes
+238	Active Files
+239	Active filters
+241	Active Reports
+243	Activity Definition
+244	Activity definition added
+245	Activity definition created successfully
+246	Activity definition updated successfully
+248	Activity definitions to include
+250	Add a condition
+252	Add a new patient
+253	They will be linked to your phone number, so you can book for them again later.
+255	Add Assignment
+256	Add action
+257	Add Activity Definition
+260	Add Another
+262	Add Another Result
+263	Add another session
+264	Add another
+265	Add Body Site
+270	Add child tag
+271	Add Completion Note
+272	Add component
+273	Add Concept
+274	Add Condition
+275	Add Consent
+276	Record the patient's consent details and attach supporting documents.
+277	Add Contact Point
+279	Add Definition
+280	Add Department/Team
+281	Add Device
+282	Add {{type}} Device
+286	Add Dosage Step
+287	Add/Edit Interpretation
+288	Add Exception
+289	Add Hospital
+290	Add Files
+292	Add First Question
+294	Add Forms
+295	Add from Item List
+296	Add Guideline
+297	Add Healthcare Service
+298	Add Interpretation
+301	Add delivery items
+302	Add items directly or load them from a request order.
+304	Add items to get started
+305	Add items to be returned
+306	/facility/... or https://example.com
+308	Create a Location such as Rooms/Beds
+309	Add Managed Responsibility
+310	Add Managing Organization
+312	Select a medicine, specify dosage instructions, and adjust the auto-selected lots if needed.
+314	Use the field below to add medications to this bill
+316	Add Name
+317	Add New Hospital
+319	Add new question
+320	Add New Service Account
+322	Add note
+325	Add observation
+326	Add Option
+329	Add patient identifier config
+333	Add alternative names for this product
+334	Add Product Knowledge
+335	Add Question
+336	Add question here
+337	Add Questionnaire
+339	Add Role
+340	Create a new custom role with specific permissions
+341	Add Route
+342	Add Rule
+343	Add Schedule Exceptions
+344	Configure absences by adding unavailability beyond the regular schedule.
+345	Add Section
+346	Add Selected
+348	Add Service Account
+351	Add Sub-Question
+352	Photos, printouts or documents ({{formats}})
+355	Add tag config
+358	Add template
+361	Add to Organization
+362	Add to template
+363	Add Token Category
+364	Add {{resource_type}} Token Category
+365	Add unit
+366	Add User
+367	Add your first component
+368	Save the questionnaire, then use Edit Questions to add questions.
+373	Enter additional notes
+376	Address is required
+379	Adjust config filters
+380	Adjust crop area for captured image
+381	Adjust observation definition filters to find what you're looking for
+382	Try adjusting your filters or adding a new product
+383	Try adjusting your filters or create a new questionnaire
+384	Try adjusting your filters or create a new resource
+385	Adjust role filters
+387	Adjust specimen definition filters to find what you're looking for
+388	Adjust tag config filters
+389	Try adjusting your filters or create a new valueset
+390	Adjustment
+402	Administered by
+406	Administrative unit
+407	Administrator
+441	System Default
+449	Advance Directive
+451	Advanced Fields
+452	after
+456	{{count}}d
+460	{{count}}m
+466	{{count}}w
+469	{{count}}y
+471	Alias
+472	Align the QR code within the frame
+473	Alignment
+475	All author roles
+477	All conditions are true (AND)
+479	All diagnoses
+481	All existing data will be replaced
+482	All Given?
+483	All {{noun}}
+484	All items dispatched successfully
+485	All Patients
+486	All Prescriptions
+487	Prescriptions in Group
+488	All Responsibilities
+489	All specimens collected
+490	Every selected test already has its specimen collected.
+492	All stock expired ({{count}} lot)
+493	All stock expired ({{count}} lots)
+494	All submissions
+495	All symptoms
+503	Please allow camera permissions in your browser
+505	Already added
+506	Already marked as error
+508	Also capture
+509	Extra fields recorded alongside the answer.
+511	Alt.
+512	Alternate
+513	Alternative Names
+514	Always shown
+515	Add a rule to show this question only in certain cases.
+516	Amend response
+517	An amendment must keep at least one answer. To remove this response, mark it as entered in error.
+518	Could not load the response to amend.
+519	This response belongs to a different form or visit.
+520	This response can't be amended. It has already been corrected or marked as entered in error.
+521	The original response could not be replaced. It may be past the amendment window, or someone may have corrected it already. Nothing was saved.
+522	{{count}} saved answer could not be carried over because its question has changed or can't be edited on this form.
+523	{{count}} saved answers could not be carried over because their questions have changed or can't be edited on this form.
+524	Amending a submitted response
+525	Saving records your amended answers as a new response and marks the original, submitted by {{name}} on {{date}}, as entered in error.
+536	and
+537	Another Diagnostic Report
+538	Answer
+539	Answer options
+540	Define possible answers for this question
+541	Answer type
+542	Any condition is true (OR)
+543	About
+544	About the publisher
+545	Add custom app
+546	Install an app that isn't in the App Store, such as one your team builds. You need the URL of its remote entry.
+547	Add app
+548	Add a custom app
+549	Visit tabs
+550	Visit widgets
+551	Additions to Hospital Manager screens
+552	File tabs
+553	Organization tabs
+555	Questionnaire groups
+556	Sidebar links
+557	All apps
+558	All publishers
+559	App ID
+560	App not found
+561	It isn't in the App Store or installed on this system. It may have been removed, or the link may be wrong.
+562	Browse apps
+563	Built for
+564	Built into this deployment.
+565	This app is built into this deployment. Its settings come from the deployment's configuration and can't be changed here.
+566	Hospital Manager couldn't load this app, so it can't show what the app adds. Check the URL it loads from in Manage.
+567	This app doesn't add anything that Hospital Manager can list.
+568	Built for Hospital Manager {{version}}
+569	{{license}} license
+570	This app needs a plugin on your Hospital Manager server.
+571	Server plugin not found
+572	Ask whoever runs your Hospital Manager server to install this app's server plugin, then try again.
+573	Server plugin is ready
+574	Checking the server plugin…
+575	Loads its code from {{host}}
+576	The app runs in the browser of everyone who uses Hospital Manager.
+577	Unverified publisher
+578	The App Store hasn't verified {{name}}. Install it only if you trust them.
+579	Verified publisher
+580	The plug's meta: "url" (its remoteEntry.js), "name" (its federation name) and any "config" values.
+581	Configuration (JSON)
+582	Added manually.
+583	Usually the plug's name, for example care_my_app_fe.
+584	Enter an ID without spaces, slashes, ?, # or %.
+585	Enter an app ID.
+586	An installed app already uses this ID.
+587	Add the "url" of the app's remote entry.
+588	Featured
+589	Hidden sidebar links
+590	Information
+591	Once installed, the app is available to everyone who uses this system.
+592	Install {{name}}
+593	Installed
+594	It's installed, but Hospital Manager couldn't load it. Check its settings in Manage.
+595	Ready. Everyone using Hospital Manager can use it now.
+596	Starting the app…
+597	{{name}} is installed
+598	{{name}} installed
+599	Listed
+600	Couldn't load the App Store
+601	The app catalog could not be reached. Check the connection and try again.
+602	Loads from
+603	Module name
+604	More actions for {{name}}
+605	No apps match these filters
+606	Try another search or filter.
+607	No apps match "{{query}}"
+608	This app has no settings.
+609	The App Store isn't set up
+610	This system has no App Store URL (REACT_APP_STORE_API_URL). You can still manage installed apps and add custom ones.
+611	{{count}} page
+612	{{count}} pages
+613	See all apps by this publisher
+614	{{count}} app
+615	{{count}} apps
+616	{{name}} settings saved
+617	Screenshot {{index}}
+618	Screenshots of {{name}}
+619	Search apps, publishers and tags
+620	Server plugin
+621	Not needed
+623	This setting is required.
+624	These settings come from the publisher. Change them only if you know what you need.
+625	Show apps from all publishers
+626	Source
+627	Built in
+628	Source code
+630	Couldn't load
+631	Starting
+632	Review
+634	Extend Hospital Manager with apps for your clinicians and staff.
+635	Uninstall
+636	<strong>{{name}}</strong> will be removed for everyone who uses this system. You can install it again later.
+637	Uninstall {{name}}?
+638	Removes the app for everyone who uses this system.
+639	{{name}} uninstalled
+641	All apps are up to date
+642	The installed apps already use the store's latest version.
+644	Update all
+645	{{count}} app couldn't be updated. Try again.
+646	{{count}} apps couldn't be updated. Try again.
+647	Update available
+649	{{count}} app updated
+650	{{count}} apps updated
+651	{{name}} updated
+653	Verified
+654	What it adds
+655	Accessibility & Motion
+656	Fine-tune contrast, font sizing, and motion behavior to suit your needs.
+657	Changes apply immediately and are saved to your account.
+658	Color-blind Friendly
+659	For people who find it difficult to distinguish between reds and greens (Protanopia & Deuteranopia), or blues and greens (Tritanopia).
+660	Increase contrast
+661	Increase contrast for text, borders, and controls.
+662	Adjust the base font size across the entire app.
+663	Large
+664	Larger
+665	{{pixels}}px
+666	Aa
+667	Small
+668	Light
+669	Clean white background
+670	Allow motion
+671	Full animation & transition experience
+672	Reduce motion and animation that may cause discomfort or distraction. Your system preference is used by default.
+673	Open sample dialog
+674	Open sample popover
+675	Windows open with movement and gentle scaling.
+676	Close this window and try another motion setting to find what feels comfortable.
+677	Windows fade into place, without sliding or zooming.
+678	Try your motion settings
+679	Reduce Motion
+680	Subtle fades, no movement or scaling
+681	Sample dialog
+682	Sample popover
+683	Motion enabled
+684	Reduced motion enabled
+685	Following system preference — standard motion enabled by your device
+686	Following system preference — reduced motion enabled by your device
+687	Use system preference
+688	Follows your device setting automatically
+689	Manage your display and accessibility preferences.
+690	Protanopia & Deuteranopia
+691	Difficulty distinguishing reds & greens
+692	Recommended
+693	Your changes are still applied here. Retry to save them to your account.
+694	Could not save your preferences
+695	Appearance
+696	Customize color schemes and visual aesthetics.
+697	Choose your preferred color scheme.
+698	Tritanopia
+699	Difficulty distinguishing blues & greens
+700	Applicability Order
+701	Determines the order in which discounts are evaluated and applied when multiple discounts are available.
+702	Lowest value first
+703	Highest value first
+705	Apply tag
+707	Apply the following updates to {{count}} selected items.
+715	Appointment not found
+718	Appointment Slot
+8570	View and manage patient appointments across the schedule.
+722	Appointments List
+726	Approve Results
+728	Approximate Date
+729	e.g. Around 2015
+731	Archive Child Tag
+732	Are you sure you want to archive {{name}} child tag? This action cannot be undone.
+733	Failed to archive
+734	Archive File
+735	Archive Reason
+736	Archive Report
+737	Are you sure you want to archive this report?
+739	Archived at
+740	Archived by
+741	Archived file
+742	Archived Files
+743	Archived On
+744	Archived reason
+745	Archived report
+746	Archived Reports
+747	Archiving...
+748	Are you sure?
+752	Are you sure you want to approve these diagnostic results? This action cannot be undone.
+754	Are you sure you want to clear {{name}} from favourites?
+756	Are you sure you want to delete this healthcare service?
+760	Are you sure you want to delete this account?
+761	You can start with any number and use other characters. For example, you might begin from a specific value like 100.
+762	At least {{count}} item(s) required
+769	Assign Color
+778	Assigned Doctor
+782	Assigned to me
+787	Associate Location
+788	Select a location to associate with this device
+789	Associated by {{name}}
+792	Select at least one context
+794	At least one item is required. Please add one item or remove the row.
+795	At least one permission is required
+797	Attempted to update non-existent processing step
+801	Please grant microphone permission to record audio.
+809	Audit Information
+813	Author role
+814	Show responses from authors in this role organization.
+816	Auto-fill slot duration
+817	Auto Print
+818	Automatically open the print dialog when the document is loaded
+821	Auto-select lots based on dosage instructions
+822	Autocomplete Configuration Error
+823	No options found
+824	Search option...
+825	Select...
+827	Availability Status
+829	Available Departments
+830	Available Locations
+832	Available Stock
+833	Available Templates
+835	Available Users
+836	GIFs are not allowed as avatars.
+837	Avatar updated successfully
+839	b/w
+847	Back to first page
+850	Back to List
+852	Back to Medication Return
+855	Back to Services
+856	Backup codes copied to clipboard
+857	You can use Backup codes as a second factor to authenticate in case you lose access to your device. Each backup code can be used only once. We recommend saving them with a secure password manager.
+858	Your old backup codes will no longer work.
+862	Base
+864	Base Price
+865	Base price is required
+866	Base Unit
+867	Base unit is required
+868	Enter the basic details of the activity
+869	Enter the basic details of the healthcare service
+870	Basic Information
+872	Batch #
+873	Batch number is required at row {{row}}
+876	Bed Association
+880	{{count}} bed
+882	{{count}} Bed created successfully
+883	{{count}} Beds created successfully
+884	Bed Visit Details
+886	Bed Layout
+887	Name of Bed no. {{number}}
+888	Bed Number {{number}}
+890	Beds can only be created under a parent location
+894	before
+895	Before you save
+897	Behavioral
+898	Behaviour
+900	Bill Medications
+901	A single bill can contain at most {{max}} dispense lots. Please reduce the selection or bill them in multiple batches.
+902	Too many items selected ({{count}} of max {{max}})
+903	Bill Now
+904	Bill Prescription
+905	Bill Selected
+906	Bill Selected Rx
+907	Bill Time
+913	Are you sure you want to delete this discount code? This action cannot be undone.
+914	Are you sure you want to delete this discount component from this hospital?
+915	Billing Details
+916	Billing Information
+919	Biologic
+921	Blood Pressure (Systolic + Diastolic)
+924	Book an appointment with
+933	Bookmark Page
+934	Boolean
+936	Branding
+937	Breadcrumb
+938	Breathe
+939	Built-in
+940	You are about to create multiple beds. Each bed will have a unique name based on the beds names you provided.
+942	By {{label}}
+943	Failed to clear cache
+951	Can Edit Charge Item
+957	Cancel Invoice
+959	Cancel order
+960	Cancel this order?
+961	"{{title}}" will be marked as entered in error and its charges will be cancelled. This action cannot be undone.
+962	"{{title}}" will be marked as revoked and its charges will be cancelled. This action cannot be undone.
+963	Are you sure you want to mark this payment as cancelled? This will permanently update the payment status and cannot be reversed.
+965	Cancel Plan
+966	Cancel Prescription
+970	Cancelled Dispenses
+971	Cannot add conclusion without results
+972	Cannot view slots before the earliest prescription date
+975	Can't scan? <strong>Copy setup key</strong> <CareIcon /> to add it to your authenticator app.
+976	Cap
+977	Capacity
+980	Hospital Manager Backend
+981	Hospital Manager Frontend
+982	Hospital Manager Icons
+986	Cash Collected
+991	Choose the category
+992	Optional description for this category
+994	Category is required at row {{row}}
+995	The saved category type is no longer available. Choose a category type before saving.
+999	Central
+1004	Change Avatar
+1006	Change Interpretation Type
+1013	Change role
+1015	Changing the interpretation type will clear the current interpretation (ranges or valuesets) values for existing entries. You will need to set those values afterwards.
+1016	Must be at least {{min}} characters and at most {{max}} characters
+1018	Charge item category is required for {{item}}
+1019	Charge Item Definition
+1020	Charge item definition created successfully
+1021	Billing information for this product
+1022	Charge Item Definition Not Found
+1023	Charge item definition updated successfully
+1025	Charge Items that are required to be billed
+1039	Check for available update and clear cache
+1040	Check for Update
+1041	Check how the questionnaire looks
+1045	Checking...
+1046	Checking Availability
+1047	Checking for update
+1048	Child tag archived successfully
+1049	Child tags
+1051	Choice questions need answer options — add options or pick a value set
+1054	Choose a location
+1055	Pick a location above to see the hospitals there.
+1061	Choose a location first to add filters
+1064	Choose severity
+1068	Classification
+1072	Clear author role filter
+1073	Clear blocked camera permissions
+1074	Clear Cache
+1075	Clear conflicting interpretations
+1076	Clear default
+1077	Clear hospital type
+1079	Clear Preview
+1082	Clear tag filter
+1083	Click
+1084	Click any question to edit it
+1085	Click on a department to get started
+1086	Click on the map to select the location
+1087	Click star to add to favorites
+1088	Click the settings icon in browser address bar
+1092	Clinical status
+1100	Clone
+1101	Clone Questionnaire
+1102	A draft copy of this questionnaire will be created with the title and slug below.
+1103	{{title}} (Copy)
+1109	The account was not created in error, however the organization has decided not to charge any transactions for this account.
+1115	Closed Bad Debt
+1116	Closed Combined
+1117	Closed Completed
+1118	Closed Voided
+1120	Code Verified
+1121	Code verified successfully
+1122	Coding
+1123	Coding Details
+1124	Link this question to a standard code so answers are comparable across hospitals.
+1126	Collapse {{name}}
+1127	Collect
+1128	Collect Body Site
+1129	Collect Method
+1131	Collect Performer
+1132	Collect Specimen
+1133	Please collect the required specimen before creating a report
+1134	Collect Time
+1136	Collected At
+1137	Collected by
+1138	Collected specimen
+1139	Collected Time
+1140	Collection
+1141	Collection Date & Time
+1142	Collection Method
+1143	Collector
+1144	Color
+1145	Combine Files To PDF
+1151	Complete Blood Count (RBC + WBC + Platelets)
+1152	Complete: {{ count }}
+1153	Complete Dispense
+1154	Complete dispense to proceed.
+1158	Complete Service Request
+1159	Ensure all invoices, observations, and results are completed before marking this request as complete.
+1161	Completion Note
+1162	Component
+1163	Component-level observation interpretations exist. Clear them first to add root-level interpretations.
+1164	Component Wise Breakdown
+1165	Component {{index}}
+1166	Components
+1167	This is a computer generated document
+1169	This is a computer generated nutritional product administration.
+1171	Concepts
+1173	Condition
+1174	<keys/> adds
+1178	Has no answer
+1179	Has an answer
+1180	Every visibility condition needs an answer to compare against
+1186	Condition {{n}}
+1187	Current onset
+1188	Recorded earlier, can't be changed
+1189	Equals to
+1190	Has tag
+1191	In range
+1192	“{{question}}” {{operator}} “{{answer}}”
+1193	“{{question}}” is answered
+1194	“{{question}}” is not answered
+1195	Present and currently being managed
+1196	Not present now, but may come back
+1197	Came back after it had resolved
+1198	Came back after a period of remission
+1199	Signs and symptoms gone, may return
+1200	Fully resolved, not expected to return
+1201	A visibility condition refers to a removed question. Choose another question or remove the condition.
+1202	Visibility conditions can't target group or display questions — pick a question that records an answer
+1203	Every visibility condition needs a target question
+1204	Enough evidence to be sure
+1205	One of several being considered
+1206	Recorded by mistake
+1207	Tentative, still being assessed
+1208	Ruled out by evidence
+1209	Not enough evidence yet
+1210	Conditional
+1211	Conditional discounts not applied to total
+1212	Conditions
+1213	{{count}} Condition
+1214	{{count}} Conditions
+1216	Configurations
+1218	Configure dose range
+1219	Configure interpretation
+1220	Configured • {{count}}
+1221	Are you sure you want to <1>{{action}}</1>?
+1224	Are you sure you want to change the status of '{{title}}' to '{{status}}'? This action cannot be undone.
+1225	Confirm the copied dates
+1232	Confirm Removing Member
+1233	Are you sure you want to remove {{member}} from the care team?
+1236	Confirm Unavailability
+1237	To confirm, please type <code>{{ confirmationText }}</code> below.
+1241	Advance Care Directive
+1242	Consent for actions to be taken if they are no longer able to make decisions for themselves
+1243	Do Not Resuscitate
+1244	Consent to not receive CPR or resuscitation initiated in case of a cardiac event
+1251	Consent created successfully
+1252	Consent Decision
+1253	Deny
+1254	Permit
+1258	The requested consent document could not be found or you don't have permission to view it.
+1259	Valid from date cannot be before the given date of the consent
+1264	Consent updated successfully
+1265	Consent Valid From
+1266	Consent Valid Until
+1267	Consultant
+1269	Consultation Charge
+1271	Contact Information
+1272	Provide contact details for follow-up communication.
+1277	Name of the person to contact regarding this request.
+1279	Phone number to reach the contact person.
+1280	Enter email address
+1281	Enter fax number
+1282	Enter contact value
+1283	Enter pager number
+1285	Enter SMS number
+1286	Enter URL
+1287	Contact Points
+1289	Fax
+1290	Pager
+1292	SMS
+1293	URL
+1294	Container
+1295	Container Cap
+1296	Container Capacity
+1297	Container Information
+1298	Minimum Volume
+1300	a visit
+1301	a hospital
+1302	a patient
+1303	Contexts
+1305	Continue and Clear
+1308	Continue Editing
+1309	These dates have ended. Pick new dates.
+1311	Copy
+1312	Copy BOM JSON
+1313	Copy JSX
+1314	Copy last
+1315	Copied {{title}} answers from the last response
+1316	Copied {{title}} answers from {{date}}
+1317	Couldn't load the last {{title}} response. Try again.
+1318	Copy last {{title}} answers
+1319	No earlier {{title}} response to copy
+1320	The last {{title}} response has no answers that fit this form
+1321	{{count}} answer wasn't copied because its question changed.
+1322	{{count}} answers weren't copied because their questions changed.
+1323	Submitted by {{name}}.
+1324	Submitted by {{name}} in an earlier visit.
+1326	Copy payment ID
+1327	Couldn't copy the payment ID
+1328	Apply this requester to all medications
+1329	Copy and store this token securely. You won't be able to see it again.
+1339	Counselling
+1342	Cover Image Deleted
+1343	Cover Image Updated
+1347	Create Activity Definition
+1348	Create batch
+1350	Create a new category to organize charge items
+1351	Create Charge Item Definition
+1352	Define pricing components for services or items
+1353	Create a copy of this questionnaire
+1354	Create Delivery
+1355	Create Delivery Order
+1356	Create Department/Team
+1357	Create a new department/team in this hospital
+1358	Create Discount Code
+1359	Create Discount Component
+1363	Create Your First Template
+1364	Create Healthcare Service
+1367	Create Medication Return
+1368	Create a medication return order for {{patientName}}
+1369	Create Multiple Beds
+1370	Enable this option to create multiple beds at once
+1372	Create a new hospital and add it to the organization.
+1373	Create New Template
+1375	Create Observation Definition
+1376	Create Order
+1377	Create Organization
+1380	Create Product
+1381	Create Product Knowledge
+1382	Create Questionnaire
+1385	Create Report
+1387	Create Return
+1388	Create Role
+1389	Create Responsibility
+1390	Create a responsibility used for staff designations and governance links.
+1391	Create Schedule Template
+1392	Create Service Account
+1393	Create a new service account and add them to the organization
+1395	Create Specimen Definition
+1396	Create tag config
+1397	Create Template
+1398	Give your new template a name
+1400	Create Token Category
+1402	Create User
+1403	Create a new user and add them to the organization.
+1404	Create ValueSet
+1405	Create workspace
+1406	Create your first category to get started
+1407	Create your first template to get started
+1409	Created by
+1410	Created At
+1415	Creating child tag for
+1416	Creating Hospital...
+1417	Credit
+1420	Credit Note Recorded Successfully!
+1421	Credit Notes Issued Against This Invoice
+1424	Crop
+1425	Cropping...
+1426	Current
+1432	Current Role
+1435	Current version: {{version}}
+1436	Current year (2 digits)
+1437	Current year (4 digits)
+1438	Custom Date
+1440	Custom Options
+1441	Custom valueset interpretations
+1442	Customize
+1443	Customize individual bed names
+1444	Edit names of each bed individually
+1445	Damaged
+1446	Danger Zone
+1447	Dashboard sections
+1448	These are the responsibilities - such as doctors, nurses, technicians, volunteers, or staff - that you are affiliated with.
+1449	These are the clinics, hospitals, or health centers you manage or belong to.
+1450	These are the Local Self-Government (LSG) networks or groups you're affiliated with, including State, District, Block, Municipality, Corporation, Panchayat, and Ward-level governance bodies.
+1451	Data Capture
+1452	Data Type
+1454	DateTime
+1458	Enter a valid date as DD/MM/YYYY
+1459	Also 14/11 or 12 Mar 2025
+1460	Also 14/11, 12 Mar 2025, 2w or yesterday
+1461	Date can't be in the future
+1462	Type a date
+1463	Type a date or how long ago
+1464	That date doesn't exist
+1465	Date can't be in the past
+1466	14/11/2026 or 12 Mar 2025
+1467	14/11/2026 or 3 weeks ago
+1468	Press Enter to pick it
+1469	Try 14/11/2026 or 12 Mar 2025
+1470	Try 14/11/2026, 12 Mar 2025 or 3w
+1472	Date of Birth / Age
+1475	Future dates are blocked
+1476	No date selected
+1477	Quick picks
+1478	Selected {{date}} · {{relative}}
+1480	Date must be on or before {{date}}
+1482	On or after {{date}}
+1483	On or before {{date}}
+1491	Decimal
+1496	Default Format
+1497	Fallback
+1498	Catch-all rule applied when a value does not match any configured range. Useful for highlighting out-of-range values.
+1499	Default Template
+1500	Default Unit
+1501	Pre-selected unit for this question. People filling the form can pick a different unit for their answer.
+1503	You can use a template string to auto-generate serial numbers.
+1504	Default pattern for this identifier type
+1505	Definition
+1506	Definition deleted successfully
+1507	Definition not found
+1508	Definitions
+1510	Delete Account
+1511	Deleting this account will remove all associated data and cannot be undone.
+1512	This action is permanent and cannot be undone. All records associated with this account in <strong>Hospital Manager</strong> will no longer be accessible.
+1513	Delete Activity Definition
+1514	Delete charge item definition
+1515	Delete Device
+1516	Are you sure you want to delete this device? This action cannot be undone.
+1517	Once you delete a device, there is no going back. Please be certain.
+1519	Are you sure you want to delete {{name}}? This action cannot be undone.
+1520	This action is permanent and cannot be undone. All records associated with this hospital in <strong>Hospital Manager</strong> will no longer be accessible.
+1521	Delete interpretation
+1522	Delete My Account
+1523	Delete Observation Definition
+1524	Delete Organization
+1525	Delete question
+1526	Delete Template
+1527	Are you sure you want to delete "{{name}}"? This action cannot be undone.
+1528	Delete this device
+1529	Delete this location
+1530	Delete workspace
+1532	Deliver From
+1533	Deliver To
+1534	Deliveries
+1535	Delivery
+1536	An item changed after you started editing. Discard its edit and load it again.
+1537	This item could not be saved. Your changes are still here; try saving again.
+1538	{{count}} items could not be saved. Your changes are still here; try saving again.
+1540	Are you sure you want to mark this delivery order as abandoned? All active items will be cancelled and any stock added by this order will be removed from inventory. Cancellation will fail if there is insufficient available stock. This action cannot be undone.
+1541	Delivery Order Details
+1542	Are you sure you want to mark this delivery order as entered in error? All active items will be cancelled and any stock added by this order will be removed from inventory. Cancellation will fail if there is insufficient available stock. This action cannot be undone.
+1543	Delivery order not found
+1544	This request is to dispatch items from <strong>{{from}}</strong> to <strong>{{to}}</strong>.
+1548	Department
+1550	Unable to load department memberships.
+1551	Departments/Teams
+1552	Departments with access
+1553	Only members of these departments can see and use this value set. Until one is added, only superusers can.
+1554	Derived From
+1555	Derived From URI
+1557	A short description of this identifier type (e.g., National ID, Hospital MRN).
+1558	Designation
+1559	Destination
+1560	Destination is required
+1562	Detected issue
+1563	You do not have access to this issue
+1564	Your permissions do not allow you to view the detected issues of this visit.
+1565	Add mitigation
+1566	Commonly abused or misused alert
+1567	Adult alert
+1568	Age alert
+1569	Allergy alert
+1570	Already performed
+1571	End too late alert (therapy timing)
+1572	Start too late alert (therapy timing)
+1573	Care gap
+1574	Coding gap
+1575	Compliance alert
+1576	Condition alert
+1577	Common reaction alert
+1578	Drug action issue
+1579	Dosage problem
+1580	Dosage-condition alert
+1581	Dose-duration alert
+1582	Dose-duration high alert
+1583	Dose-duration high for indication alert
+1584	Dose-duration low alert
+1585	Dose-duration low for indication alert
+1586	High dose alert
+1587	High dose for indication alert
+1588	High dose for age alert
+1589	High dose for height or surface area alert
+1590	High dose for weight alert
+1591	Dose-interval alert
+1592	Dose-interval for indication alert
+1593	Low dose alert
+1594	Low dose for indication alert
+1595	Low dose for age alert
+1596	Low dose for height or surface area alert
+1597	Low dose for weight alert
+1598	Drug interaction alert
+1599	Duplicate therapeutic class alert
+1600	Duplicate generic alert
+1601	Duplicate therapy alert
+1602	End too late alert
+1603	Food interaction alert
+1604	Potential fraud
+1605	Fulfillment alert
+1606	Geriatric alert
+1607	Genetic alert
+1608	Gender alert
+1609	Held or suspended alert
+1610	Height alert
+1611	Recorded as historical
+1612	Intolerance alert
+1613	Outside requested time
+1614	Lab alert
+1615	Lactation alert
+1616	Maximum dosage reached
+1617	Too soon within frequency
+1618	Natural health product alert
+1619	Non-prescription interaction alert
+1620	No longer actionable
+1621	Not equivalent alert
+1622	Not generically equivalent alert
+1623	Not therapeutically equivalent alert
+1624	Observation alert
+1625	Violates stated preferences
+1626	Violates stated preferences, alternative available
+1627	Pediatric alert
+1628	Poly-orderer alert
+1629	Poly-supplier alert
+1630	Pregnancy alert
+1631	Previously ineffective
+1632	Related allergy alert
+1633	Related prior reaction alert
+1634	Reaction alert
+1635	Related intolerance alert
+1636	Related reaction alert
+1637	Start too late alert
+1638	Timing issue
+1639	Event timing incorrect alert
+1640	Refill too late alert
+1641	Refill too soon alert
+1642	Therapeutic product alert
+1643	Weight alert
+1644	Confirm issue
+1645	Edit issue
+1646	Correct the category, severity, status or note of this issue.
+1647	Link
+1648	Link {{name}}
+1649	Link record
+1650	Choose the record of this patient that the issue is about.
+1651	Linked records
+1652	The medications, allergies, diagnoses, orders or results this issue is about.
+1653	Issues
+1654	You do not have access to detected issues
+1655	Your permissions do not allow you to view the detected issues of this visit. Contact your hospital administrator if you need access.
+1656	Could not load detected issues
+1657	Showing the latest {{limit}} issues.
+1658	Detected issues are not available
+1659	This server does not support detected issues yet.
+1660	Could not load this issue
+1663	Use this when the issue was raised by mistake. It moves to the history and stays on record.
+1664	Issue marked as active
+1665	Issue marked as entered in error
+1666	Mitigation added
+1667	Describe what was done, for example: changed the medicine, or reviewed and continued with a reason
+1668	Mitigation marked as entered in error
+1669	Marked as entered in error by {{name}} on {{date}}
+1670	Mitigations
+1671	No records are linked to this issue.
+1672	No mitigation has been recorded yet.
+1673	No records of this type to link.
+1674	No past issues
+1675	Resolved issues, and issues entered in error, are kept here.
+1676	No active issues
+1677	Issues raised by clinicians or connected systems stay here until they are resolved.
+1678	This issue is no longer available
+1679	It may have been removed. Choose another issue from the list.
+1680	What was found and why it needs review
+1681	This issue belongs to another visit
+1682	Choose an issue of this visit from the list.
+1683	Raised
+1684	Raised by {{name}}
+1685	Details of {{name}}
+1686	Record linked
+1687	Record unlinked
+1688	Linked
+1689	This visit
+1690	Reopen
+1691	Report issue
+1692	Flag a clinical concern on this visit so the care team can review it and act.
+1693	Issue reported
+1694	What was done (optional)
+1695	Saved as a mitigation on this issue.
+1696	Mark as resolved
+1697	A resolved issue leaves the active issues and stays in the history.
+1698	Issue marked as resolved
+1699	Search categories
+1701	Select an issue to see its details.
+1705	Details, linked records and mitigations of the selected issue.
+1709	Use Draft for an issue that still needs to be confirmed.
+1710	Unlink
+1711	Unlink {{name}}
+1712	Unlink this record?
+1713	The record stays in the patient's chart. Only its link to this issue is removed.
+1714	Issue updated
+1715	Last updated by {{name}}
+1716	View all issues
+1717	View all {{total}} issues
+1719	Issue lists
+1720	Mark mitigation as entered in error
+1721	The note stays on record, struck through, with your name and the time. This cannot be undone.
+1722	Developer Mode
+1725	Destroyed
+1726	Lost
+1727	Contact points associated with this device
+1728	Device Visit History
+1729	To manage visit association of this device, open the 'Devices' tab from the visit.
+1730	Device Information
+1731	Unable to load this device. Please try again.
+1732	Device not found
+1733	Unable to refresh device details. Please try again.
+1734	Device registered successfully
+1735	Filter responses
+1736	Review forms submitted for this device.
+1737	Submitted forms for this device will appear here.
+1738	Unable to load service history. Please try again.
+1739	Unable to refresh service history. Please try again.
+1740	Device information for {{type}} is not available.
+1741	Device updated successfully
+1742	Diagnosed On
+1744	Diagnosis already exists!
+1745	Diagnosis History
+1746	Select diagnosis status
+1747	Select verification status
+1749	Diagnostic report approved successfully
+1750	Diagnostic Report Codes
+1751	Diagnostic Reports that will be generated.
+1752	Diagnostic report created successfully
+1753	Diagnostic Report Image
+1754	Diagnostic Report Not Found
+1755	Couldn't load: {{files}}. Printing is disabled until every attachment loads.
+1756	Unable to load all reports and attachments. Please reload the page and try again.
+1757	Diagnostic report saved successfully
+1758	Didn't receive a message?
+1763	Directive
+1764	Disabling 2FA will remove the extra layer of protection that helps prevent unauthorized access to your account.
+1765	Disable two-factor authentication
+1768	Disassociating...
+1769	Disc.
+1771	Discard & Switch
+1772	Discard Changes
+1774	Discard edit
+1775	Discarding...
+1780	Discharge Patient
+1788	Discontinuing...
+1790	Enter a fixed amount to deduct from the bill
+1791	Discount Code
+1792	A unique code that users can enter to apply this discount
+1793	Discount code created successfully
+1794	Discount code deleted successfully
+1795	A descriptive name for the discount code that will be displayed to users
+1796	Discount code updated successfully
+1798	Select a discount code to associate with this component. Leave empty if no code is required
+1799	Discount component created!
+1800	Discount component deleted!
+1801	A descriptive name for the discount component that will be displayed in bills and reports
+1802	Discount component updated!
+1805	Configure how discounts are applied to invoices, including the maximum number of applicable discounts and the order in which they are evaluated.
+1806	Discount configuration saved successfully
+1807	Enter a percentage value between {{min}}% and {{max}}% to apply as a discount
+1808	Discount amount or factor
+1809	Discount Monetary Components
+1812	Dispatched Date
+1813	Dispatched Qty
+1815	Selected medicines have been marked as dispensed.
+1816	Dispense Completed!
+1817	Dispense Details
+1818	Create dispense for {{patientName}}
+1821	Dispense Medicines
+1822	This medicine was dispensed directly and is not linked to a prescription.
+1823	Dispense not completed
+1825	Dispense Order
+1826	This dispense order cannot be cancelled because invoice {{invoiceNumber}} is in {{status}} state. Cancel or revert the invoice first to proceed.
+1827	Dispense Order Not Found
+1829	Dispense Orders
+8571	Track dispense orders, prepare medicines, and handle returns.
+1831	Medication dispense status updated
+1832	Dispense updated successfully
+1833	Dispensed
+1834	Dispensed Items
+1835	Dispensed On
+1838	How this identifier should be displayed to users (e.g., on cards or printouts).
+1839	Display name
+1840	Display text is required for custom codes
+1841	Disposition
+1842	Do not perform
+1845	will visit the patient at the scheduled time.
+1847	Doctor/Nurse
+1849	Document Templates
+1850	Give a document its own template when it needs different settings from the default.
+1851	DOCX
+1855	Dosage Form
+1856	Select Dosage Form
+1859	Dosage Instructions
+1863	Download JSON
+1864	Download the questionnaire
+1865	Download to play locally
+1866	This draft was already submitted or discarded elsewhere. Go back and open the visit again.
+1868	Draft Invoice
+1870	Couldn't load this draft. Go back and try again.
+1871	Draft cannot be recovered
+1872	Failed to save draft
+1873	Draft saved successfully
+1877	Saved as a shared draft
+1878	This draft belongs to a different patient or visit.
+1879	Drag and drop file here or click to upload
+1881	Drop file here
+1884	Due Date
+1885	Duplicate
+1886	Duplicate contact values are not allowed across different contact types
+1887	This patient preparation has already been added
+1891	Duplicate question
+1893	{{count}} hour
+1894	{{count}} hours
+1895	{{count}} minute
+1896	{{count}} minutes
+1898	Between {{low}} and {{high}} {{unit}}
+1899	Range of days
+1900	{{count}} second
+1901	{{count}} seconds
+1902	Set fixed start & end dates
+1903	Set a range of days
+1904	Duration Unit
+1905	Select Duration Unit
+1906	Duration Value
+1907	Each responsibility can only be added once
+1910	Edit activity definition
+1912	Edit Avatar
+1913	Edit {{count}} bed names
+1915	Edit the category details
+1917	Edit Consent
+1918	Edit the patient's consent details and attach supporting documents.
+1920	Edit Delivery
+1921	Edit Department/Team
+1922	Edit the current department/team
+1924	Edit Discount Code
+1925	Edit Discount Component
+1926	Edit Dispense
+1927	Change the lot or quantity for this dispensed item.
+1929	Edit Hospital
+1930	Edit Hospital Details
+1931	Edit Healthcare Service
+1932	Edit interpretation
+1937	Edit Location
+1938	Edit {{name}}
+1939	Edit Observation Definition
+1940	Edit Order
+1941	Edit patient identifier config
+1943	Edit Product
+1944	Update information for this product
+1945	Edit Product Knowledge
+1947	Edit Questions
+1951	Edit Role
+1952	Update role name, contexts, and permissions
+1953	Edit Responsibility
+1954	Update this responsibility's name and description.
+1955	Edit Schedule Template
+1958	Edit tag
+1959	Edit tag config
+1960	Edit Template
+1961	Edit Token Category
+1962	Edit User
+1963	Update personal details, languages and professional qualifications.
+1964	Edit User Role
+1965	Edit ValueSet
+1966	Edit workspace
+1967	Editing
+1968	Original items stay active until you save. Discard an edit to keep the original.
+1970	e.g. #Patient{patient_count + 100}{current_year_yy}
+1971	e.g. National ID
+1972	e.g. National ID Card
+1973	e.g. ^[A-Z0-9]{8,12}$
+1974	Either amount or factor is required
+1979	Empty template
+1980	Enable Watermark
+1981	Display a text watermark across printed pages
+1982	Enabled
+2013	Visit Details
+2040	b. {{year}}
+2043	Visit navigation
+2056	Visit created, but the care team from the schedule could not be added. Add it from the visit.
+2057	From the appointment's schedule. These members will be added to the visit's care team.
+2058	Searching visit names, visit IDs and patient identifiers
+2072	Visit section
+2073	Visit section: {{section}}
+2074	Visit sections
+2075	This visit has been set as primary for the account.
+2076	Visit Status
+2078	Visit / Status / Location
+2079	Class & priority
+2083	{{count}} Visit tag
+2084	{{count}} Visit tags
+2085	Visit tag
+2086	Visit tags
+2087	Completed · lasted {{duration}}
+2089	ended {{time}}
+2091	Running for
+2092	Scheduled for
+2099	This widget’s configuration is invalid.
+2100	Workspace
+2101	This column configuration is invalid. Valid widgets are still shown.
+2102	Workspace: {{name}}
+2103	No widgets are visible for this visit status.
+2104	Some parts of this workspace configuration are invalid. Valid pages and widgets are still shown.
+2105	Unable to load available workspaces. You can continue using the current visit pages.
+2106	Unable to load your default workspace. The standard visit pages are shown.
+2107	Loading workspace…
+2108	This workspace has no visible pages.
+2109	This page could not be displayed. Other workspace pages are still available.
+2110	Some parts of this page configuration are invalid. Valid widgets are still shown.
+2111	This page is unavailable. Check its workspace configuration.
+2112	Reset to standard workspace
+2113	This workspace uses an unsupported schema version. Compatible pages and widgets are still shown.
+2114	Could not select this workspace. Please try again.
+2115	Standard workspace
+2116	Use schema_version 1 with valid pages, unique page keys, and at most 4 columns per page with positive spans totaling at most 12. System pages allow only key, kind, and hidden.
+2117	Unavailable workspace
+2118	These widgets are unavailable and will show a notice: {{widgets}}.
+2119	This widget could not be displayed. Other visit information is still available.
+2120	This widget is unavailable. Its plugin may not be enabled, or the widget type may not be supported.
+2125	End date cannot be before start date
+2126	End Dose
+2134	Enter complete address
+2136	Enter Capacity
+2137	Enter category description
+2138	Enter category slug
+2139	Enter category title
+2140	Summarise the findings and anything the requesting doctor should act on.
+2141	Enter department/team description (optional)
+2142	Enter department/team name
+2143	Enter Description
+2144	Enter details
+2145	Enter the discharge summary advice
+2146	Enter display name
+2147	Enter Hospital Name
+2149	Enter device identifier
+2151	Enter lot number
+2152	Enter manufacturer name
+2153	Enter Minimum Volume
+2154	Enter model number
+2155	Enter Note
+2157	Enter Order Name
+2158	Enter part number
+2159	Enter the Patient ID
+2160	Enter Patient Instruction
+2161	Enter phone number to login/register
+2163	Enter the priority
+2164	Enter purchase price
+2165	Enter question title
+2167	Enter reason for archiving
+2169	Enter the registered name of the device
+2170	Enter details or type "/" for templates
+2171	Enter Retention Time
+2172	Enter return name
+2173	Enter notes about this return
+2174	Enter role description
+2175	Enter role name
+2176	Describe what this responsibility is used for (optional)
+2177	Enter responsibility name
+2178	Enter serial number
+2180	Enter shorthand
+2181	Enter slug (e.g., patient-discharge-summary)
+2182	Enter the Specimen ID
+2183	Enter standard pack size
+2184	Enter template description
+2185	Enter your Jinja2 template here...
+2186	Enter template name
+2187	e.g., Common Cold, Hypertension Course
+2189	Enter the file name
+2190	Enter the verification code sent to your phone
+2191	Enter token category name
+2193	Enter a user friendly name for the device
+2194	Enter value
+2195	Enter the verification code
+2199	{{count}} {{entity}}
+2200	{{count}} {{entity}}s
+2202	Environment
+2203	Equality
+2204	Equals
+2207	Error creating consent
+2208	Error creating medication return
+2209	Error creating supply requests
+2210	Error fetching charge item definition
+2211	Error while fetching hospital data
+2212	Error while fetching slots data
+2213	Error while fetching user data
+2214	Error while fetching user details: 
+2216	Error linking user to department
+2217	Error loading the definitions
+2218	Unable to load responses for this device.
+2219	Error loading visit tab
+2220	Unable to load responses for this hospital.
+2221	Error loading image
+2222	Unable to load responses for this location.
+2223	Error loading observation definition
+2224	Unable to load observation history.
+2225	Error loading PDF
+2226	Error Loading Product
+2227	Failed to load product knowledge. Please try again later.
+2228	Error loading questionnaire response
+2230	Error loading service request or activity definition details.
+2232	Error retiring specimen definition
+2233	Error updating consent
+2234	Error updating order
+2235	Error updating supply deliveries
+2236	An error occurred while validating the form
+2237	Esc
+2240	etc.
+2242	Exception
+2243	Exception created successfully
+2244	Exception deleted
+2245	Exceptions
+2246	Exclude rules
+2247	Existing Batches
+2248	Exists
+2250	Expand {{name}}
+2251	Expected Quantity
+2252	Expiration Date
+2253	The date after which this product should not be used
+2254	Expiration date must be after manufacture date
+2255	{{count}} lot is expired or expiring soon and is hidden as it cannot be dispensed.
+2256	{{count}} lots are expired or expiring soon and are hidden as they cannot be dispensed.
+2257	Expired or soon-to-expire products cannot be dispensed.
+2258	Expired products cannot be dispensed
+2262	Exp
+2263	Expiry Date
+2264	Expiry date is required at row {{row}}
+2266	Minutes
+2267	External
+2268	External ID
+2269	External Identifier
+2271	Purchase orders and deliveries are only available at locations whose inventory usage is Store.
+2272	External supply isn't available here
+2273	Extra Details
+2275	{{count}} hospital
+2276	{{count}} hospitals
+2278	Hospital created successfully
+2279	{{name}} has been deleted successfully.
+2280	Hospital details
+2281	Hospital for Care Support
+2282	Choose a form to record information for this hospital.
+2283	Unable to load this hospital. Please try again.
+2286	Hospital Organization
+2287	Root
+2288	Review referrals addressed to this hospital, or select a department to view its referrals.
+2289	Unable to refresh hospital details. Please try again.
+2290	Hospital is required to filter by care team
+2291	Hospital is required to filter by department
+2292	Hospital is required to filter by hospital user
+2293	Hospital is required to filter by location
+2294	Review forms submitted for this hospital.
+2295	Submitted forms for this hospital will appear here.
+2296	Add cover photo
+2297	No cover photo yet. It appears on this hospital's card and page.
+2299	Hospital type is required
+2300	Hospital updated successfully
+2301	Factor
+2302	Failed to add service request
+2303	Failed to add medication to template
+2304	Failed to apply template
+2307	Failed to create category
+2308	Failed to create template
+2309	Failed to crop image. Using original image
+2310	Failed to import questionnaire
+2312	Failed to load categories
+2313	This location could not be loaded.
+2316	Couldn't load these options.
+2321	Failed to remove the tag
+2324	Failed to update category
+2327	Failed to update tags
+2328	Failed to update template
+2330	Fasting Duration (optional)
+2331	Duration value (e.g., 8)
+2332	Fasting Status
+2336	{{count}} feature selected
+2337	{{count}} features selected
+2339	Fields
+2340	File archived successfully
+2341	File conversion in progress
+2342	File conversion successful
+2345	Downloading file...
+2351	Failed to generate PDF
+2352	Error while marking file upload as complete
+2353	{{fileName}} is larger than the {{maxSize}} MB limit
+2355	Please give a name for the file
+2356	File Name
+2357	File name changed successfully
+2361	File Type
+2362	Audio
+2363	Document
+2365	Presentation
+2366	Video
+2368	Preview of {{name}}
+2369	Uploading… {{progress}}%
+2372	Showing {{start}}–{{end}} of {{total}} files
+2373	This will clear the draft and unsaved changes for all forms in this session. To keep your work for later, minimize instead.
+2374	Close and discard draft
+2375	Couldn't load the patient context for this form. Go back and try again.
+2376	Couldn't refresh this form's context. Your answers are still here. Try again before saving.
+2377	{{count}} answer couldn't be restored because the questionnaire changed:
+2378	{{count}} answers couldn't be restored because the questionnaire changed:
+2379	the selected option is no longer available
+2380	this question is no longer in the form
+2381	the question's type changed
+2382	Couldn't restore "{{title}}" — the questionnaire changed since the draft was saved.
+2383	Couldn't load "{{title}}" just now — it's still in your saved draft.
+2384	Includes {{count}} added questionnaire.
+2385	Includes {{count}} added questionnaires.
+2386	You have an unsaved entry from {{time}}. Resume where you left off?
+2387	File attachments and sections whose plugins do not support drafts could not be restored. Please re-enter those values.
+2388	Minimize and keep draft
+2389	Resume or discard the previous draft before minimizing your new changes.
+2390	This form includes file attachments or sections that cannot be saved in a draft. Submit the form or remove those values before minimizing.
+2391	Fill My Details
+2392	This visit belongs to a different patient. Check the link and try again.
+2393	Reload
+2394	This questionnaire was updated since you opened it. Reload to see the latest version — your answers will be kept where possible.
+2395	This questionnaire is for a different subject type and can't be filled here.
+2396	Filler Order
+2398	Add filters to save them
+2401	between
+2403	Filter by Priority
+2408	Cancel rename
+2409	Change operator
+2410	Delete {{name}}
+2411	ends with
+2412	Enter {{fieldType}}...
+2413	Enter key
+2414	excludes
+2415	excludes all
+2416	includes
+2417	includes all
+2418	includes all of
+2419	includes any of
+2420	is any of
+2421	is empty
+2422	is exactly
+2423	is not any of
+2424	is not empty
+2425	{{label}} <style>is</style>
+2426	Load saved filter {{name}}
+2427	Filter name...
+2428	No filters found.
+2429	No saved filters yet
+2430	not between
+2431	{{action}}{{field}}, currently {{operator}}
+2433	overlaps
+2434	Pick one
+2435	Pick one or more
+2436	Rename {{name}}
+2437	Save filter
+2438	Save current filters
+2439	Save frequently used filters for quick access.
+2440	Save name
+2441	Search {{fieldName}}...
+2442	Filter...
+2443	Select an operator for {{field}}
+2444	Filter set {{number}}
+2445	starts with
+2446	Type and press Enter to add tag
+2447	{{field}} filter value
+2448	{{field}} value, currently {{value}}
+2451	Final amount is calculated after invoice generation
+2452	Find a hospital
+2453	Choose a location to see hospitals and clinics you can book with.
+2454	Find a question…
+2457	Font Size
+2459	Footer Image
+2465	Form canvas
+2466	Questionnaire Properties
+2467	Form Settings
+2468	Applies to the whole form.
+2469	Fix the highlighted form settings before saving
+2470	Failed to discard form submission
+2478	Frequently used
+2483	Full Day Unavailable
+2485	Fully dispensed in this prescription
+2486	Fully Paid
+2490	Generate
+2491	Failed to generate QR Code
+2500	Geolocation is not supported by this browser
+2503	Global
+2508	Go to Dispenses
+2510	Go to {{page}}
+2515	Greater Than
+2516	Greater Than or Equal
+2518	Group by Parent Category
+2519	Group questions must contain at least one sub-question
+2520	Remove sub-questions before changing this question's type
+2521	has all of
+2522	has any of
+2524	Has child organizations
+2525	Has children
+2527	Has sub-departments
+2528	Has sub-locations
+2530	Header Image
+2532	Healthcare service created successfully
+2533	Healthcare service deleted successfully
+2534	Healthcare Service Details
+2535	Healthcare Service where this activity will be performed
+2536	Healthcare service not found
+2537	Healthcare service updated successfully
+2539	Healthy
+2541	Height (px)
+2542	Helper text
+2543	Shown under the question
+2544	Add guidance for the person filling this in
+2545	Hidden by conditions
+2547	Hide Advanced Fields
+2548	Hide cancelled items
+2549	Hide Category Grouping
+2552	Hide Header
+2554	Hide notes
+2555	Hide password
+2556	Hide Payment Type Grouping
+2558	Highlight
+2559	Hospital Identifier
+2564	HTML preview not available
+2565	This report is an HTML file and can't be previewed here. Download it to view.
+2569	Identifier Details
+2570	Configure the core details for this patient identifier type.
+2573	Image cropped successfully!
+2575	Image URL
+2577	Add target disease
+2578	Add group
+2579	Add recommendation
+2580	Add vaccine code
+2581	Additional details
+2582	Administered on
+2583	Administration details
+2584	Apply policy
+2585	Add {{count}} recommendation
+2586	Add {{count}} recommendations
+2587	Schedule a policy for this patient. Each recommendation is due on its policy offset from the start date.
+2588	This patient already has {{count}} recommendation. Applying a policy adds to the schedule; it does not replace it.
+2589	This patient already has {{count}} recommendations. Applying a policy adds to the schedule; it does not replace it.
+2590	Adding recommendations…
+2591	Select at least one vaccine code.
+2592	Date not recorded
+2593	Day offsets
+2594	Dose details
+2595	Dose {{number}} of {{total}}
+2596	Dose {{number}}
+2597	Dose number
+2598	Enter a dose greater than zero.
+2600	Due
+2601	{{count}} due
+2602	Due offset (days)
+2603	Due {{date}}
+2604	Duplicate {{name}}
+2605	Earliest
+2606	Earliest offset (days)
+2607	Edit immunization
+2608	Correct this record, or mark it as entered in error.
+2609	For recommendation
+2610	Contraindicated
+2611	Immune
+2612	Overdue
+2614	Forecast status
+2615	Optionally set vaccines shared by the group, then add the recommendations in it.
+2616	{{count}} item in group
+2617	{{count}} items in group
+2618	Group {{number}}
+2619	Remove the items in this group before changing it to a single recommendation.
+2620	Historical record
+2621	Reported by the patient or another provider, not administered by this team.
+2622	Mark the recommendation as complete
+2623	No due date
+2624	Not linked to a recommendation
+2625	Not given: {{reason}}
+2626	Reason not given
+2627	The date cannot be in the future.
+2628	Enter a whole number of days.
+2629	Offsets must be in order: earliest, then due, then overdue. Values cannot be equal.
+2630	Only groups can contain recommendations.
+2631	Select an item to configure its vaccines and timing.
+2632	{{count}} overdue
+2633	Overdue offset (days)
+2635	You do not have permission to manage immunization policies here.
+2636	Immunization policy applied
+2637	The policy could not be applied. Please try again.
+2639	New policy
+2640	Immunization policy created
+2641	Define the vaccines, dose schedule, and groups in this policy.
+2642	No immunization policies yet
+2643	Policies define reusable vaccine recommendations and schedules. Created policies will appear here.
+2644	Hospital templates and shared instance policies.
+2645	Reusable vaccine recommendation templates for all hospitals.
+2646	Unable to load immunization policies. Please try again.
+2647	Unable to load this immunization policy. Please try again.
+2648	Policy name
+2649	New immunization policy
+2650	This policy has no recommendations to schedule.
+2651	You can view this policy. Editing requires permission for the hospital or instance that owns it.
+2652	{{count}} recommendation
+2653	{{count}} recommendations
+2654	This policy has more than {{max}} recommendations. Choose a policy with at most {{max}} recommendations.
+2655	Recommendations
+2656	Save policy
+2657	The policy could not be saved. Your changes are still here. Please try again.
+2658	Scope
+2659	Some policy scopes could not be verified. These policies remain read only.
+2660	Search policies by name
+2661	No matching policies
+2662	Try a different policy name or clear your search.
+2663	This policy is shared by the instance. Instance policies can be edited in Administration.
+2664	Policy ownership could not be verified. Editing is unavailable until its scope is provided.
+2665	Immunization policy updated
+2666	Vaccines
+2667	Review the highlighted fields, including recommendations inside groups.
+2668	Check the policy before saving
+2669	Protects against {{diseases}}
+2670	Patient is immune
+2671	Medical precaution
+2672	Vaccine out of stock
+2673	Patient objection
+2674	Philosophical objection
+2675	Religious objection
+2676	Vaccine efficacy concerns
+2677	Vaccine safety concerns
+2678	Select why the immunization was not given.
+2679	Recommendation
+2680	Recommendation description
+2681	Choose vaccines and set when this recommendation is due.
+2682	Recommendation {{number}}
+2683	Recommendation template
+2684	The immunization was recorded, but its recommendation could not be marked complete.
+2685	Recommendation updated
+2686	Record immunization
+2687	Record a vaccine given in this visit, a historical dose, or a dose that was not given.
+2688	Record dose
+2689	Record dose of {{name}}
+2690	Immunization updated
+2691	Immunization recorded
+2692	Administered
+2693	No immunizations recorded
+2694	Doses given, reported, or not given will appear here.
+2695	This removes the item and all recommendations inside it from the template. Save the policy to apply the change.
+2696	Reported
+2698	Save immunization
+2700	No recommendations scheduled
+2701	Apply an immunization policy from a visit to schedule recommended vaccines.
+2702	Schedule preview
+2704	Policy offsets are counted in days from this date. It defaults to the date of birth.
+2705	Instance
+2706	Unknown scope
+2707	Select {{name}}
+2708	Select a policy
+2709	Select a reason
+2710	Select vaccine
+2711	Series
+2712	Doses in series
+2713	Not given
+2714	Subpotent
+2715	Subpotent dose (may need to be repeated)
+2716	Subpotent reason
+2717	Target diseases
+2718	Policy template
+2719	Timing
+2720	Optional. Use whole days, in order from earliest to overdue.
+2721	Unsaved changes
+2722	Vaccine not specified
+2723	Update status of {{name}}
+2724	Vaccine
+2725	Vaccine codes
+2726	Select the vaccine.
+2727	Import
+2728	Import from a JSON file
+2729	Import from URL
+2730	Import Questionnaire
+2731	Choose a questionnaire JSON file, then review its title and slug before creating a draft.
+2732	The questionnaire JSON file must be 5 MB or smaller.
+2733	{{subject}} questionnaires cannot be imported in this scope.
+2734	Import Questions
+2735	Add your first question or use Import Questions to bring them in from a URL or JSON.
+2736	Important Note
+2737	Importing
+2738	in
+2740	In plain words
+2741	In Range
+2742	In Transit
+2743	Include
+2744	Include all
+2746	Include filters
+2747	Include rules
+2750	Incoming Deliveries
+2751	Items are in transit or have arrived at <strong>{{ location }}</strong>. Verify and mark them as received.
+2752	Incoming Transfer
+2755	Incomplete: {{ count }}
+2757	Individual Bed Names
+2762	Insert
+2763	Insert template
+2764	Install
+2765	Installing
+2766	Instance Order
+2768	Insufficient stock
+2770	Intake Chart
+2771	Integer
+2772	Intended Routes
+2773	Intent
+2775	Internal Type
+2776	Interpretation
+2777	Untitled interpretation rule
+2780	Enter a valid range — the lower value must not exceed the higher value
+2783	Invalid email address
+2784	Invalid email format
+2785	Invalid input format
+2786	Invalid JSON: please check the format and try again
+2787	Invalid latitude
+2789	Invalid longitude
+2790	Invalid meta JSON
+2791	Invalid organization type
+2796	Invalid phone format
+2797	Invalid QR code
+2798	Please enter a valid quantity
+2799	Invalid regular expression pattern.
+2801	Please enter a valid URL
+2802	Invalid URL format
+2803	Invalid value
+2805	Inventory Item
+2806	Inventory and pharmacy are only available at locations whose inventory usage isn't None.
+2807	Inventory and pharmacy aren't available here
+2808	Inventory Usage
+2809	Consumption
+2815	Invoice Balanced
+2819	Invoice Details
+2820	Invoice Generated
+2821	This invoice has active payments or credit notes. Cancelling this invoice will not automatically cancel those transactions. You may need to cancel the payments or issue refunds as needed.
+2822	This invoice includes non-medication items.
+2830	Invoice Not Generated
+2833	Invoice Number Expression
+2834	{current_year_yy}: Current year (2 digits)
+2835	{current_year_yyyy}: Current year (4 digits)
+2836	f'#INV-{invoice_count + 100}-{current_year_yy}'
+2837	{invoice_count}: Auto-incremented Invoice count
+2838	Other Characters
+2839	Supported variables:
+2840	To have an invoice with only medications, cancel this invoice and create a new one.
+2842	Invoice Status
+2850	Inward Purchase Entries
+2851	IP/OP/OBS/EMR number
+2852	is
+2853	is already selected
+2854	Is component
+2855	Is Derived
+2856	is not
+2857	Is on
+2862	Issuer
+2863	Issuer Type
+2864	{{count}} to fix
+2866	Item Condition?
+2867	Item Price
+2868	Item Type
+2870	You’ve already added items for <strong>{{location}}</strong>, but haven’t marked them as dispensed. <br> <br> Switching to a new location will discard your current list.
+2872	{{count}} item created successfully
+2873	{{count}} items created successfully
+2875	Items Returned
+2876	{{count}} item saved successfully
+2877	{{count}} items saved successfully
+2880	Items to Dispatch
+2881	Items to Receive
+2882	Items to Return
+2883	Items updated to stock
+2885	Please select a JSON file
+2887	Keep this location active as a linked, billable location.
+2888	Keep these codes safe. Each code can only be used once.
+2889	Keep open
+2890	Enter
+2896	Enter {{orgType}} name to find hospitals.
+2897	Landscape
+2901	Last calculated {{time}}
+2902	last {{count}} days
+2903	Last {{count}} months
+2904	Last {{count}} weeks
+2905	Last edited by {{name}}
+2906	Last Login
+2909	Last month
+2911	Last Updated
+2913	Last Week
+2914	Last year
+2916	Latitude
+2917	Layout
+2918	Single column
+2919	Two columns
+2920	Wide end
+2921	Wide start
+2923	Less Than
+2925	Less Than or Equal
+2927	License
+2929	{{name}} is a modified version of CARE, © 2024 Open Healthcare Network, used under the MIT license.
+2928	Third-party software is used in Hospital Manager, including the respective licenses and versions.
+2930	View the MIT license and copyright notice
+2931	Third-Party Software and Licenses
+2932	This link is already pinned.
+2933	Link Department
+2934	Link ID
+2935	Link Service Account
+2936	Link Service Account to Hospital
+2937	Search for a service account and assign to role to add them to the hospital
+2938	Link Service Account to Organization
+2939	Search for an existing service account and assign a role to link them to organization
+2940	Link to Department
+2941	Link to Organization
+2942	Link User
+2943	Link User to Department
+2944	Link a new department
+2945	Link User to Hospital
+2946	Search for a user and assign a role to add them to the hospital.
+2947	Link User to Organization
+2948	Search for an existing user and assign a role to link them to the organization.
+2949	Add or remove hospitals and set or change the Home Hospital
+2950	Linked Locations
+2951	Linked Patient
+2952	Linked Patient Details
+2954	Load from order
+2957	loading
+2958	Loading appointment details...
+2960	Loading visit...
+2961	Loading healthcare service...
+2964	Loading organizations...
+2966	Loading templates...
+2968	Location associated successfully
+2969	Location Created
+2970	Location Description
+2972	Location disassociated successfully
+2973	Location Form
+2976	Cabinet
+2979	Jurisdiction
+2980	Road
+2982	Site
+2987	Location Information
+2995	Location order updated successfully
+2996	Location removed successfully
+2998	Location where the activity is being performed.
+2999	All forms
+3000	Anyone
+3001	Selected form
+3002	Selected person
+3003	Review forms submitted for this location.
+3004	Submitted forms for this location will appear here.
+3005	Location Updated
+3006	Location updated successfully
+3012	Logic
+3013	Choose when this question appears. With no rules it is always shown.
+3015	Logo
+3017	LOINC Code
+3018	Longitude
+3020	Lot/Batch
+3021	Lot/Batch Number
+3022	Lot Number
+3023	Manufacturing lot or batch number
+8572	Low stock
+3024	Make this hospital public
+3025	When enabled, this hospital will be visible to the public and can be discovered by anyone using the platform
+3026	Make the template public
+3027	When enabled, patients can self-book appointments for slots in this schedule
+3028	Manage
+3029	Manage Assignments
+3030	Manage and view questionnaires
+3031	Manage and view roles
+3032	Manage and View ValueSets
+3034	Manage Charges
+3036	Manage value sets for this hospital
+3037	Manage healthcare services for your hospital
+3038	Manage instance patient identifier config
+3039	Create, edit and delete your medication prescription templates
+3040	Manage and view observation definitions
+3045	Manage Patient Identifier Config
+3046	Manage your product inventory
+3047	Manage Roles and Permissions
+3048	Manage service account token for {{username}}
+3050	Create, edit and delete your service request templates
+3051	Manage and view Specimen Definitions
+3052	Manage your product suppliers and vendor organizations
+3053	Manage tag configuration
+3055	Manage Token
+3056	Manage token queues for this hospital
+3057	Manage User
+3058	Managed responsibility added successfully
+3059	Managed responsibility removed successfully
+3060	Managed Responsibilities
+3061	Responsibilities this one can govern.
+3063	Managing organization added successfully
+3064	Managing organization removed successfully
+3065	Managing Organizations
+3066	Role organizations that can govern this one.
+3067	Manufacture Date
+3068	Manufacture date cannot be in the future
+3070	Map
+3071	Mark Active
+3072	Mark as Abandoned
+3073	Mark as Already Given
+3074	Mark as Approved
+3078	Mark as collected
+3082	Mark as Damaged
+3084	Mark as Draft
+3085	Mark this order as entered in error?
+3087	Mark as Entered in Error with Active Payments
+3089	Are you sure you want to mark this payment as entered in error? This indicates that the payment record was created by mistake and should not have been recorded.
+3092	Mark as In Progress
+3097	Mark as preferred
+3099	Mark as revoked
+3101	Mark Complete
+3106	Mark Inactive
+3107	Are you sure you want to mark this delivery order as abandoned? This action indicates that the order was discontinued before completion. This action cannot be undone.
+3108	Are you sure you want to mark this delivery order as draft? This action cannot be undone.
+3109	Are you sure you want to mark this delivery order as entered in error? This action indicates that the order was created by mistake and should not have been recorded. This action cannot be undone.
+3110	Mark Prescription Complete
+3111	Mark Resolved
+3112	You can use markdown to format your hospital description
+3113	Marked as preferred
+3114	Marked for deletion. Click save results to delete.
+3115	{{count}} match
+3116	{{count}} matches
+3117	Matching submissions
+3118	Max
+3119	Maximum Applicable Discounts
+3120	The maximum number of discount components that can be applied to a single invoice. Set to 0 for no discount.
+3121	You cannot add more than {{count}} items in a single delivery.
+3122	Select at most {{count}} deliveries at a time.
+3124	You cannot add more than {{count}} items in a single request.
+3127	Max Value
+3128	Maximum {{count}} characters are allowed
+3131	Medication actions
+3132	Medication added
+3133	Medication added successfully
+3134	Medication added to template "{{template}}"
+3135	Medication Administration
+3140	Medication Dispenses
+3141	{{medication}}: {{error}}
+3142	Medication History
+3143	Showing {{shown}} of {{total}} medications. Some older medications may not be displayed due to the large number of records.
+3145	{{name}} ({{count}} orders)
+3147	Medication request removed successfully
+3148	Medication request status updated successfully
+3151	Medication return completed successfully
+3152	Medication return created successfully
+8573	Track returned medicines and their status.
+3153	Return for <strong>{{patient}}</strong>
+3154	Medication return not found
+3161	Apply a saved template to quickly prefill medication prescriptions
+3163	Medications billed successfully
+3164	{{count}} medication(s)
+3165	Medications to include
+3171	Medicine Returns
+3172	Member added successfully
+3173	Member already added
+3174	Member removed successfully
+3177	Metadata
+3179	Select Method
+3180	Metric
+3181	Microphone permission denied
+3183	Min
+3185	Min value must be <= max value
+3186	Min Value
+3187	Min. Volume
+3188	Mine
+3189	Minimize
+3191	min per patient
+3195	Model Number
+3199	Monetary components saved successfully
+3208	MOV file not supported in this browser
+3209	MOV files are only supported in Safari browser. Please use Safari to view this file or download it to play locally.
+3215	Move Down
+3216	Move Earlier
+3217	Move Later
+3218	Move {{count}} question
+3219	Move {{count}} questions
+3220	Move question down
+3221	Move question up
+3226	Move Up
+3227	Moving
+3229	Multi Invoice
+3233	My Doctors
+3234	My {{noun}}
+3237	{{count}} discontinued nutritional product(s) hidden
+3238	{{count}} question
+3239	{{count}} questions
+3240	{{count}} section
+3241	{{count}} sections
+3244	Name Type
+3245	Names
+3246	Navigate
+3249	Use negative values for invoice-level discounts
+3251	Net Content
+3255	Never Logged In
+3257	New Backup Codes
+3258	New Dispense
+3260	Confirm New Password
+3261	Your new password <strong>must not match the old password </strong> 
+3262	Your new password must not match the old password
+3263	New password is not valid.
+3264	New Session
+3265	New Thread
+3267	Newest first
+3272	Next pharmacy action?
+3273	Next response
+3275	Next year
+3280	This patient does not have an active billing account. Proceeding with this action will create a new billing account for the patient.
+3281	There are no active delivery items. Show cancelled items to view abandoned entries and entries marked in error.
+3282	No active dispenses
+3283	Every dispense in this order has been cancelled. There are no active medications to bill or dispense.
+3286	No activity definition categories found
+3287	No activity definition found
+3288	This category doesn't have any activity definitions yet
+3292	No alternative names added
+3293	Nothing to submit yet — answer at least one question
+3296	No availabilities yet
+3301	There are no beds directly in this location. Open one of the areas below.
+3305	No care team members
+3306	No categories found for this resource type
+3307	No categories found for "{{term}}".
+3308	No changes to save
+3309	No charge item definition categories found
+3310	No charge item definition found
+3314	This category doesn't have any charge items yet
+3315	No child locations found
+3316	No child tags found
+3317	Looks like you haven't created a child Tag
+3318	No comments available
+3321	No configs found
+3324	No contact points added
+3325	No country found
+3328	No Deleted Observation
+3329	No observations were deleted / No observation history found.
+3331	No departments assigned
+3332	No departments found
+3333	No Departments or Teams found
+3334	No Description
+3336	No devices found
+3337	No devices match your search criteria
+3343	No discount codes found
+3344	No discount components available for this hospital
+3346	No discounts configured
+3349	No Dispense Orders Found
+3350	No dispense orders match your search criteria
+3354	Type a number for suggestions
+3359	Try adjusting your filters or create a new visit
+3360	No existing templates yet
+3361	No additional details provided
+3363	Try another location, hospital type or name.
+3364	No value sets match these filters. Try another search or status, or create one for this hospital.
+3368	Upload a file to keep it alongside this record.
+3369	No frequency found
+3370	No healthcare services found
+3371	No icons found
+3372	No image found
+3373	No informational codes
+3374	No apps installed yet
+3375	Apps you install from the App Store, or add yourself, show up here.
+3377	No interpretations configured
+3378	No inventory items found
+3379	There are no inventory items in this location yet or try adjusting your filters
+3381	No items added yet. Use the selector below to add items.
+3383	No items have been dispensed yet.
+3385	No items in this template
+3387	No items to add
+3388	No items to print
+3389	No items to save
+3391	No location found
+3394	No locations assigned to this service
+3396	No locations available
+3397	No location history found for this visit
+3400	No lots found
+3401	No managed responsibilities added yet
+3402	No managing organizations added yet
+3404	No discount codes match this search
+3405	No discount components match this search
+3406	No matching informational codes
+3407	No matching items found
+3408	No permissions match your search
+3409	No matching responses
+3410	Try a different form, submitter, or status, or clear your filters to see all submissions.
+3411	No matching tax codes found
+3412	No matching tax components found
+3413	No Medication Dispenses Found
+3414	No medication returns found
+3415	There are no medication returns to display
+3420	No Medications Found
+3421	No medications have been dispensed yet
+3427	No notes available
+3428	No Nutritional Products
+3429	No nutritional products found for this visit.
+3430	No nutritional products to administer
+3431	No observation definitions found
+3433	No observations entered
+3434	No orders found
+3435	No orders found based on the selected filters
+3438	No organization associated
+3439	No organization found
+3441	No organizations selected
+3448	No Patients Found
+3454	You do not have permission to edit this value set
+3459	No observation charts configured
+3460	No plottable values
+3464	No prescription in queue for this location
+3467	No previous versions yet
+3468	No Price Components
+3471	No product definition added
+3472	No product knowledges found!
+3473	No product linked
+3474	No product selected
+3475	No products found
+3476	This category doesn't have any products yet
+3477	No question matches that search.
+3478	No questionnaires found
+3479	No questions added yet!
+3483	No recent items
+3484	No Records Found
+3485	No remarks
+3491	No resources found
+3492	No responses found
+3496	No responsibility assignments added
+3497	No roles found
+3498	No routes added
+3499	No schedule templates found for this month.
+3500	No scheduled exceptions found
+3501	No search options available
+3502	No service accounts found
+3507	No slots available
+3509	No specimen definitions found
+3510	No specimen history available
+3511	No Specimens Available
+3512	Use the {{star}} icon to add to starred
+3514	No Stock
+3517	No storage guidelines added
+3518	No sub-organizations found
+3519	No Supply Deliveries Found
+3520	No supply requests found
+3523	No tag configs found
+3526	No tags or groups found
+3527	No tax codes found
+3528	No tax components found
+3529	No taxes configured
+3530	No templates found
+3531	No templates match your search criteria.
+3532	No templates yet
+3533	No test results have been recorded yet. Click 'Create Report' to add test results
+3534	No {{resource_type}} token categories yet
+3535	Add a category to issue tokens against these schedules.
+3536	No token categories found
+3537	Nothing matches "{{search}}". Try searching by a different name or shorthand.
+3543	No update available
+3547	No valid requests to dispense
+3548	No value sets found
+3549	No vendor found
+3550	No questions to show — every question in this form is hidden by its visibility conditions.
+3554	No workspaces found
+3556	Non Stock
+3561	Not counted
+3563	Not dispensed or substituted yet
+3564	Not Equals
+3569	Note added
+3570	Note for {{name}}
+3573	All Discussions
+3574	View and manage visit notes discussion threads
+3575	The message was delivered
+3576	Be the first to send a message
+3577	Check delivery
+3578	Choose a template or enter a custom title
+8574	Shift + Enter to send
+3579	Create a new discussion thread to organize your conversation topics.
+3580	We could not confirm whether your message was delivered. Refresh and check the discussion before sending it again.
+8575	Review and continue care-team discussions for this visit.
+8576	Review and continue care-team discussions for this patient.
+3581	Discussion
+3582	Discussion title
+3583	Discussions
+3584	Your changes could not be saved. The draft is still available; try again.
+3585	Edit message
+3587	Enter discussion title...
+3588	Failed to create thread
+3589	The discussion could not be refreshed. Try again.
+3590	Load older messages
+3594	Edit history ({{count}} changes)
+3595	Edit history ({{count}} change)
+3596	Discussion messages
+8577	New Discussion
+3597	No discussions yet
+3598	Please enter a custom title for thread
+3599	You cannot access this discussion.
+3600	Refresh discussion
+3601	Give this discussion a title that helps the care team find it.
+3602	Rename discussion
+3603	The discussion title could not be saved. Try again.
+3604	I checked; retry sending
+3605	Your message could not be sent. The draft is still available; try again.
+3607	Start the Conversation
+3608	Start New Discussion
+3609	Thread created successfully
+3611	Unknown author
+3612	Welcome to Discussions
+3613	Start a new discussion or select an existing thread to begin messaging
+3614	You do not have permission to send or edit messages in this discussion.
+3616	now
+3620	Must be at least {{min}}
+3622	Number of slots:
+3623	Nurse
+3624	Nutrition
+3625	Nutritional Product
+3626	Nutritional Product Administration Record
+3627	Nutritional Product Administration saved
+3628	Specify additional details about how and where this observation is performed
+3629	Enter the basic details and type of the observation
+3630	Observation code
+3631	Add components if this observation needs to collect multiple related values
+3632	List of components that make up this observation definition
+3633	Observation definition created successfully
+3634	Observation definition not found
+3635	Observation definition updated successfully
+3636	Observation Definitions
+3638	Observation Interpretation
+3639	{{display}} when value is between {{min}} and {{max}}
+3640	{{display}} when value is less than {{max}}
+3641	{{display}} when value is greater than {{min}}
+3642	Either root-level or component-level observation interpretations can be added, not both
+3643	{{display}} when value is in {{valueset}}
+3644	Observation Requirements
+3645	Observation Result Requirements
+3646	Observations that are required to be collected.
+3649	Occurrence
+3650	of
+3651	Current Password
+3653	 on emergency basis
+3656	Only active or draft payments can be moved to another account
+3657	Only billable charge items can be moved to another account
+3659	Onset can't be in the future
+3660	Onset Date
+3661	Future dates are blocked for onset
+3665	Open Healthcare Network
+3674	Operational Status
+3675	Operator
+3676	Option Value
+3678	{{count}} option selected
+3679	{{count}} options selected
+3680	or
+3681	or add to existing template
+3684	Actions for {{title}}
+3685	Order created successfully
+3686	Order marked as approved successfully.
+3687	Order successfully marked as {{status}}
+3688	Order Tags
+3689	Order updated successfully
+3691	Ordered {{time}}
+3694	Organizations help you manage hospitals, users, and resources efficiently. Contact your administrator to get access.
+3696	This organization is already linked
+3697	View the organizations within this organization.
+3698	Organization created successfully
+3699	Organization deleted successfully
+3700	View hospitals associated with this organization.
+3701	You don't have access to any organizations yet.
+3702	View patients associated with this organization.
+3705	View service accounts associated with this organization.
+3706	View users associated with this organization.
+3708	Error while fetching organizations
+3709	Organization settings are not available for this questionnaire in this view.
+3710	Organizations updated
+3711	Organizations updated successfully
+3712	Origin
+3714	Origin is required
+3715	Original Name
+3716	Original Order
+3718	Other date
+3720	Other Items
+3721	Other question types
+3723	Other Tags
+3727	out
+8578	Out of stock
+3730	Outgoing Deliveries
+3731	Outgoing Transfer
+3739	Override with local value
+3743	Pack Qty
+3744	Enter a whole number of packs greater than zero.
+3745	Pack Size
+3746	Enter a whole-number pack size greater than zero.
+3747	Packages
+3748	{{count}} packages
+3750	Page Margins (mm)
+3752	Orientation
+3753	Page Settings
+3754	Page Size
+3755	A4
+3756	A5
+3757	Legal
+3758	Letter
+3759	Page {{current}} of {{total}}
+3760	Pagination
+3764	More pages
+3768	Parent Tag
+3769	Parent value set
+3770	Part Number
+3772	Partial: {{ count }}
+3773	Partially Dispensed
+3781	Password is required
+3784	Password Setup Method
+3786	Password updated successfully
+3792	Past Prescriptions
+3794	Past revision
+3796	Paste a questionnaire JSON URL
+3804	Patient Clinical History
+3806	Auto-incremented patient count
+3813	This patient has {{ count }} other unbilled prescriptions
+3824	Patient ID
+3825	Patient Identifier Config
+3828	Patient Instruction
+3834	Patient Not Found
+3837	Patient Prep
+3838	Patient Preparation
+3842	It appears that there are patient records that contain the same phone number as the one you just entered.
+3887	Patients per Slot
+3897	Payment has been collected.
+3902	Payment Pending
+3907	Payment status
+3911	Payment Timeline
+3915	Failed to change account for payments
+3916	Payments moved to new account successfully
+3919	PDF
+3922	PDF Preview Not Available
+3923	Your browser doesn't support inline PDF viewing. Please open the PDF in a new tab.
+3925	Pending changes
+3926	{{count}} item ready to save
+3927	{{count}} items ready to save
+3928	{{count}} report is pending final review
+3929	{{count}} reports are pending final review
+3931	Pending orders for this patient
+3932	Pending Specimen Collection
+3936	Performed By
+3937	Performed On
+3938	Performer
+3942	Permission
+3947	Permitted Data Type
+3948	Permitted Unit
+3949	Personal Information
+3951	Pharmacy & Inventory
+3955	Phone number not found
+3960	Pick an end date, or apply as open-ended
+3961	Pick a start date
+3962	PIN
+3964	This page is already pinned to your dashboard. You can unpin it from the dashboard if you wish to pin a different page.
+3965	Pin current page
+3966	Pin this page to your dashboard for quick access.
+3967	You have reached the maximum of {{max}} pinned links for this hospital. Please unpin an existing link before adding a new one.
+3968	Pin page
+3969	Enter a title for the pinned link
+3973	Enter the basic details of the product
+3974	Specify definitional details about the product - dosage, route, etc.
+3975	Add intended routes of administration
+3976	Add storage guidelines for this product
+3977	This question is always shown.
+3978	Show this question when {{summary}}.
+3980	Planned Location
+3981	Play
+3982	Play Audio
+3983	Please check your messages
+3984	Please enter a name!
+3985	Please enter a valid reason!
+3986	Please confirm your new password
+3988	Please enter your current password.
+3990	Please fill all results
+3991	Please fix the errors in the highlighted fields and try submitting again.
+3992	Please select at least one delivery
+3994	Please select a department
+3996	Please select a role
+3997	Please select both service account and role
+4000	Amended
+4001	In {{intake}} · Out {{output}}
+4002	Net
+4003	not recorded
+4004	{{count}} entry in {{unit}} is not counted, as it is in another unit. The table lists it.
+4005	{{count}} entries in {{unit}} are not counted, as they are in another unit. The table lists them.
+4006	Running balance since {{start}}: {{value}} {{unit}}
+4007	Running balance since {{start}}: {{value}} {{unit}} (incomplete)
+4008	Running balance
+4009	so far
+4010	{{title}}: {{count}} periods, latest net {{value}}. Use the arrow keys to move between periods.
+4011	Total in
+4012	Total out
+4013	Change since the previous reading
+4014	{{title}}: {{count}} readings, latest {{value}}, {{outOfRange}} outside the normal range. Use the arrow keys to move between readings.
+4015	No default ranges are set for this patient, so readings are flagged only by ranges recorded with them.
+4016	Default ranges flag each measurement on its own: no total score is calculated.
+4017	Default ranges: {{titles}}. They flag each measurement on its own: no total score is calculated.
+4018	Entered by {{name}}
+4019	Critically high
+4020	Critically low
+4021	{{count}} d gap
+4022	{{count}} h gap
+4023	Above range
+4024	Below range
+4025	Critical limit
+4026	Limit
+4027	Readings missing
+4028	Loading older readings…
+4029	Visit end
+4030	Visit start
+4031	No readings in this window. Open a chart to see its history:
+4032	No readings in this window:
+4033	Reference range hidden: readings are in {{unit}}
+4034	{{label}}: {{range}}
+4035	{{label}}: {{range}} {{unit}}
+4036	No default range for this patient
+4037	default
+4038	default: {{title}}
+4039	recorded with the reading
+4040	Reading
+4041	{{count}} reading in {{unit}} is not drawn, as it is in another unit. The table lists it.
+4042	{{count}} readings in {{unit}} are not drawn, as they are in another unit. The table lists them.
+4043	{{series}} {{label}}: {{range}} {{unit}}
+4044	Measurement
+4045	Showing the latest {{count}} times. Open a chart's history to see older readings.
+4046	Time window
+4047	Showing the latest {{count}} readings
+4049	Chart
+4051	24h
+4052	72h
+4053	7 days
+4054	No readings in the last 72 hours, so this shows the last 7 days.
+4055	No readings in the last 7 days, so this shows all readings.
+4056	No readings in the last 7 days, so this shows the whole visit.
+4058	Plugin Actions
+4059	+{{count}} more
+4060	Portrait
+4061	Position
+4063	PR
+4064	Preference
+4065	Preferred
+4066	Prefix
+4068	Preparation
+4070	Prepared date
+4071	Preparing...
+4074	Preparing your bill…
+4075	Creating the invoice. Payment collection opens next.
+4078	Prescribed On
+4081	Prescription cancelled successfully
+4082	Prescription completed successfully
+4083	Add any notes for this prescription...
+4084	Prescription Preview
+8579	Review prescriptions and dispense medicines for this location.
+4086	Prescription reactivated successfully
+4087	Billing Pending
+4090	Preserve Header Space
+4091	Presumed
+4093	Preview Bed Names
+4094	Preview of cropped image. Click upload to save.
+4095	Preview questionnaire
+4096	Preview Rx
+4097	Preview Selected Rx
+4098	Preview Template
+4099	Preview ValueSet
+4101	Previous month
+4102	Previous response
+4104	Previous year
+4106	Price Components
+4107	Price Summary
+4108	Pricing Components
+4111	Primary member updated
+4115	Print All QR Codes
+4116	Print all {{title}} responses
+4118	Images printed at the top and bottom of the document.
+4120	Custom Margins
+4122	Printed at the bottom of the last page.
+4123	Print Header
+4124	Replaces the logo and hospital details at the top of the document.
+4125	Enter the text to display as the header when printing documents for this hospital
+4127	Couldn't load the {{images}} for this document. The image's host may not allow Hospital Manager to use it. Ask an administrator to check the hospital's print template.
+4129	Print Invoices
+4130	Printed beside the hospital's name and address.
+4131	Leave blank to use the default margin ({{mm}} mm).
+4132	Margins can't be negative.
+4133	Document default
+4134	Paper size, orientation and margins.
+4135	Default (A4)
+4137	Print QR Codes
+4139	Print Report
+4140	Print Rx
+4142	Print Selected Rx
+4143	Print Setup
+4144	What happens when the document opens.
+4145	Starts with a copy of the default template. Changes apply only to {{name}} prints.
+4146	Customize {{name}} template
+4147	Used for every document that doesn't have its own template.
+4148	Not set up. Documents print with the standard layout.
+4149	Edit {{name}} template
+4150	Documents without their own template will print with the standard layout.
+4151	Remove {{name}} template?
+4152	This template will be deleted.
+4153	{{name}} prints will use the default template.
+4154	{{name}} prints will use the standard layout.
+4155	Reset {{name}} template?
+4156	Standard layout
+4157	{{name}} Template
+4158	Used for {{name}} prints instead of the default template.
+4159	No print in Hospital Manager uses this identifier. It is kept until you remove it.
+4160	Uses the default template
+4161	Uses the standard layout
+4162	Print Templates
+4163	Configure print layouts, branding, and page settings for this hospital
+4164	Print templates updated successfully
+4165	Print this response
+4167	Text repeated across every page.
+4168	Opacity (0–1)
+4169	Opacity must be between 0 and 1.
+4170	Printed by
+4172	Priority must be non-negative
+4174	PRN Nutritional Products
+4176	This procedure is already listed. It will be recorded again as a separate procedure.
+4182	Proceed to Dispense
+4183	Process Specimen
+4184	{{action}} Processing Step
+4185	Add specific details about how this processing step was performed
+4186	Enter the specimen processing step details here
+4187	Select processing step...
+4188	Processed
+4190	Processing Method
+4191	Processing steps
+4192	{{count}} step
+4193	{{count}} steps
+4196	Select a charge item definition to associate with this product for billing purposes. This will be used when generating charges for this product.
+4197	Product created successfully
+4198	Product Definition
+4199	Product Details
+4201	HSN Code
+4202	Product knowledge created successfully
+4203	Product knowledge deleted successfully
+4204	Base information about this product
+4205	Alternative names for the product
+4206	Product Knowledge Not Found
+4207	Select the product knowledge this product is an instance of
+4208	Product knowledge updated successfully
+4209	Product not available. Please select a substitute.
+4210	The requested product could not be found
+4211	Product Type
+4212	Product updated successfully
+4213	Show a warning banner when working on production to remind you to be careful with write operations.
+4214	WARNING: You are on PRODUCTION! Be careful with write operations.
+4215	Products
+4216	Add language
+4217	Add qualification
+4218	A1 · Beginner
+4219	A2 · Elementary
+4220	B1 · Intermediate
+4221	B2 · Upper intermediate
+4222	C1 · Advanced
+4223	C2 · Proficient
+4225	Languages
+4226	Languages used to communicate with patients and colleagues.
+4227	Degree
+4228	This degree is no longer available. Choose an available degree or remove this qualification before updating qualifications.
+4229	Could not load available degrees.
+4230	Each language can only be added once.
+4231	Edit {{section}}
+4232	Issuing authority
+4233	Language {{number}}
+4234	Let colleagues know which languages you communicate in.
+4235	Could not load languages.
+4236	Last signed in
+4237	Has not signed in yet
+4238	No degrees have been configured for this deployment.
+4239	No communication languages added.
+4240	No qualifications added.
+4241	Profile picture deleted
+4243	Preferred language
+4244	Proficiency
+4245	Qualification {{number}}
+4246	Qualifications
+4247	Professional degrees and registration details.
+4248	Keep your professional degrees and registration details together.
+4249	Remove language {{number}}
+4250	Remove qualification {{number}}
+4251	Remove responsibility {{number}}
+4252	Responsibility {{number}}
+4253	Search degrees
+4254	Manage your password and protect access to your account.
+4255	Select a degree
+4256	Select a language
+4257	Service account
+4258	Property
+4259	Proposal
+4260	Proposed
+4262	Publisher
+4268	Put this dispense on hold?
+4269	Put in Preparation
+4270	Cannot resume preparation once an invoice has been fully paid.
+4272	This will pause the dispense order. In-progress items will be marked as on hold. You can resume from the prescriptions queue.
+4273	Cannot put on hold once an invoice has been fully paid.
+4274	QR Code Scanned Successfully
+4275	QR Codes
+4276	QR code generated successfully
+4281	Quantity must be greater than 0
+4283	Quantity questions need a unit value set — pick one under Unit Options
+4284	Question
+4285	Set how this question works and what data it captures.
+4286	Question Behaviour & Data Capture Settings
+4287	Bind an observation code to link this question's answers to clinical observation records. Codes are picked from the system observation valueset.
+4288	Reusable snippets users can insert into the answer by typing "/".
+4289	Question Title
+4290	Every question needs a title
+4291	Question Type
+4292	Choice
+4293	Date Time
+4295	Structured
+4296	A simple yes/no question that users can answer with a single click.
+4297	Presents a list of predefined options for users to choose from.
+4298	Lets users select a specific date from a calendar.
+4299	Lets users select both a date and time.
+4300	Collects numbers with decimal points (like 3.14 or 2.5).
+4301	Shows text or instructions to users without collecting any answers.
+4302	A container for organizing related questions together. Must contain at least one question.
+4303	Collects whole numbers (like 1, 2, 3).
+4304	Collects a number with its unit of measurement (like 5 kg or 2 hours).
+4305	A short text field for brief answers like names or single-line responses.
+4306	A specialized question type for collecting specific types of medical data.
+4307	A larger text area for longer responses like descriptions or detailed explanations.
+4308	Lets users select a specific time of day.
+4309	Collects website addresses or links.
+4310	This question will appear only when the selected conditions are true.
+4311	Question Visibility Conditions
+4313	This form's actions failed to run, so nothing was saved. Ask the form's author to check its actions.
+4314	This submission has {{count}} operations; the server accepts at most {{max}} in one save. Remove some files or split the forms.
+4315	This form has circular visibility conditions. The affected questions are disabled. Ask a form administrator to correct the conditions before using this form.
+4316	Questionnaire cloned successfully
+4317	Questionnaire created successfully!
+4318	Default option: {{option}}
+4319	Your changes could not be saved on this device. Keep this page open until you submit the questionnaire.
+4320	Failed to load questionnaire. Please try again later.
+4321	Questionnaire Imported Successfully
+4323	Response amended
+4324	This action cannot be undone. The questionnaire response will be marked as entered in error and will appear as invalid in the system.
+4325	Questionnaire Response Logs
+4326	Questionnaire response marked as entered in error
+4328	Failed to submit questionnaire
+4329	{{forms}} could not be included in this save. Reload the page and try again.
+4330	"{{title}}" can only be submitted from a visit. Open it from the patient's visit and try again.
+4331	Questionnaire submitted successfully
+4332	Questionnaire updated successfully
+4333	Questions
+4334	Question count
+4335	Questions outline
+4346	Quick Finder
+4348	Quick Select
+4349	Raise Stock Request
+4350	Ranges
+4351	Ranges and value sets cannot be used together
+4354	Re-visit allowed days
+4355	Re-visit consultation charge
+4356	Reactivate Prescription
+4357	Read more
+4358	Read only
+4359	Displayed, but can't be answered.
+4360	Re-admission
+4363	Ready to save
+4366	Enter reason for Medication
+4371	Rebalance
+4372	Rebalancing
+4373	Receive & Update Stock
+4374	Received Date
+4375	Received Qty.
+4376	Received at
+4377	Receiving Status
+4381	Recommended aspect ratio for the image is {{aspectRatio}}.
+4382	Reconciliation Type
+4383	Record Credit Note
+4384	Record Intake
+4385	Record Intake Now
+4386	Record Statement
+4402	Redo
+4404	Reference No
+4407	Reference Range
+4409	Referral actions
+4410	Add an active request form before activating this referral availability.
+4411	Add record
+4412	Choose an accessible record belonging to this patient. People with access to this referral can view the shared record.
+4413	Add request information
+4414	Add response
+4415	Additional note (optional)
+4416	Add any context for the receiving team
+4417	Try another search or status filter.
+4418	All accessible users
+4419	All patient records
+4420	Referral appointment
+4421	The referral context is invalid.
+4422	Checking referral link…
+4423	This referral belongs to a different patient.
+4424	You do not have permission to link appointments to this referral.
+4426	Link appointment to referral
+4427	The appointment is booked. It could not be linked to the referral.
+4429	Could not check whether this appointment is linked.
+4430	This appointment is linked to {{title}}.
+4431	This appointment has been booked but is not yet linked to {{title}}.
+4433	Appointment and visit
+4434	Assign team members and their roles to coordinate this referral.
+4435	Find team members in
+4436	Attached files
+4437	Sharing uploaded file…
+4438	Attached {{date}}
+4439	Referral availability
+4440	Referral availability created
+4441	You do not have permission to delete this referral availability.
+4442	The referral availability could not be deleted. Try again.
+4443	Referral availability deleted
+4444	Unable to load referral availability.
+4445	Page {{page}} of {{total}}
+4446	Unable to save referral availability. Review the details and try again.
+4447	Configure where referrals can be sent, the forms required, and the team assigned to new referrals.
+4448	Referral availability updated
+4449	Back to editing
+4450	Book appointment
+4453	Cancel referral
+4454	Change destination
+4455	Change status
+4456	Change this referral to {{status}}?
+4457	Please review the highlighted answers before sending the referral.
+4458	Choose the clinical record that contains the item you want to share.
+4459	Reason and clinical context
+4460	Complete referral
+4461	Confirm that the consultation is finished and the response and any supporting records have been shared with the referring team.
+4462	No completed response form has been recorded. Make sure the outcome has been shared with the referring team before completing this referral.
+4463	This referral is completed.
+4464	Referral forms
+4465	Request forms capture the referral details. Response forms capture the receiving team's findings. Only active questionnaires with the Referral subject type can be added. An active request form is required to activate this destination.
+4466	Configure a destination
+4467	Could not load these details. Please try again.
+4468	Add referral availability
+4469	Add an availability to define the referrals this destination accepts.
+4470	Choose a referral unit and answer the service’s questions.
+4471	The referral could not be sent. Review any reported errors and try again. Your answers are still here.
+4472	Referral sent
+4473	Default care team
+4474	These members will be assigned to new referrals sent to this destination.
+4475	Delete availability
+4476	Delete {{name}}? It will no longer be available for new referrals. Existing referrals will be kept.
+4477	Showing referrals sent to the selected department.
+4478	Refer to
+4479	Referral details are restricted
+4480	You can see this referral in the list, but your permissions do not allow you to open its details. Contact your hospital administrator for access.
+4481	Referral details
+4482	Edit referral
+4483	Edit referral availability
+4484	Referral review
+4485	The referral link could not be verified. Retry to return to the referral.
+4486	Visit details are not available with your current access. Shared referral records remain available.
+4487	Showing referrals addressed directly to this hospital. Select a department to view its referrals.
+4488	Files from
+4489	Diagnostic report
+4490	Patient visit
+4492	This referral
+4493	Service request
+4494	{{name}} was uploaded. Retry to share it with this referral, or find it later under Files from → This referral.
+4495	Filter referrals by status
+4496	Form actions
+4497	The choices required by this form could not be loaded.
+4498	Try again. If this continues, ask the form's administrator to check that its choices are available in the shared catalog.
+4499	Inactive form
+4500	Form type
+4502	Response
+4503	This form includes questions that aren't supported in referrals yet. Choose another form or ask its administrator to update it.
+4504	Unable to load forms. Try searching again.
+4505	Unable to load referral forms.
+4506	Hide request
+4507	Latest response
+4509	You do not have access to these referrals
+4510	Your permissions do not allow you to view referrals in this scope. Contact your hospital administrator if you need access.
+4511	No referrals found
+4512	Referrals will appear here once they are created.
+4513	No referrals match these filters. Try another status or clear the filters.
+4514	Unable to load referrals
+4515	The referrals could not be loaded. Please try again.
+4516	Loading the form's choices…
+4517	Manage appointment
+4518	Manage assignees
+4519	Choose the clinicians responsible for this referral and their roles.
+4520	Mark as draft
+4521	Mark as pending
+4522	Mark entered in error
+4523	Mark “{{title}}” as entered in error? The original answers will remain available in the referral.
+4524	Update the referral title and clinical context.
+4525	Referral navigation
+4527	No active forms are configured for this referral.
+4528	No referral availability found
+4529	No available records on this page.
+4530	No forms have been submitted for this referral.
+4531	This destination doesn't have an active request form. Choose another destination or ask its administrator to add one.
+4532	No records shared yet
+4533	Referral not found
+4534	This referral is unavailable. Check the link or return to your referral list.
+4535	Observation component
+4536	Incoming referrals
+4537	Referrals sent to destinations configured for this organization.
+4538	Contact an organization administrator for permission to configure referral availability.
+4539	Contact an organization administrator for permission to read incoming referrals.
+4540	Patient details could not be loaded.
+4541	Additional patient details are not available with your current access.
+4542	Unable to load options.
+4543	Load more
+4544	No referral units found
+4545	Search referral units
+4546	Select referral unit
+4547	Referral unit
+4548	View {{name}}
+4549	Referral progress
+4550	Accept referrals from other hospitals
+4551	When enabled, users with referral creation permission can find and submit to this destination. When disabled, submission is limited to users with permission at this destination.
+4552	Reason for referral
+4553	Receiving visit
+4554	{{facility}} · {{status}}
+4555	Start a walk-in consultation at {{facility}}, or book an appointment for a scheduled visit.
+4556	The receiving visit could not be refreshed. Your answers are kept here. Retry before saving the response.
+4557	Actions for {{name}}
+4558	Record shared with referral
+4559	Already shared
+4560	Share as
+4561	Record removed from referral
+4562	Records from
+4563	Unable to share this record. Please try again.
+4564	Record type
+4565	This record is no longer available or could not be loaded.
+4566	Unable to load these records. You may not have access, or the connection may be unavailable.
+4567	Supporting records
+4568	Response records
+4569	Source records
+4570	Referral reference
+4571	The latest referral details could not be loaded. Your draft is preserved. Retry to refresh.
+4572	Reject referral
+4573	Related referrals
+4574	Remove inactive forms or replace them with active forms before saving.
+4575	Remove {{name}} from the default care team
+4576	Remove shared record?
+4577	This removes the record from this referral. The original clinical record or file is kept.
+4578	Reopen referral
+4579	Request form
+4580	Request information
+4581	Allergy or intolerance
+4582	File
+4583	Immunization
+4584	Medication request
+4585	Related referral
+4587	Respond
+4588	Check saved responses
+4589	Response saved and referral completed
+4590	Your response is saved, but the referral can no longer be completed from its current status. Review the referral before making further changes.
+4591	Response and referral context
+4592	Unable to check saved responses. Your answers are kept here. Try checking again.
+4593	We could not identify this response with certainty. Sending remains paused. Check again, or close this dialog and review the existing responses before deciding whether to send another.
+4594	We could not confirm whether your response was saved. Your answers are kept here, and sending again is paused to avoid a duplicate. Check saved responses to continue.
+4595	Your unsaved answers will be lost.
+4596	Discard response?
+4597	Response form
+4598	The response forms could not be refreshed. Your answers are still here. Retry to refresh the available forms.
+4599	Keep editing
+4600	No active request form is available.
+4601	You can view this referral, but you do not have permission to add a response.
+4602	Records are shared immediately and remain attached if you discard unsaved answers.
+4603	Referral and shared records
+4604	Referral request
+4605	Unable to save this response. Please try again.
+4606	Form response saved
+4607	Your response is saved. Complete the referral to finish; retrying will not submit the response again.
+4608	Unable to mark this response as entered in error. Please try again.
+4609	Response marked as entered in error
+4610	Showing {{start}}–{{end}} of {{count}} referrals
+4611	Retry sharing
+4613	Review referral
+4614	Check the referral unit and clinical information before sending. Nothing has been sent yet.
+4615	Save request information
+4616	Save response
+4617	Save response and complete
+4618	Unable to load permissions for this destination.
+4619	Choose a department where you have permission to manage referral availability, or contact your administrator.
+4620	You cannot configure this destination
+4621	Search active forms
+4622	Search referral availability
+4623	Select a department to continue
+4624	Send referral
+4625	We could not confirm whether the referral was sent. Check the referral list before sending again to avoid creating a duplicate.
+4626	Sending referral…
+4627	Service questions
+4628	These questions come from the service you selected.
+4629	Shared records
+4630	Show request
+4631	Originating visit
+4632	Start referral
+4633	The referral status changed. Review its latest status and try again.
+4634	In progress
+4636	This response also contains structured clinical records. This preview shows the form’s text answers; add the relevant clinical records separately to share their full details.
+4637	Referral title
+4638	Briefly describe the reason for referral
+4639	Referral type
+4640	Unable to update this referral. Please try again.
+4641	Referral updated
+4642	Upload and share
+4643	Upload file
+4644	Upload a file and share it with people who can access this referral.
+4645	View referral
+4646	View all referrals
+4647	Restricted destination
+4648	Public destination
+4649	Reflex Order
+4660	Regenerate Backup Codes
+4661	You are going to generate new backup codes. Your old backup codes will no longer work.
+4662	Regenerating
+4663	Regex
+4664	A regular expression pattern to validate the identifier format (e.g., ^[A-Z0-9]{8,12}$).
+4668	The editor for this group is unavailable. Its saved questions are preserved. Choose Simple Group to edit them directly.
+4669	Repair schema
+4670	These child questions differ from the plug's schema. Repair updates matching questions, adds missing questions, and removes questions outside the schema.
+4671	This group contains fields that no longer match its registered schema. Update the questionnaire in the editor before submitting.
+4672	Choose an empty group before selecting a registered group
+4673	Registered groups need a valid plugin identifier
+4674	This group could not be validated. Try again or contact your administrator.
+4675	Registered Name
+4676	Registering under {{phone}}
+4679	Regular Nutritional Products
+4683	Remarks
+4684	Enter remarks
+4685	Remission
+4687	Remove action {{n}}
+4688	Remove Allergy
+4691	Remove Component Observation Interpretation
+4692	This will remove all component-level observation interpretations. You can then add root-level observation interpretations.
+4693	Remove Definition
+4694	Remove Diagnosis
+4697	Remove from preferred
+4699	Remove Medication
+4700	Are you sure you want to remove {{medication}}?
+4701	Remove observation
+4703	Remove Procedure
+4704	Remove {{title}}
+4705	Remove Root Observation Interpretation
+4706	This will remove all root-level observation interpretations. You can then add component-level observation interpretations.
+4707	Remove Symptom
+4708	Remove Template
+4710	Remove User from Organization
+4711	Are you sure you want to remove {{firstName}} {{lastName}} from this organization? This action cannot be undone.
+4712	Removed from preferred
+4715	Rename File
+4716	Repeatable
+4717	Lets the person record more than one answer.
+4718	Taken from the parent value set
+4720	Report archived successfully
+4729	Report Name
+4730	Report Preview
+4736	{{count}} of {{total}} reports is pending final review
+4737	{{count}} of {{total}} reports are pending final review
+4738	Showing {{start}}-{{end}} of {{total}} reports
+4739	Request id
+4740	Request Details
+4741	Request for
+4742	Request ID
+4743	Request Letter
+4744	Request Order
+4745	Request Order Details
+4746	Request order not found
+4747	Provide a detailed explanation of why this resource is needed.
+4749	This is to request the following resource
+4751	A brief title that describes what resource is needed.
+4754	Requested by
+4756	Requested Items
+4757	Requested on
+4758	Requested Qty.
+4761	Requester applied to all medications
+4762	Requesting Camera Access
+4763	Requests Raised
+4764	Requests to Dispatch
+4765	Required Container
+4766	If enabled, this identifier must be provided for every patient.
+4767	Required Method
+4768	Required Processing & Storage
+4770	The form can't be submitted without it.
+4771	Required Type
+4772	Requirement
+4773	Requirements
+4777	Reschedule Appointment with
+4787	Enter your current password, then create and confirm your new password
+4789	Reset to Default
+4791	Resume or discard the recovered draft before saving.
+4793	Resource Category
+4794	Request created successfully
+4795	Resource is required
+4796	Resource Letter
+4797	Provide the basic details about the resource request including the hospital and urgency.
+4801	Provide detailed information about what resource is needed and why.
+4805	Resource Sub Type
+4806	Choose the sub type for additional categorization
+4811	Resource updated successfully
+4812	Response details
+4813	Response link copied
+4814	Unable to copy the link. Copy it from your address bar.
+4815	Response {{position}} of {{total}} on this page
+4816	Showing {{start}}–{{end}} of {{total}} responses
+4817	Response Templates
+4819	Define roles and set who manages whom. A responsibility can manage others and be managed by others.
+4820	Define roles and set who manages whom.
+4821	Responsibility
+4822	You can set who manages it right after creating.
+4823	Briefly describe this responsibility. (Recommended)
+4824	e.g. Pharmacist
+4825	No one manages <bold>{{name}}</bold> yet - it's a top-level role. Add a manager below if it should report to someone.
+4826	Add a role that manages {{name}}...
+4827	Select managing role
+4828	Responsibilities that are authorized to manage {{name}}.
+4829	Who can manage <highlight>{{name}}</highlight>?
+4830	{{name}} doesn't manage anyone yet. Add roles below to put them under it.
+4831	Add a role for {{name}} to manage...
+4832	Select role to manage
+4833	Responsibilities that {{name}} is authorized to manage.
+4834	What responsibilities can <highlight>{{name}}</highlight> manage?
+4835	New Responsibility
+4836	Next section · Who can manage <highlight>{{name}}</highlight>?
+4837	No responsibilities available
+4838	Search Responsibilities
+4841	Result actions
+4842	Result Document
+4844	Result value
+4847	Retention
+4848	Retention time
+4849	Retired
+4850	Retrieval Options
+4851	Configure how this identifier can be used to retrieve patient records.
+4852	Retrieve with DOB
+4853	Allow searching for a patient using this identifier and their date of birth.
+4854	Retrieve with OTP
+4855	Allow searching for a patient using this identifier and a one-time password (OTP).
+4856	Retrieve with year of birth
+4857	Allow searching for a patient using this identifier and their year of birth.
+4859	Return Date
+4860	Return Medicines
+4861	Return To
+4863	Return to List
+4866	Returned payments
+4868	Review and finalise this request order
+4869	Add more items if needed, or approve to mark this delivery as requested.
+4870	Review Test Results
+4871	Re-visit allowed days cannot be negative
+4872	Revoke
+4873	Revoke Token
+4874	Are you sure you want to revoke the token for {{username}}?
+4875	This action cannot be undone. Any applications using this token will lose access immediately.
+4876	Revoked
+4877	Revoking...
+4878	Clear formatting
+4879	Formatting
+4880	Formatting could not be loaded. You can still edit the text below.
+4881	Text style
+4883	Government Organization
+4884	Role created successfully
+4885	Role in {{organization}}
+4886	See which responsibilities this user is assigned to and the designation they hold in each one.
+4887	A responsibility cannot manage itself
+4888	Manage which responsibilities govern this one and which ones it can govern.
+4889	Select both a responsibility and a designation for each assignment, or remove the incomplete one.
+4890	This responsibility is used for staff designations and governance. It does not have child organizations.
+4891	Responsibility Assignments
+4892	Manage responsibilities and their governance links from one focused workspace.
+4893	Select a responsibility from the directory or create a new one to start managing its details and governance links.
+4894	Select a responsibility
+4895	Role updated successfully
+4897	Root-level observation interpretations exist. Clear them first to add component-level interpretations.
+4898	Rotate Left
+4899	Rotate Right
+4900	Rotation (°)
+4903	Safety
+4907	Save & Complete
+4908	Save and continue
+4909	Save as Draft
+4910	Save as Template
+4912	Save Current
+4913	Save Questionnaire
+4914	Save List
+4915	Save or discard your item changes before updating this order.
+4916	Save Results
+4917	Save Template
+4918	Save ValueSet
+4920	Saved filters
+4922	Saved successfully
+4929	Scan specimen ID
+4930	Scan with Camera
+4933	Availability created successfully
+4934	Schedule availability deleted successfully
+4935	Schedule cannot be created for the past
+4936	These members are added to the care team of visits created from this schedule's appointments.
+4937	Used for visits created from this schedule's appointments. If a department is also set, the visit is created directly, without the visit form.
+4938	Form to open
+4939	When a consultation is started from this schedule's appointments, this form opens right after the visit is created.
+4940	Visit defaults
+4941	Applied when a visit is created from an appointment on this schedule.
+4942	Schedule exception cannot be created for the past
+4945	Add at least one session
+4946	Slot duration (mins.)
+4947	Allocating <strong>{{slots}} slots</strong> in this session provides approximately <strong>{{token_duration}} mins.</strong> for each patient.
+4948	Schedule template created successfully
+4949	This schedule is private
+4950	Template Name
+4951	Regular OP Day
+4952	Schedule template updated successfully
+4953	Valid from <strong>{{from_date}}</strong> till <strong>{{to_date}}</strong>
+4954	Weekdays
+4955	Select the weekdays applicable for the template
+4956	Select at least one weekday
+4959	Search {{label}}
+4960	Select {{label}}
+4962	Search activity definitions
+4966	Search by department/team name
+4967	Search by external ID
+4968	Search by hospital name
+4972	Search by name
+4974	Search by phone number
+4975	Search by resource title
+4976	Search by supplier
+4978	Search categories...
+4979	Search charge item definitions
+4981	Search for a concept in this valueset
+4982	Search configs
+4983	Search countries
+4984	Search country...
+4985	Search definitions
+4987	Search departments...
+4988	Search devices...
+4990	Search existing consent
+4993	Search hospital type
+4994	Search files
+4995	Search for service account
+4996	Search for a user
+4997	Search for activity codes
+4998	Search for Diagnostic codes
+4999	Search for discount code
+5001	Search for observation codes
+5002	Search for product codes
+5003	Search for service types...
+5004	Search for tax code
+5005	Search for units
+5007	Search healthcare services...
+5008	Search icons...
+5009	Search informational codes
+5011	Search Items
+5012	Search languages
+5015	Search lot/batch
+5019	Search Nutritional Product
+5020	Search observations
+5022	Search options...
+5023	Search order
+5030	Search permissions
+5031	Search Product Knowledge
+5032	Search products
+5033	Search questionnaires
+5034	Search reports
+5037	Search Substitute Medications
+5039	Search tag configs
+5040	Search tags...
+5041	Search tax codes...
+5042	Search tax components...
+5043	Search template
+5044	Search templates
+5045	Search Token Categories
+5049	Search ValueSets
+5050	Search vendor
+5052	Search workspaces by name
+5054	Secret key copied to clipboard
+5056	See Container Requirements
+5061	Select a metric
+5062	Select a number
+5063	Select a value
+5064	Select a value set
+5065	Select Activity Definition
+5070	Select an alternative medication and provide substitution details
+5071	Select an operation
+5072	Select an option
+5073	Select appointment slot
+5074	Select availability status
+5075	Select base unit
+5076	Select Batch
+5079	Select Body Site
+5080	Select Camera
+5081	Select Cap
+5082	Select charge item definition
+5083	Select Charge Item Definitions
+5084	Select Collection
+5085	Select contact type
+5086	Select Context
+5087	Select a context to view available fields
+5088	Select Data Type
+5090	Select date range
+5091	Select Department
+5092	Select departments to share this template with. Leave empty to keep it personal.
+5093	Select designation
+5094	Select device...
+5095	Select Diagnosis
+5096	Select Diagnostic Report Type
+5098	Please select a different role
+5099	Select discharge disposition
+5101	Select discount components
+5102	Select dispense
+5105	Select the healthcare hospital that will provide the requested resource.
+5106	Select Hospital Features
+5107	Select Hospital Type
+5109	Select format
+5113	Select an icon
+5114	Select intent
+5115	Select Internal Type
+5117	Select items from stock to add to this return
+5118	Select Items to Add
+5119	Select kind
+5125	Select Lot Batch
+5127	Select managed responsibility
+5128	Select managing organization
+5129	Select Medication
+5130	Select Member
+5131	Select method
+5132	Select the name type
+5133	Select New Role
+5134	Select Number of Beds
+5135	Select Observation Requirements
+5136	Select or Create Charge Item Definitions
+5137	Select or create observation
+5138	Select or create specimen
+5139	Select an existing template or create a new one
+5140	Select or type
+5141	Select order
+5144	Choose an organization from the sidebar to view its details
+5145	Select the organization that manages this service
+5146	Select organization type
+5147	Select a package to add all items to the cart
+5149	Please select a patient first
+5150	Select Patient Preparation
+5151	Select a patient to create a medication return
+5152	Select a patient to dispense medication
+8580	Select a doctor to view queues.
+5157	Select Preference
+5158	Select prescription
+5159	Select prescriptions to bill
+5162	Select reason for PRN
+5164	Select Product
+5165	Please select a product at row {{row}}
+5166	Select product knowledge
+5167	Select the product type
+5168	Select question
+5169	Select a questionnaire to fill
+5170	Select Reason
+5174	Select a diagnostic report type to create a new report
+5175	Select requester
+5176	Select the resource
+5177	Select resource category
+5181	Select Route
+5182	Select site
+5184	Select Specimen Requirements
+5186	Select Status Reason
+5188	Please select a stock item at row {{row}}
+5189	Select Substitute Product
+5190	Select Symptom
+5191	Select System
+5192	Select Tag
+5194	Select tax components
+5196	Select Type Collected
+5197	Select Use
+5199	Please select a valid date
+5200	Select value
+5201	Select Vendor/Distributor
+5205	{{count}} selected
+5206	Selected Departments
+5214	Selected Slot Not Found
+5215	Selected Tags
+5216	on <strong>{{date}}</strong> between <strong>{{startTime}}</strong> & <strong>{{endTime}}</strong>
+5217	Send
+5219	Send email invitation
+5220	The user will receive an email with a link to set their password
+5225	Serial Number Mode
+5226	Auto-generated
+5227	Choose how serial numbers are assigned for this identifier type.
+5228	User entered
+5230	Service Account
+5231	Service account created successfully
+5232	Service account added to organization successfully
+5233	Service Account Token
+5234	Service accounts
+5235	Locations where this service is available
+5236	Service Date
+5237	Service date must be set to today or a past date
+5238	Service Details
+5239	Service History
+5240	Service Not Found
+5241	Enter service notes
+5248	Add Service Record
+5249	Service record added successfully
+5250	Add or update device maintenance and service information.
+5251	Edit Service Record
+5252	Service record updated successfully
+5253	No service history available
+5254	Maintenance and service records for this device will appear here.
+5256	Service request added to template "{{template}}"
+5257	Already ordered
+5258	Service request cancelled
+5259	Pending reports can't be approved or edited after the request is completed.
+5260	Service request marked as completed
+5261	Document key findings or remarks before completing this request.
+5263	Service Request Not Found
+5264	Removed {{name}}
+5265	Apply a saved template to quickly prefill service requests
+5266	{{count}} service request(s)
+8581	Review and manage service requests for this location.
+5267	Removed {{count}} service requests
+5268	Service Resource
+5269	Service Type
+5270	Serviced on
+5272	Session Capacity
+5276	  {{intended_slots}} slots   {{actual_slots}} slots of {{minutes}} mins.
+5277	Session Title
+5278	IP Rounds
+5279	Session Type
+5280	Set as default
+5283	Set Custom Options
+5285	Set default visit
+5286	Set Monetary Components
+5287	Configure monetary components for the {{category}} category
+5288	Set password now
+5289	Create the user with a password you define. The user can log in immediately.
+5290	Set expiry for {{tag}}
+5293	Settle all pending invoices before completing the dispense.
+5297	SGST
+5299	Shared By
+5301	Shorthand
+5302	Provide a short identifier for this category.
+5304	Show Advanced Fields
+5307	Show cancelled items ({{count}})
+5308	Show Created By
+5309	Show current visit recordings
+5310	Show Details
+5313	Show discontinued nutritional products
+5316	Show notes
+5317	Show on Map
+5318	Show password
+5319	Show patient details and specimen ID?
+5320	Show this question when:
+5321	Show Status
+5323	Showing
+5325	Showing all nutritional products
+5326	Showing all {{count}} record
+5327	Showing all {{count}} recordings
+5329	Shown when {{summary}}
+5330	Shown when {{count}} rule matches
+5331	Shown when any of {{count}} rules match
+5332	Shown when {{count}} rules match
+5333	Shuffle Color
+5338	Simple Group
+5339	Single Use
+5341	Sl.
+5342	Slot Configuration
+5344	Slug
+5345	Slug must only contain letters, numbers, underscores, and hyphens, and must start and end with a letter or number
+5346	Enter a unique slug
+5349	Software update & cache
+5352	Earliest Expiry First
+5353	Highest Net Content First
+5355	Latest Expiry First
+5357	Lowest Net Content First
+5360	Sort by Title
+5362	Source Files
+5363	SPDX SBOM Version
+5364	Specify the diagnostic report codes for this activity
+5365	Specimen Collected
+5366	Specimen Collection
+5367	Collection Information
+5368	Specimen Collection Instructions
+5369	Please collect specimen before creating a report
+5370	Collector information not available. Please try again.
+5371	Specimen definition created
+5372	Specimen Definition not found
+5373	Specimen definition retired successfully
+5374	Specimen Definition updated
+5376	Specimen Details
+5377	Please select the reason for discarding this specimen:
+5378	Failed to create draft specimen
+5379	Specimen History
+5380	No specimens have been recorded for this service request yet.
+5381	Specimen ID
+5382	Specimen not found
+5383	Specimen Requirements
+5384	Specimens that are required to be collected.
+5385	Scan or enter specimen identifier
+5386	Specimen Type
+5387	Failed to update specimen
+5389	{{count}} specimen collected
+5390	{{count}} specimens collected
+5391	{{collected}} of {{total}} specimens collected
+5392	{{collected}} of {{total}} collected
+5393	{{count}} left out
+5394	{{scanned}} of {{total}} scanned
+5395	Stability Duration
+5398	Staff Not Found
+5401	Staff username not found
+5402	Standard Pack Size
+5403	Starred
+5405	Start Billing
+5407	Start date is required
+5408	Start Dose
+5410	Start a new template with this item
+5413	Start time must be before end time
+5414	Start time must be a future time
+5415	Start typing to search...
+5416	Started Date
+5419	State reason for archiving <strong>{{name}}</strong> file?
+5422	Set the status of this identifier configuration (e.g., draft, active, retired).
+5425	Status updated successfully
+5427	Stay on this page
+5428	Stock Lot
+5430	Stop Recording
+5431	Storage
+5432	Storage Guidelines
+5433	Structure
+5434	This section couldn't be displayed. Reload the page, or contact support if it keeps happening. Entries in this section will not be submitted.
+5435	This section couldn't be displayed. Reload the page, or contact support if it keeps happening. This section is required — the form can't be saved until it's available.
+5436	This section is available when filling the form with {{contexts}}. Entries in this section will not be submitted.
+5437	This section is available when filling the form with {{contexts}}. This section is required — the form can't be saved until it's available.
+5438	This section couldn't be prepared for submission. Review or remove the entries, then try again.
+5439	This section couldn't be checked. Review or remove the entries, then try again.
+5440	"{{label}}" can't be completed right now, but it is required. The form can't be saved until it loads.
+5441	Medication Request
+5442	Medication Statement
+5444	Time of Death
+5445	This question requires a plugin that isn't enabled ({{type}}). Entries in this section will not be submitted.
+5446	This question requires a plugin that isn't enabled ({{type}}). This section is required — the form can't be saved until it's available.
+5447	{{type}} questions can't be used on a {{subject}} questionnaire. Entries in this section will not be submitted.
+5448	{{type}} questions can't be used on a {{subject}} questionnaire. This section is required — the form can't be saved until it's available.
+5449	Unknown structured type
+5450	Styling
+5451	Sub.
+5452	Sub-locations
+5453	Sub-Questions
+5454	{{ count }} Sub-questions
+5455	{{count}} Sub-question
+5456	{{count}} Sub-questions
+5457	{{count}} sub-questions selected - what would you like to do?
+5458	{{count}} sub-question selected - what would you like to do?
+5459	Sub Queue
+5460	subcategories
+5461	Subgroup of {{name}}
+5462	Subject
+5463	Subject Type
+5466	Submitted answers
+5467	Submitted by
+5468	Submitted on
+5469	Subquestion of {{name}}
+5470	Substance
+5471	Substitute
+5473	Substituted
+5474	Substituted with <strong>{{substituted_with}}</strong>
+5476	Substitution
+5478	Continuing Therapy
+5479	Decision driven by desire to maintain consistency with pre-existing therapy. Same item/service provided as previously rather than exact order or lower-cost equivalent.
+5480	Formulary Policy
+5481	Decision driven by policy expressed within the formulary.
+5483	For substitution: ordered item was not in stock. For no substitution: cheaper equivalent was not in stock.
+5484	Regulatory Requirement
+5485	Decision driven by jurisdictional regulatory requirement mandating or prohibiting substitution.
+5486	Substitution Type
+5487	Brand Composition
+5488	Substitution occurred or is permitted between equivalent Brands but not Generics.
+5489	Substitution occurred or is permitted with another bioequivalent and therapeutically equivalent product.
+5490	Equivalent
+5491	Substitution occurred or is permitted with another product that is a: pharmaceutical alternative containing the same active ingredient but is formulated with different salt, ester OR pharmaceutical equivalent that has the same active ingredient, strength, dosage form and route of administration.
+5492	Equivalent Composition
+5493	This substitution was performed or is permitted based on formulary guidelines.
+5494	Formulary
+5495	Substitution occurred or is permitted between equivalent Generics but not Brands.
+5496	Generic Composition
+5497	No substitution occurred or is permitted.
+5498	Substitution occurred or is permitted between therapeutically equivalent Brands but not Generics.
+5499	Therapeutic Brand
+5500	Substitution occurred or is permitted with another product having the same therapeutic objective and safety profile.
+5501	Therapeutic Alternative
+5502	Substitution occurred or is permitted between therapeutically equivalent Generics but not Brands.
+5503	Therapeutic Generic
+5505	Suffix
+5508	Supplier is required
+5510	Supply Deliveries
+5511	Supply deliveries updated successfully
+5512	Supply Delivery
+5513	Supply requests created successfully
+5516	Survey
+5517	Suspended
+5519	Switch camera is not available.
+5522	Symptom already exists!
+5523	Symptom History
+5524	System
+5525	System generated
+5526	The URI that defines the namespace or system for this identifier (e.g., https://example.org/identifier-system).
+5527	Expire automatically
+5528	Remove the tag once this much time has passed since it was applied.
+5529	Tag config
+5530	Tag Config created successfully
+5531	Tag Config Details
+5532	Tag Config Not Found
+5533	The tag config you are looking for does not exist. Please check the tag config id.
+5534	Tag Config updated successfully
+5535	Tag details
+5536	Expired on {{date}}
+5537	Expires on {{date}}
+5538	Expire after
+5539	Removed {{duration}} after it is applied
+5540	Removed {{duration}} after it is applied; users can change this when applying
+5541	Default expiry: {{duration}}
+5542	Leave empty to apply without an expiry.
+5543	Allow changing expiry
+5544	Let users set their own expiry when they apply this tag.
+5545	Does not expire
+5546	Enter a duration greater than zero
+5547	Expiry can't be longer than {{days}} days
+5548	Optional, chosen by the user when applying the tag
+5549	Tag Groups
+5552	Tags updated successfully
+5553	Take Photo
+5554	Tap a diagnosis to edit it.
+5555	Tap a symptom to edit it.
+5556	Taper & Titrate Dosage
+5560	Tax Inclusive
+5563	Technical Details
+5564	Template
+5565	Applied {{count}} medication(s) from template
+5566	Applied {{count}} service request(s) from template "{{name}}"
+5567	Template Builder
+5568	Build your report template by selecting sections and fields
+5569	Text to insert into the answer
+5570	Template created successfully
+5571	Template "{{template}}" created with medication
+5572	Template "{{template}}" created with service request
+5573	Template has been deleted
+5574	Template deleted successfully
+5575	A brief description of what this template prefills
+5576	Template has no medications to apply
+5577	Template has no service requests to apply
+5578	Template HTML
+5579	Create and manage templates for generating standardized reports and clinical documentation.
+5580	Every template needs a name and content. Fill them in or remove the template.
+5581	Give your template a memorable name for easy identification
+5582	Template not found
+5583	Applied {{applied}} of {{total}} items (some could not be loaded)
+5584	Template preview generated successfully
+5585	Report template saved successfully
+5586	Report template updated successfully
+5587	Template updated successfully
+5588	Existing appointments will not be affected. This will only prevent patients from booking new appointments through self-service.
+5589	Templates
+5593	Test Result Entries
+5595	Test Results actions
+5596	Test Results Entry
+5597	Test results saved successfully
+5598	Thank you for choosing our care service
+5599	The request order you are looking for does not exist
+5600	Therapy
+5603	This action is irreversible. Once a file is archived it cannot be unarchived.
+5605	This file has been archived and cannot be unarchived.
+5606	This will permanently cancel the appointment scheduled for {{date}} with {{resource}} at {{facility}} and cannot be undone
+5607	This will permanently remove the exception and cannot be undone
+5608	This will permanently remove the scheduled template and cannot be undone
+5609	This will permanently remove the session and cannot be undone
+5610	Thread with this title already exists
+5611	Threads
+5612	Time of death
+5613	Time Slot
+5616	Title is required
+5619	To date must be equal to or after from date
+5621	All requests below are to be dispatched from <strong>{{location}}</strong> to other locations.
+5623	These items have been requested from other stores and are pending dispatch.
+5624	to see all charge items included in the invoice.
+5625	To Select
+5628	Toggle sub-questions
+5633	Token categories group the tokens issued against a schedule. Each one has a shorthand that prefixes its token numbers.
+5634	Could not load token categories.
+5636	For {{resource_type}} schedules
+5637	Token category created successfully.
+5638	Default category
+5639	Preselected when generating a token for a {{resource_type}} schedule. Replaces the current default.
+5640	This is the default for {{resource_type}} schedules. To change it, make another category the default.
+5641	Tokens issued against a healthcare service's schedule.
+5642	Tokens issued against a location's schedule.
+5643	Tokens issued against a doctor's schedule.
+5644	Tokens issued as {{token}}
+5645	Provide a descriptive name for this token category.
+5646	Set by the section you are adding to. It cannot be changed later.
+5647	Resource type cannot be changed once the token category is created.
+5648	{{name}} is now the default.
+5649	Tokens will be issued as {{token}}
+5650	Token category updated successfully.
+5651	Token copied to clipboard
+5653	Generating a new token will invalidate any previously generated token
+5654	Store the token securely - it will only be shown once
+5655	Anyone with this token can access the system as this service account
+5663	Token revoked successfully
+5669	This token will only be shown once. Make sure to copy and store it securely before closing this dialog.
+5674	Top Level
+5682	Total Billed Before Adjustments
+5683	Total Credit Notes
+5687	Total Patients
+5689	Total Rx: {{ count }}
+5691	Total QR Codes
+5694	Total to Dispense
+5695	TPR
+5696	Trade Name
+5704	Try a different search term
+5706	Two Factor Authentication
+5707	Two-factor authentication is currently active on your account.
+5708	Two-Factor Authentication Backup Codes
+5709	Failed to generate new backup codes.
+5710	New backup codes generated successfully.
+5711	Disable 2FA
+5712	Failed to disable two-factor authentication.
+5713	Two-factor authentication disabled successfully
+5714	Enable two-factor authentication
+5715	Two factor authentication is now enabled for your account
+5716	Two-factor authentication is not currently active on your account.
+5717	Regenerate backup codes
+5718	Once configured, you will be required to enter a code generated by the two factor authenticator apps like, Duo mobile, Google Authenticator, Microsoft Authenticator app in order to sign into your account.
+5719	Failed to setup two-factor authentication
+5720	Failed to verify code
+5722	Type a batch number
+5723	Type changed values need to be updated
+5724	Type Collected
+5725	Type for new items
+5729	Type Tested Information
+5730	Type the reason...
+5733	Unable to Assess
+5734	Unable to get current location
+5735	Unassigned
+5737	Unbookmark Page
+5741	Unhealthy
+5742	Unique
+5743	If enabled, this identifier must be unique across all patients.
+5744	Unique Identifier
+5746	g
+5747	Shown next to the question label in the form (e.g. mg)
+5748	mcg
+5749	mg
+5750	ml
+5751	Milliseconds
+5752	Unit Options
+5753	Pick the value set of units people can answer with
+5754	People filling the form will see
+5755	Select Unit
+5757	Unit price is required at row {{row}}
+5758	Seconds
+5759	Taper
+5760	Titrate
+5761	Tsp
+5762	Weeks
+5763	Units
+5764	Unknown activity definition
+5765	Unknown medication
+5768	{{count}} charge item unpaid
+5769	{{count}} charge items unpaid
+5772	Unpin page
+5773	Unrecognized Templates
+5774	Saved for identifiers no print in Hospital Manager uses. They're kept until you remove them.
+5776	You have unsaved changes. Leave without saving?
+5778	Your browser does not support some features this application needs, so parts of it may not work correctly. Please update your browser to the latest version or switch to a supported browser.
+5779	This question type is not supported yet
+5780	Untitled Question
+5785	Update Category
+5786	Update Charge Item Definition
+5787	Modify pricing components for services or items
+5789	Update Device
+5790	Update {{type}} Device
+5792	Update the details of the existing hospital.
+5795	Update Now
+5796	Update Organization
+5797	Update Password
+5800	Update Resource Request
+5801	Update Role
+5802	Update Responsibility
+5803	Update Specimen Definition
+5804	Update Status
+5805	Update tag config
+5807	Update User
+5808	Update the role for this user in the organization
+5811	Updating Hospital...
+5812	Updating results
+5813	Updating tags...
+5816	Upload File
+5817	Upload Files
+5819	Uploaded By
+5821	Uploaded On
+5824	URI
+5825	Usage
+5826	Use
+5828	Use an authenticator app or browser extension to scan.
+5831	Use "{{duration}}"
+5832	Use hospital global value
+5833	Select the context in which this identifier is used (e.g., usual, official, temp, etc.)
+5836	User added successfully
+5837	User added to organization successfully
+5839	User Deleted Successfully
+5840	How to reach them and where they're based.
+5841	Contact and location
+5842	How this person appears across Hospital Manager.
+5843	Personal details
+5844	Languages and qualifications. Can be completed later.
+5845	Professional profile
+5846	What they do here. Designation depends on the responsibility.
+5847	Role in this organization
+5848	The user signs in with their username or email.
+5849	Sign-in
+5850	User Friendly Name
+5851	User linked to department successfully
+5852	This user is not available for appointments
+5853	User removed from organization successfully
+5855	User role updated successfully
+5856	User updated successfully
+5858	Username is available
+5859	Only <strong>lowercase letters, numbers, and . _ -  </strong>are allowed
+5860	Cannot contain <strong>consecutive special characters</strong>
+5861	Use at most <strong>16 characters</strong>
+5862	Use at least <strong>4 characters</strong>
+5863	Username is not available
+5864	Username is not valid
+5865	Must start and end with a <strong>letter</strong> or <strong>number</strong>
+5866	All set! Your username is strong
+5868	Users Management
+5869	Valid From
+5870	Valid From must be before Valid Until
+5872	Valid till must be equal to or after valid from date
+5873	Valid Till
+5875	Validation & Uniqueness
+5876	Set whether this identifier is required and/or must be unique for each patient.
+5877	Validation failed
+5878	Value Set
+5879	Value Sets
+5880	Advanced: filter by properties
+5881	This rule removes every code in {{system}}. Add concepts or filters to remove only specific codes.
+5882	This rule includes every code in {{system}}. Add concepts or filters to narrow it down.
+5883	Back to ValueSets
+5884	Instance value sets follow this hospital's overrides and each user's preference; hospital value sets are used as-is.
+5885	Choose a value set from the shared catalogue to enable customization.
+5886	Choose which value set to search
+5887	We couldn't verify this code. Check the code and terminology system, then try again.
+5888	{{count}} concept
+5889	{{count}} concepts
+5890	Concept {{number}}
+5891	Enter a code from this terminology system, then verify it to see its name.
+5892	ValueSet created successfully
+5893	Applies to selections using this slug, not those pinned to a specific value set. A user's saved preference can take precedence.
+5894	Describe when this value set should be used.
+5895	<keys/> selects
+5896	No exclusion rules yet
+5897	Remove matching codes from the included set. Exclusions take precedence over inclusions.
+5898	Exclude rule {{number}}
+5899	Hospital customization
+5900	Shares the parent's slug for matching selections in this hospital.
+5901	{{count}} filter
+5902	{{count}} filters
+5903	Filter {{number}}
+5904	Use the terminology system's supported properties and operators to match groups of codes.
+5905	Review these fields before saving
+5906	No inclusion rules yet
+5907	Choose a terminology system, then add the concepts or filters you want to include.
+5908	Include rule {{number}}
+5909	Valueset interpretation
+5910	{{rule}} · {{item}}
+5911	Some value sets could not be loaded. Try again to see the complete list.
+5912	e.g. Vital signs or Common diagnoses
+5913	Needs attention
+5914	No concepts added
+5915	No filters added
+5916	Only the include and exclude rules defined here are used. Parent rules are ignored.
+5917	This preview shows only the rules added here, not the complete definition with parent rules.
+5918	If this value set has a parent, its rules are combined with the include and exclude rules defined here.
+5919	Value set preference saved
+5920	Valueset Preview
+5921	Preview the valueset before saving it
+5922	Add an include or exclude rule to preview this definition.
+5923	Could not load this preview
+5924	Try again. If the problem continues, check the rules and terminology systems in this definition.
+5925	Preview shows up to {{limit}} matching concepts. Search to narrow the results.
+5926	No concepts match this definition. Review the inclusion and exclusion rules, then preview again.
+5927	Try a different concept name, or clear the search.
+5928	Showing {{count}} concept
+5929	Showing {{count}} concepts
+5930	Search by concept name
+5931	Remove {{rule}}
+5932	Use either concepts or filters in each rule. To use both, add a separate rule.
+5933	Rule removed
+5934	Separate value set
+5935	Keeps its own slug. Select this set directly when configuring a questionnaire.
+5936	Shared catalogue
+5937	Browse shared value sets. Preview a definition or customize it for this hospital; the shared original stays unchanged.
+5938	Could not check this slug. Retry before saving a separate value set.
+5939	Checking this slug against the shared catalogue…
+5940	The slug cannot be changed after this value set is created.
+5941	This slug belongs to a shared value set. Choose a different slug, or select that value set as the parent and use Hospital customization.
+5942	<keys/> stars
+5943	Starting point
+5944	Start from scratch, or build on an existing value set.
+5945	ValueSet updated successfully
+5946	How will this value set be used?
+5947	Use parent rules
+5948	Using {{name}}
+5949	Verify this code before saving.
+5950	ValueSets
+5951	Vendor/Distributor
+5954	Verification Status
+5956	Verify Account Deletion request
+5958	Verify Code
+5959	Verify OTP
+5961	Verifying
+5963	Version history
+5964	Versions
+5965	Your browser does not support video playback.
+5972	View and manage visits
+5976	View appointments
+5980	View Dispatch Request
+5985	View Full Report
+5987	View Intake Chart
+5988	View Inventory
+5993	View Only
+5997	View Prescriptions
+5999	View Report
+6000	View Requests
+6001	View response
+6003	View Rx
+6004	View services
+6005	View Specimen History
+6006	View Statement
+6007	View Stock Request
+6010	Visibility Settings
+6013	Volunteer
+6014	Some answers are still loading. Save once they finish.
+6016	Ward Stock
+6020	Watermark
+6021	Watermark Text
+6022	e.g. CONFIDENTIAL, DRAFT
+6023	We've sent you a code to
+6024	Weekly Schedule
+6030	Width ({{unit}})
+6031	Width (px)
+6032	Will be added to your new template
+6033	Will be added to the template you select
+6034	Create the workspace first, then choose the departments that can use it.
+6035	Unable to load workspace access. Retry before changing assignments.
+6036	Unable to save workspace access. Your selection is still here. Please try again.
+6037	Workspace access saved
+6038	Access is saved separately from the configuration.
+6039	The visit's billing account and balance.
+6040	Requires an active visit. Automatically hidden when closed.
+6041	Apply changes
+6042	Column {{number}}
+6043	Checklist
+6044	Heart
+6045	Dashboard
+6046	Panels
+6047	Stethoscope
+6048	This configuration needs the JSON editor. Its content is preserved. Use a valid visit page configuration to return to the visual editor.
+6049	No widgets match your search.
+6050	Provided by an enabled app.
+6051	Loading widgets from enabled apps…
+6052	Add a chart
+6053	Add a measurement to this chart
+6054	Value axis
+6055	The axis shows at least this span, and grows to fit readings outside it.
+6058	Add up readings per
+6059	Periods must divide a day evenly: 24, 12, 8 or 6 hours.
+6060	Measurements
+6061	{{count}} measurement
+6062	{{count}} measurements
+6063	Chart title
+6064	Chart type
+6065	Fluid balance
+6066	Bars from zero
+6067	Line
+6068	Low to high bars
+6069	Untitled
+6070	More chart options
+6071	No charts yet. Add one from the observation charts, or any measurement, such as head circumference for a growth chart.
+6072	Export charts to a file
+6073	From the {{name}} chart set
+6074	Import charts from a file
+6075	The file has no charts with codes.
+6076	Couldn't import charts: {{reason}}
+6077	the file is not JSON.
+6078	Skipped {{count}} invalid chart.
+6079	Skipped {{count}} invalid charts.
+6080	A widget can hold up to {{maximum}} charts.
+6081	Imported {{count}} chart.
+6082	Imported {{count}} charts.
+6083	Remove all charts
+6084	Show a chart set
+6085	Add no more than {{maximum}} items.
+6086	Add at least {{minimum}} items.
+6087	Clear {{field}}
+6088	Choose one of the selected tabs as the default tab.
+6089	Enter a value in the required format.
+6090	Enter a whole number.
+6091	Enter a multiple of {{divisor}}.
+6092	Enter a number less than {{maximum}}.
+6093	Enter a number greater than {{minimum}}.
+6094	Enter a number less than or equal to {{maximum}}.
+6095	Enter a number greater than or equal to {{minimum}}.
+6096	Choose a valid option.
+6097	Enter no more than {{maximum}} characters.
+6098	Enter at least {{minimum}} characters.
+6099	Remove unsupported settings: {{keys}}.
+6100	Workspace created
+6101	Current medication
+6102	The patient's active prescriptions and outside medications with dosage, duration, and prescriber.
+6103	Delete “{{name}}”? This removes its configuration and access assignments. This action cannot be undone.
+6104	Unable to delete the workspace. Please try again.
+6105	Delete this workspace configuration when it is no longer needed.
+6106	Workspace deleted
+6107	Configure workspaces owned by a department in this hospital.
+6108	Select the department that owns this workspace.
+6109	Department workspace
+6110	Choose which departments can access this hospital workspace.
+6111	Describe when this workspace should be used.
+6112	Choose the tabs and sections your team sees, and check how they look before you save.
+6113	Editors only: hidden for read-only users
+6114	Editors only: hidden for read-only users, except referral shortcuts
+6115	App overview content
+6116	Overview content contributed by installed Hospital Manager apps.
+6117	Visit summary
+6118	The standard details, actions, and discharge-report tabs.
+6119	No care team assigned
+6120	No visits for this care team member
+6121	See all visits
+6122	See visit
+6123	Manage workspace configurations for this hospital.
+6124	Hospital workspace
+6125	Format JSON
+6126	General settings
+6127	Hidden by the configured visit-status filter
+6128	Your workspace could not be loaded, so standard clinical history is shown.
+6129	Unable to load this patient's clinical history. Please try again.
+6130	{{name}} is limited to visit statuses, which cannot apply on history screens. Set it to show whenever it has something to show.
+6131	{{name}} requires a visit and cannot be used in a patient-history workspace.
+6132	Create the workspace, then choose which organizations can use it. Until then, only superusers have access.
+6133	Manage workspace configurations for the instance.
+6134	Correct the configuration for {{name}} before saving or previewing.
+6135	Move {{name}} down
+6136	Move {{name}} up
+6137	Unable to load workspaces. Please try again.
+6138	Unable to load this workspace in the current scope. Try again or return to the workspace list.
+6139	Add a code
+6140	Codes
+6141	Readings of any of these codes count as this measurement. Up to {{maximum}}.
+6142	Decimal places
+6143	Add a range
+6144	Meaning of range {{number}}
+6145	Upper bound of range {{number}}
+6146	Lower bound of range {{number}}
+6147	Enter a lower or an upper bound.
+6148	Remove range {{number}}
+6149	Reference ranges
+6150	Bounds are inclusive, and the first range that holds a reading wins, so list ranges from low to high and let them share bounds. Ranges recorded on a reading are used instead.
+6151	Clear the unit
+6152	Ranges apply to readings in this unit, or with no unit.
+6153	Search units
+6154	Outside Rx
+6155	You
+6156	since {{date}}
+6157	Enter a workspace name.
+6158	Use 255 characters or fewer for the workspace name.
+6159	No departments selected. Access is limited to administrators with workspace management permission.
+6160	Hidden because no installed app adds content here
+6161	No organizations selected. Only superusers can use this workspace.
+6162	Observation chart
+6163	Trend charts of vital signs and other readings, with their normal ranges.
+6164	No charts match this configuration.
+6165	No matching orders among the most recent requests. Load more to search older orders.
+6166	Raised {{time}}
+6167	Members of the selected organizations and their parent organizations can use this workspace if their role allows reading workspaces.
+6168	Organizations with access
+6170	This visit's recent service requests, with their recorded status and links to order details.
+6171	Owner department
+6172	Workspace ownership
+6173	Ownership cannot be changed after the workspace is created.
+6174	Patient-level: works without an active visit
+6175	You do not have permission to view this patient's clinical history
+6176	Configure your personal workspaces for this hospital.
+6177	Personal workspace
+6178	Some sections show a form that isn't on this instance. Pick the form again for these sections, then save.
+6179	Back to the observation charts
+6180	None of the observation charts match. Search all measurements below.
+6181	Your choice applies to all your visits and clinical history.
+6182	Search the observation charts
+6183	Search all measurements
+6184	Search all measurements for “{{search}}”
+6185	Desktop
+6186	Clinical editing
+6187	Visit read-only, without patient history
+6188	Visit details only
+6189	Clinical read-only
+6190	Illustrative observation chart
+6191	Sample record {{number}}
+6192	Preview size
+6193	Critical above
+6194	Critical at or below
+6195	Normal above
+6196	Normal {{range}}
+6197	Normal to
+6198	Critical limits must lie outside the normal range.
+6199	Range set {{number}}
+6200	Add ranges for some patients
+6201	Everyone else
+6202	No conditions: this set is for every patient.
+6203	Move range set {{number}} down
+6204	Move range set {{number}} up
+6205	Remove range set {{number}}
+6206	This set is for every patient, so the sets below it never apply. Move it to the end.
+6207	Range set name
+6208	For example, Pregnancy
+6209	Each set is for the patients who meet all of its conditions, such as an age range or a tag like pregnancy. The first set that matches applies, so put specific sets above general ones.
+6210	The patient's latest visits with care team, location, and status, optionally limited to visits the viewer is caring for.
+6211	Unable to refresh this workspace. Your current edits have been preserved.
+6212	Hidden when this visit is read-only or outside a hospital
+6213	Requires a visit
+6214	Save access
+6215	Unable to save the workspace. Your changes are still here. Please try again.
+6216	Try a different name or clear the search.
+6217	Part in the chart
+6218	Upper end of the bar
+6219	Fluid in
+6220	Lower end of the bar
+6221	Fluid out
+6222	Blank
+6223	One empty tab. Add sections from scratch.
+6224	One empty history tab. Add the sections you need.
+6225	My forms
+6226	Forms you submitted for this patient, beside current medication and recent visits. Keeps the standard history tabs.
+6227	Outpatient visit
+6228	A single-column visit screen with forms, vitals, and orders.
+6229	Standard visit
+6230	The familiar overview plus every visit tab, ready to adjust.
+6231	Standard history
+6232	Responses, reports, symptoms, diagnoses, allergies, and medications as separate tabs.
+6233	Ward rounds
+6234	Vitals, diagnoses, and notes beside quick actions and the care team. Includes a medicines tab.
+6235	Available on visits to everyone with access.
+6236	No longer offered on visits. People who chose it see the standard visit again.
+6237	Not offered on visits yet. Keep it here while you set it up.
+6238	No workspaces have this status yet.
+6239	Add a section
+6240	Sections are the cards clinicians see. Each one shows real records from the visit or the patient's history.
+6241	Add a section to {{column}}
+6242	Add tab
+6243	Back to design
+6244	You can show, hide, or reorder it. Its contents are managed by Hospital Manager and can't be customised yet.
+6245	You can show, hide, or reorder it as is. Or make it customisable: it keeps the same name and address, and you can add or rearrange sections.
+6246	Built-in tab
+6247	Built-in tabs
+6248	This tab is built into Hospital Manager
+6249	This is a layout preview with sample content, using the same column layout users get. Empty or hidden columns collapse for users and the rest widen. Drag sections between columns, or use a section's menu. Switch to “Closed visit” to check what hides automatically.
+6250	Not shown to users while empty
+6251	Whole column hidden in this view; the other columns widen
+6252	Main
+6254	{{tabs}} tabs · {{sections}} sections
+6255	Customise this tab
+6256	Edit as JSON (advanced)
+6257	Clinical records
+6258	Visit details
+6259	Patient history
+6260	From apps
+6261	Actions and forms
+6262	Hidden in this view: {{reason}}
+6263	Anyone who chooses this workspace sees the standard clinical history. Pick a starting point to design it, for example a page that shows only your forms.
+6264	Clinical history uses the standard tabs
+6265	This section is limited to visit statuses, but history screens have no visit, so nobody will see it.
+6266	Pick a starting point, then add, arrange, and adjust sections on each tab.
+6267	Custom widths from JSON. Pick a layout to standardise them.
+6268	Main + side
+6269	Side + main
+6270	One column
+6271	Move down
+6272	Move tab down
+6273	Move tab up
+6274	Move to
+6275	Move up
+6276	New tab…
+6277	Preview with access level
+6278	Active visit
+6279	Preview as
+6280	Closed visit
+6281	Remove section
+6282	Remove tab
+6283	The tab and its sections are removed from this design. Nothing changes for users until you save.
+6284	Screen being designed
+6285	Search sections
+6286	This column or workspace has reached its section limit (50 per column, 200 in total). Remove a section before adding another.
+6287	This section needs a visit, so it can't be used on a patient history screen.
+6288	Options
+6289	Section settings
+6290	Settings for {{name}}
+6291	Title shown to users
+6292	When to show
+6293	Only while the visit is active
+6294	Whenever it has something to show
+6295	Always show this section
+6296	Only after the visit is closed
+6297	Only for specific visit statuses…
+6298	This is an extra filter. Sections never appear to users who lack permission to see them.
+6299	This section always hides once the visit is closed, even without a filter.
+6300	This section reads the patient's history, so it works even when there is no active visit.
+6301	Show this section
+6302	Show this tab
+6303	Standard
+6304	Advanced: start from JSON instead
+6305	Start from a working screen and adjust it. You can rename tabs, move sections, and change what shows when a visit is closed. Nothing is published until you save.
+6306	What would you like to design?
+6307	What clinicians see when they open a visit.
+6308	Clinical history
+6309	The patient's past records. Opens without an active visit, so visit-only sections are unavailable here.
+6310	Tab
+6311	Give the tab a name clinicians will recognise. You can change it any time.
+6312	Hidden from users
+6313	Address in the URL
+6314	Generated from the name. Lowercase letters, numbers, hyphens, and underscores only. Changing it changes links to this tab.
+6315	This address is reserved or invalid. Choose a different one under Advanced.
+6316	Another tab already uses this address. Choose a different one under Advanced.
+6317	A workspace can have at most 50 tabs. Remove a tab before adding another.
+6318	Tab name
+6319	e.g. Ward rounds
+6320	Enter a tab name.
+6321	Tab settings
+6322	Shown to users
+6323	Tabs
+6324	Tabs appear in this order in the visit. Hidden tabs stay saved but are not shown to users.
+6325	Design
+6326	Use standard clinical history
+6327	Template (JSON)
+6328	Enter the workspace configuration as a JSON object. All template fields are preserved when saving.
+6329	Enter valid JSON with an object at the top level. Arrays, null, and other values are not supported.
+6330	Use schema version 1 or 2 with valid pages, unique page keys, and up to 4 columns with positive spans totaling at most 12.
+6331	These system pages are currently unavailable: {{pages}}. Their saved references are preserved, so you can still edit or archive this workspace.
+6332	Clinical history, {{tab}}: {{section}}
+6333	{{tab}}: {{section}}
+6334	Unsaved configuration changes
+6335	The {{name}} tab uses an unsupported icon ({{icon}}). Choose an available icon before saving.
+6336	Workspace updated
+6338	More row options
+6340	No rows yet. Add the measurements this widget shows.
+6343	The standard vital signs
+6348	You can pick up to {{maximum}} codes.
+6349	Remove all rows
+6350	Reset to the standard vital signs
+6351	Add a row
+6353	Advanced configuration
+6354	Edit this widget’s settings as JSON. Existing settings are preserved when you use the controls above.
+6355	Allergies, criticality, and verification status.
+6356	Audit details
+6357	When the visit was created and updated.
+6358	Show every response, or only the ones submitted by the person viewing.
+6359	The person viewing
+6360	All visits
+6361	Clinicians assigned to the visit.
+6362	Care team filter
+6363	“My visits” shows only visits whose care team includes the person viewing the page.
+6364	My visits
+6365	Care team member username
+6366	Show only visits where this user is on the care team. Overrides the care team filter.
+6367	Charts per row
+6368	1 or 2. Narrow columns always use one.
+6369	Charts to show
+6370	Leave every chart checked to show the whole set.
+6371	Chart height
+6372	Height in pixels, between {{minimum}} and {{maximum}}.
+6373	Chart set
+6374	Chart sets come from the observation charts configuration.
+6375	Widget configuration (JSON)
+6376	Enter a valid JSON object before saving the workspace.
+6377	Check the configuration values before saving.
+6378	Open on
+6379	The tab that is selected when the page loads.
+6380	Departments and teams linked to the visit.
+6381	Show up to this many active issues (1–100). Defaults to 5.
+6382	Active detected issues for the selected visit, most severe first.
+6383	Current diagnoses and chronic conditions.
+6384	Discharge details for the selected visit.
+6385	Continue unfinished visit forms.
+6386	These settings can’t be shown here until the advanced configuration below is fixed.
+6387	Actions for managing the current visit.
+6388	Show only visits of this class.
+6389	Show only visits in this status.
+6390	Visit statuses
+6391	Hide the visit being viewed
+6392	Useful when this section sits inside a visit and should only list other visits.
+6393	The clinician’s favorite visit forms.
+6394	Every form
+6395	Show responses to this form only, including its earlier versions.
+6396	This form isn't on this instance. Pick it again.
+6397	Form slug
+6398	Shows every form with the slug {{slug}}. Pick a form to show only that one.
+6399	Slug: {{slug}}
+6400	Hospitalization
+6401	Admission information and visit dates.
+6402	Include completed orders
+6403	Show completed service requests alongside active orders.
+6404	Include orders on hold
+6405	Turn off to show only orders that are actively being worked on.
+6406	Include other visits
+6407	Also list the patient's responses from their other visits.
+6408	Show the latest {{minimum}}–{{maximum}} results. Leave blank to keep loading more results.
+6409	Current location and location history.
+6410	Medication sources
+6411	Prescriptions and outside medications
+6412	Prescriptions are written in Hospital Manager; statements are medications the patient reports taking.
+6413	Prescriptions only
+6414	Outside medications only
+6415	This widget has no configuration options. Existing custom settings are preserved.
+6416	Show only one type of order. Leave empty for all orders.
+6417	A widget provided by an app. Its settings are defined by the app.
+6418	Procedures recorded for the visit.
+6419	Shortcuts to common clinical forms.
+6420	Latest results
+6421	Show up to this many recent referrals (1–100). Defaults to 5.
+6422	Leave empty to show referrals with any status.
+6423	Recent referrals for the selected visit, with status and assignment filters.
+6424	Available reports and report templates.
+6425	Request status
+6426	Filter service requests by status. Leave blank to include every status.
+6427	Service requests, filtered by status when needed.
+6428	Form responses, with optional form and result filters.
+6429	This widget has not provided an options schema. You can edit its configuration below.
+6430	This schema needs advanced editing. Your configuration is preserved below.
+6431	Symptoms recorded for the visit.
+6432	Tabs to show
+6433	Select at least one tab. Clear restores all default tabs.
+6434	Tags attached to the selected visit.
+6435	Leave empty to use the widget’s default title.
+6436	Form responses only
+6437	Show only responses that contain unstructured form answers.
+6438	Vital signs to show
+6439	Pick up to {{maximum}} observation codes. Each code becomes a row of its latest readings, with abnormal values highlighted. Leave empty to show the standard vital signs.
+6440	Rows
+6441	Vital signs recorded during this visit.
+6442	Works on history pages
+6443	Workspaces
+6444	X
+6451	You cannot change once submitted.

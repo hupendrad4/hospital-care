@@ -1,0 +1,39 @@
+# The fictional Nashik hospital used for showing the app to customers. Every part is on.
+# Own data, own queue, own keys. Start: local/nashik.sh start   Open: http://localhost:4200
+name: nashik
+x-app: &app
+  image: care_local
+  restart: unless-stopped
+  env_file: [../care/docker/.local.env, {path: nashik.env, required: false}, {path: cashfree.env, required: false}]
+  environment: &env
+    DATABASE_URL: postgres://postgres:postgres@db:5432/nashik
+    POSTGRES_DB: nashik
+    REDIS_URL: redis://redis:6379/5
+    CELERY_BROKER_URL: redis://redis:6379/5
+    FILE_UPLOAD_BUCKET: nashik-patient-bucket
+    FACILITY_S3_BUCKET: nashik-facility-bucket
+    BACKEND_DOMAIN: localhost:9030
+    CURRENT_DOMAIN: http://localhost:4200
+    PYTHONPATH: ${CARE_PYTHONPATH}
+    ADDITIONAL_PLUGS: ${CARE_PLUGS}
+    AUDIT_LOG_ENABLED: "true"
+    BED_STATUS_AFTER_DISCHARGE: "H"
+    OTP_QUERYSET_ENABLED: "true"
+  volumes: ["../care:/app", "../plugs:/plugs:ro"]
+  networks: [care]
+services:
+  backend:
+    <<: *app
+    entrypoint: [bash, scripts/start-dev.sh]
+    ports: ["127.0.0.1:9030:9000"]
+  celery:
+    <<: *app
+    entrypoint: [bash, -c, "printf celery > /tmp/container-role; exec celery -A config.celery_app worker -B --concurrency 1 --loglevel WARNING -s /tmp/beat"]
+    # CARE's own check loads the whole app every 10 seconds. The checks pile up and slow the computer.
+    # This looks for the worker's process instead (grep skips itself because of the brackets).
+    healthcheck:
+      test: [CMD-SHELL, "grep -qa '[c]elery_app' /proc/1/cmdline"]
+      interval: 30s
+      timeout: 5s
+networks:
+  care: {external: true, name: "${CARE_NETWORK}"}

@@ -1,0 +1,5 @@
+import {open,B,F} from "./step.mjs"; const {p,bad}=await open(); p.setDefaultTimeout(8000); const c=p.getByRole("combobox").filter({hasText:/charge item definition/i}); const st=async n=>console.log(n,"expanded=",await c.getAttribute("aria-expanded"),"popups=",await p.locator("[data-slot=popover-content],[data-slot=drawer-content],[role=dialog]").count());
+try{ await p.reload(); await c.waitFor(); await p.waitForTimeout(2500); await st("start"); await c.click(); await p.waitForTimeout(300); await st("0.3s after click"); await p.waitForTimeout(1500); await st("1.8s after click");
+if(await c.getAttribute("aria-expanded")!=="true"){await p.keyboard.press("Enter"); await p.waitForTimeout(1500); await st("after Enter");}
+await p.keyboard.type("Appendix",{delay:50}); await p.waitForTimeout(2000); await p.screenshot({path:"../../docs/screenshots/journey-39-price-search.png"}); console.log("Appendix price shown:",await p.getByText("Appendix removal, surgeon fee").count());
+}catch(e){console.log("STOPPED",e.message.slice(0,300))} console.log(bad); process.exit(0);

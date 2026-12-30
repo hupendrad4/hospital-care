@@ -1,0 +1,4 @@
+import {open,dump} from "./step.mjs"; const {p,bad}=await open(); p.setDefaultTimeout(8000);
+try{ await p.getByRole("region",{name:"Encounter"}).getByRole("button",{name:"Complete"}).click(); await p.waitForTimeout(1500); const d=p.locator("[role=alertdialog],[role=dialog]"); if(await d.count()){console.log("confirm:",(await d.last().innerText()).replace(/\n+/g," | ")); await d.last().getByRole("button",{name:/complete|confirm/i}).last().click(); await p.waitForTimeout(3500);} console.log("toast",await p.locator("[data-sonner-toast]").allInnerTexts()); console.log((await p.getByRole("region",{name:"Encounter"}).innerText()).replace(/\n+/g," | "));
+await p.screenshot({path:"../../docs/screenshots/journey-35-completed.png"});
+}catch(e){console.log("FAIL",e.message.slice(0,500))} if(bad.length)console.log(bad); process.exit(0);

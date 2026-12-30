@@ -1,0 +1,21 @@
+{% extends "hospitals/base.html" %}
+{% block title %}{{ hospital.name }}{% endblock %}
+{% block live %}data-live{% endblock %}
+{% block main %}
+<a id="back" href="{% url 'hospitals' %}">All hospitals</a>
+<div class="head"><div><h1>{{ hospital.name }}</h1>{% if hospital.place %}<p class="soft">{{ hospital.place }}</p>{% endif %}</div>
+<div>{% include "hospitals/state.html" with state=hospital.state seen=hospital.seen_at %}
+<p class="soft small">{% if hospital.state == "new" %}Put its connection code on its server{% elif hospital.state == "waiting" %}The hospital picks it up within a minute or two{% elif hospital.state == "done" %}Last contact {{ hospital.seen_at|date:"g:i A" }}{% endif %}</p></div></div>
+{% if code %}<section class="card" data-keep><h2>Connection code</h2>
+<p>Copy this now. For safety it is shown only once. On the hospital's server run <b>./hospital.sh connect</b> and paste it.</p>
+<code class="code" id="code">{{ code }}</code><button type="button" class="main" data-copy="code">Copy code</button></section>{% endif %}
+{% for m in messages %}<p class="note" role="status" data-keep>{{ m }}</p>{% endfor %}
+<section class="stack"><h2>Package</h2><div class="packages">
+{% for key, name, size, current in packages %}<form method="post" action="{% url 'set-package' hospital.pk %}" data-now>{% csrf_token %}<input type="hidden" name="package" value="{{ key }}"><button id="package-{{ key }}" aria-pressed="{{ current|yesno:'true,false' }}">{{ name }} ({{ size }} parts)</button></form>{% endfor %}
+{% if hospital.package == "Own choice" %}<span class="soft" style="align-self:center">Now: own choice of parts</span>{% endif %}</div></section>
+<section class="stack"><div><h2>Parts</h2><p class="soft small">Patients, appointments, visits, prescriptions and billing are always on. Switching a part off hides it; its records are kept.</p></div>
+<ul class="parts">{% for p in parts %}<li><form method="post" action="{% url 'set-part' hospital.pk %}" data-now>{% csrf_token %}<input type="hidden" name="part" value="{{ p.key }}"><input type="hidden" name="on" value="{{ p.on|yesno:'0,1' }}">
+<button id="part-{{ p.key }}" role="switch" aria-checked="{{ p.on|yesno:'true,false' }}"><b>{{ p.name }}</b><span class="soft small">{{ p.about }}{% if p.needs %}. Needs {{ p.needs }}{% endif %}</span>{% if p.asked %}<span class="soft"><span class="tag asked">Asked for by the hospital</span></span>{% endif %}<span class="switch"><span>{{ p.on|yesno:"On,Off" }}</span><i></i></span></button></form></li>{% endfor %}</ul></section>
+<section class="card"><h2>History</h2><ul class="log">{% for c in changes %}<li><span class="soft small">{{ c.at|date:"j M Y, g:i A" }} · {{ c.who }}</span><span>{{ c.text }}</span></li>{% endfor %}</ul></section>
+<details class="card"><summary>Connect this hospital again</summary><p>Use this when its server was replaced or the code was lost. The present code stops working at once; the hospital keeps its parts until the new one is in place.</p><form method="post" action="{% url 'new-code' hospital.pk %}">{% csrf_token %}<button>Make a new code</button></form></details>
+{% endblock %}

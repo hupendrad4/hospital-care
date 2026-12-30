@@ -1,0 +1,2 @@
+// The money chart for a year and for 30 days, with the box that opens on a bar.
+import {as,B,F} from "./b0.mjs"; await as("care-admin",async(q,T,shot)=>{await q.goto(B+F+"/reports");await q.getByRole("button",{name:"Money"}).click();for(const [n,s] of [["Last 12 months","year"],["Last 30 days","month"]]){await q.getByRole("button",{name:n}).click();await q.waitForTimeout(2000);const bar=q.locator("ul li[tabindex]").last();await bar.scrollIntoViewIfNeeded();await bar.hover();await q.waitForTimeout(400);await shot("report-"+s)}});process.exit(0);

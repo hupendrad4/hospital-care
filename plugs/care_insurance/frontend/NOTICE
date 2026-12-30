@@ -1,0 +1,19 @@
+CARE Insurance frontend code uses the MIT license in LICENSE.
+
+CARE UI components and helpers come from ohcnetwork/care_fe at
+db2dfd2e1bae399d38d3a8a4bdffbeeae8a6858f. CARE-UI-LICENSE contains the
+original MIT notice. ui-sources.lock.json records the paths and checksums.
+
+The build configuration, external-store.mjs, verify-ui-source.mjs and the
+plugin structure are adapted from CARE Imaging (MIT):
+Copyright (c) 2026 CARE Imaging contributors
+
+The following components use the MIT terms reproduced in LICENSE.
+
+- State variants from shadcn 4.23.1, dist/tailwind.css
+  Copyright (c) 2023 shadcn
+- React's use-sync-external-store selector
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+
+The @originjs/vite-plugin-federation runtime helpers use the Mulan
+Permissive Software License, Version 2. See the package's LICENSE.

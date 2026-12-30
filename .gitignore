@@ -1,0 +1,32 @@
+# Secrets, stay on this computer
+*.env
+!care_fe/.example.env
+.env.local
+.envrc
+local/backups/
+*.dump
+*.pem
+*.key
+# Upstream development settings with no real secrets
+!care/docker/.local.env
+!care/docker/.prebuilt.env
+!care_fe/.env
+!server/plugs.env
+# Made by a build or while running
+node_modules/
+.node24/
+.venv/
+__pycache__/
+dist/
+.vite/
+*.log
+*.tar.gz
+local/run/
+local/*-www/
+test-results/
+playwright-report/
+.superpowers/
+.claude/
+.vercel/
+.DS_Store
+docs/screenshots/market/

@@ -1,0 +1,321 @@
+import { faker } from "@faker-js/faker";
+import {
+  createAccount,
+  createPayment,
+  getAccount,
+  updateAccount,
+  type SeededAccount,
+} from "tests/helper/billing";
+import { createTestPatient } from "tests/helper/patient";
+import { getFacilityId } from "tests/support/facilityId";
+import { Page, expect, test } from "tests/test";
+
+test.use({ storageState: "tests/.auth/user.json" });
+
+const moreOptionsSelector =
+  "[data-slot='dropdown-menu-trigger']:has(svg.lucide-ellipsis-vertical)";
+
+async function openTransferPaymentSheet(page: Page) {
+  await page.locator(moreOptionsSelector).first().click();
+  await page.getByRole("menuitem", { name: /Transfer Payment/i }).click();
+  await expect(page.getByText("Select target account")).toBeVisible();
+}
+
+async function deactivateAccount(
+  facilityId: string,
+  account: SeededAccount,
+): Promise<void> {
+  try {
+    await updateAccount(facilityId, account.id, { status: "inactive" });
+  } catch {
+    // ignore — account may already be inactive or deleted
+  }
+}
+
+test.describe("Account Transfer Payment", () => {
+  const facilityId = getFacilityId();
+  let patientId: string;
+
+  let sourceAccount: SeededAccount;
+  let targetAccount: SeededAccount;
+  let billingAccount: SeededAccount;
+  let nonActiveAccounts: SeededAccount[];
+
+  test.beforeAll(async () => {
+    // Create a dedicated patient so we don't interfere with other tests
+    patientId = await createTestPatient("Transfer Test");
+
+    const suffix = faker.string.alphanumeric(6);
+
+    sourceAccount = await createAccount(facilityId, patientId, {
+      name: `Source CareComplete ${suffix}`,
+      status: "active",
+      billing_status: "carecomplete_notbilled",
+    });
+
+    targetAccount = await createAccount(facilityId, patientId, {
+      name: `Target Open ${suffix}`,
+      status: "active",
+      billing_status: "open",
+    });
+
+    billingAccount = await createAccount(facilityId, patientId, {
+      name: `Billing Active ${suffix}`,
+      status: "active",
+      billing_status: "billing",
+    });
+
+    // Non-active accounts: every status × billing_status combination (9 total)
+    const nonActiveConfigs = [
+      // inactive × all billing statuses
+      {
+        name: `Inactive Open ${suffix}`,
+        status: "inactive",
+        billing_status: "open",
+      },
+      {
+        name: `Inactive CareComplete ${suffix}`,
+        status: "inactive",
+        billing_status: "carecomplete_notbilled",
+      },
+      {
+        name: `Inactive Billing ${suffix}`,
+        status: "inactive",
+        billing_status: "billing",
+      },
+      // entered_in_error × all billing statuses
+      {
+        name: `Error Open ${suffix}`,
+        status: "entered_in_error",
+        billing_status: "open",
+      },
+      {
+        name: `Error CareComplete ${suffix}`,
+        status: "entered_in_error",
+        billing_status: "carecomplete_notbilled",
+      },
+      {
+        name: `Error Billing ${suffix}`,
+        status: "entered_in_error",
+        billing_status: "billing",
+      },
+      // on_hold × all billing statuses
+      {
+        name: `OnHold Open ${suffix}`,
+        status: "on_hold",
+        billing_status: "open",
+      },
+      {
+        name: `OnHold CareComplete ${suffix}`,
+        status: "on_hold",
+        billing_status: "carecomplete_notbilled",
+      },
+      {
+        name: `OnHold Billing ${suffix}`,
+        status: "on_hold",
+        billing_status: "billing",
+      },
+    ];
+    nonActiveAccounts = [];
+    for (const config of nonActiveConfigs) {
+      nonActiveAccounts.push(
+        await createAccount(facilityId, patientId, config),
+      );
+    }
+
+    // Record a payment on the source account so total_paid > 0
+    await createPayment(facilityId, {
+      accountId: sourceAccount.id,
+      amount: "500",
+      reconciliationType: "payment",
+    });
+  });
+
+  test.afterAll(async () => {
+    // Deactivate accounts to avoid conflicts on re-runs
+    if (sourceAccount) await deactivateAccount(facilityId, sourceAccount);
+    if (targetAccount) await deactivateAccount(facilityId, targetAccount);
+    if (billingAccount) await deactivateAccount(facilityId, billingAccount);
+  });
+
+  test("should show more options dropdown only for active accounts", async ({
+    page,
+  }) => {
+    // Active accounts with different billing statuses — all show dropdown with menu items
+    for (const account of [sourceAccount, targetAccount, billingAccount]) {
+      await page.goto(`/facility/${facilityId}/billing/account/${account.id}`);
+      await expect(page.getByText(account.name)).toBeVisible();
+      await expect(page.locator(moreOptionsSelector).first()).toBeVisible();
+
+      // Open dropdown and verify menu items are present
+      await page.locator(moreOptionsSelector).first().click();
+      await expect(
+        page.getByRole("menuitem", { name: /Transfer Payment/i }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("menuitem", { name: /Record Credit Note/i }),
+      ).toBeVisible();
+      // Close dropdown before navigating
+      await page.keyboard.press("Escape");
+    }
+
+    // Non-active statuses × all billing statuses — no dropdown
+    for (const account of nonActiveAccounts) {
+      await page.goto(`/facility/${facilityId}/billing/account/${account.id}`);
+      await expect(page.getByText(account.name)).toBeVisible();
+      await expect(page.locator(moreOptionsSelector)).toBeHidden();
+    }
+  });
+
+  test("should transfer payment between two active accounts", async ({
+    page,
+  }) => {
+    await page.goto(
+      `/facility/${facilityId}/billing/account/${sourceAccount.id}`,
+    );
+    await expect(page.getByText(sourceAccount.name)).toBeVisible();
+
+    await openTransferPaymentSheet(page);
+
+    const amount = faker.number.int({ min: 1, max: 10 }).toString();
+    await page.getByPlaceholder("Enter amount").fill(amount);
+
+    // The backend doesn't restrict the target's status, so non-active
+    // accounts are offered too
+    await expect(page.getByText(targetAccount.name)).toBeVisible();
+    await expect(page.getByText(nonActiveAccounts[0].name)).toBeVisible();
+
+    await page.getByText(targetAccount.name).click();
+
+    await page
+      .locator("[data-slot='sheet-footer']")
+      .getByRole("button", { name: /transfer payment/i })
+      .click();
+
+    await expect(
+      page.getByText(/payment.*transferred.*successfully/i),
+    ).toBeVisible();
+
+    // Verify outgoing transfer on source account's Payments tab
+    await page.goto(
+      `/facility/${facilityId}/billing/account/${sourceAccount.id}/payments`,
+    );
+    await expect(page.getByText("Outgoing Transfer").first()).toBeVisible();
+
+    // Click View on the outgoing transfer to see payment detail
+    const outgoingRow = page
+      .locator("tr", { hasText: "Outgoing Transfer" })
+      .first();
+    await outgoingRow.getByRole("link", { name: /view/i }).click();
+    await page.waitForURL(/\/billing\/payments\//);
+
+    // Verify payment detail page for outgoing transfer. Wait for text that
+    // only the detail page has: the previous page can stay on screen until
+    // the new route has loaded.
+    await expect(
+      page.getByText(`Transferred to account ${targetAccount.id}`),
+    ).toBeVisible();
+    await expect(page.getByText("Outgoing Transfer").first()).toBeVisible();
+    await expect(page.getByText("Cash").first()).toBeVisible();
+    await expect(page.getByText("Active")).toBeVisible();
+    await expect(page.getByText("Complete")).toBeVisible();
+
+    // Verify incoming transfer on target account's Payments tab
+    await page.goto(
+      `/facility/${facilityId}/billing/account/${targetAccount.id}/payments`,
+    );
+    await expect(page.getByText("Incoming Transfer").first()).toBeVisible();
+
+    // Click View on the incoming transfer to see payment detail
+    const incomingRow = page
+      .locator("tr", { hasText: "Incoming Transfer" })
+      .first();
+    await incomingRow.getByRole("link", { name: /view/i }).click();
+    await page.waitForURL(/\/billing\/payments\//);
+
+    // Verify payment detail page for incoming transfer. Wait for text that
+    // only the detail page has: the previous page can stay on screen until
+    // the new route has loaded.
+    await expect(
+      page.getByText(`Transferred from account ${sourceAccount.id}`),
+    ).toBeVisible();
+    await expect(page.getByText("Incoming Transfer").first()).toBeVisible();
+    await expect(page.getByText("Cash").first()).toBeVisible();
+    await expect(page.getByText("Active")).toBeVisible();
+    await expect(page.getByText("Complete")).toBeVisible();
+  });
+
+  test("should show error when transfer amount exceeds total paid", async ({
+    page,
+  }) => {
+    // Fetch actual total_paid after the recorded payment
+    const accountData = await getAccount(facilityId, sourceAccount.id);
+    const totalPaid = parseFloat(accountData.total_paid || "0");
+    expect(totalPaid).toBeGreaterThan(0);
+
+    await page.goto(
+      `/facility/${facilityId}/billing/account/${sourceAccount.id}`,
+    );
+    await expect(page.getByText(sourceAccount.name)).toBeVisible();
+
+    await openTransferPaymentSheet(page);
+
+    // Try transferring ₹1 more than total_paid — should show error
+    const excessAmount = (totalPaid + 1).toString();
+    await page.getByPlaceholder("Enter amount").fill(excessAmount);
+    await page.getByText(targetAccount.name).click();
+
+    await page
+      .locator("[data-slot='sheet-footer']")
+      .getByRole("button", { name: /transfer payment/i })
+      .click();
+
+    await expect(
+      page.getByText(/transfer amount cannot exceed the total paid amount/i),
+    ).toBeVisible();
+  });
+
+  test("should disable transfer button when amount is zero or negative", async ({
+    page,
+  }) => {
+    await page.goto(
+      `/facility/${facilityId}/billing/account/${sourceAccount.id}`,
+    );
+    await expect(page.getByText(sourceAccount.name)).toBeVisible();
+
+    await openTransferPaymentSheet(page);
+    await page.getByText(targetAccount.name).click();
+
+    const transferButton = page
+      .locator("[data-slot='sheet-footer']")
+      .getByRole("button", { name: /transfer payment/i });
+
+    // Zero amount — disabled
+    await page.getByPlaceholder("Enter amount").fill("0");
+    await expect(transferButton).toBeDisabled();
+
+    // Negative amount — disabled
+    await page.getByPlaceholder("Enter amount").fill("-100");
+    await expect(transferButton).toBeDisabled();
+  });
+
+  test("should disable transfer button without selecting target account", async ({
+    page,
+  }) => {
+    await page.goto(
+      `/facility/${facilityId}/billing/account/${sourceAccount.id}`,
+    );
+    await expect(page.getByText(sourceAccount.name)).toBeVisible();
+
+    await openTransferPaymentSheet(page);
+
+    const amount = faker.number.int({ min: 100, max: 1000 }).toString();
+    await page.getByPlaceholder("Enter amount").fill(amount);
+
+    await expect(
+      page
+        .locator("[data-slot='sheet-footer']")
+        .getByRole("button", { name: /transfer payment/i }),
+    ).toBeDisabled();
+  });
+});

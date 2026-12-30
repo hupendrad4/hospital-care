@@ -1,0 +1,8 @@
+import {open,dump,B,F} from "./step.mjs"; const {p,bad}=await open(); p.setDefaultTimeout(8000); const E2=`${B}${F}/patient/eb286a11-5c0a-4bce-96d1-e9735e10598e/encounter/ab89a2e5-4a57-476b-81ed-7c6f7935bf11`;
+try{ await p.goto(E2+"/questionnaire/medication_request?return_page=handover"); await p.getByRole("combobox").filter({hasText:/Add Medication/}).first().click(); await p.waitForTimeout(800); await p.keyboard.type("Paracetamol",{delay:40}); await p.getByRole("option",{name:"Paracetamol 500 mg tablet"}).click();
+await p.locator('button[role="combobox"]').filter({hasText:"eg. 1-0-1"}).click(); await p.getByPlaceholder("Type eg. 1-0-1").pressSequentially("1-1-1",{delay:60}); await p.waitForTimeout(700); await p.keyboard.press("Enter"); await p.waitForTimeout(600);
+const g=p.getByRole("group",{name:"Medication Request"}); console.log("after Enter:",(await g.innerText()).replace(/\n+/g," | ").slice(0,300)); 
+const d=p.getByRole("textbox",{name:"Duration"}); await d.click(); await d.fill("5 days"); await p.locator('[data-slot="popover-content"]').getByRole("button",{name:"5 days",exact:true}).click(); await p.waitForTimeout(500);
+console.log("duration:",await d.inputValue()); await p.getByRole("button",{name:"Save Changes"}).click(); await p.waitForTimeout(3000); console.log(await p.locator("[data-sonner-toast]").allInnerTexts(), p.url().split("/").pop());
+if(/medication_request/.test(p.url())) console.log((await g.innerText()).replace(/\n+/g," | "));
+}catch(e){console.log("FAIL rx",e.message.slice(0,300))} await p.screenshot({path:"../../docs/screenshots/journey-r8.png"}); console.log(bad); process.exit(0);

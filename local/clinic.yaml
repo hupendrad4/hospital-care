@@ -1,0 +1,34 @@
+# A second, separate customer for trying out the provider's panel: a small clinic.
+# Own data, own queue, own keys. Start: local/clinic.sh start   Open: http://localhost:4100
+name: clinic
+x-app: &app
+  image: care_local
+  restart: unless-stopped
+  env_file: [../care/docker/.local.env, {path: clinic.env, required: false}]
+  environment: &env
+    DATABASE_URL: postgres://postgres:postgres@db:5432/clinic
+    POSTGRES_DB: clinic
+    REDIS_URL: redis://redis:6379/3
+    CELERY_BROKER_URL: redis://redis:6379/3
+    FILE_UPLOAD_BUCKET: clinic-patient-bucket
+    FACILITY_S3_BUCKET: clinic-facility-bucket
+    BACKEND_DOMAIN: localhost:9020
+    CURRENT_DOMAIN: http://localhost:4100
+    PYTHONPATH: ${CARE_PYTHONPATH}
+    ADDITIONAL_PLUGS: ${CARE_PLUGS}
+    AUDIT_LOG_ENABLED: "true"
+    OTP_QUERYSET_ENABLED: "true"
+  volumes: ["../care:/app", "../plugs:/plugs:ro"]
+  networks: [care]
+services:
+  backend:
+    <<: *app
+    entrypoint: [bash, scripts/start-dev.sh]
+    ports: ["127.0.0.1:9020:9000"]
+  celery:
+    <<: *app
+    entrypoint: [bash, -c, "printf celery > /tmp/container-role; exec celery -A config.celery_app worker -B --concurrency 1 --loglevel WARNING -s /tmp/beat"]
+    # The usual check loads the whole program every 10 seconds; on a busy computer those pile up.
+    healthcheck: { test: [CMD-SHELL, "grep -qa '[c]elery_app' /proc/[0-9]*/cmdline"], interval: 30s, timeout: 10s, start_period: 120s, retries: 5 }
+networks:
+  care: {external: true, name: "${CARE_NETWORK}"}

@@ -1,0 +1,8 @@
+// Accounts, continued on expense E-10: own approval refused, second person approves, pay, look at the cash count.
+import {as,B,F} from "./b0.mjs"; import {root} from "./step.mjs"; const W=(q,n=1000)=>q.waitForTimeout(n); const pic=(q,n)=>q.screenshot({path:`${root}docs/screenshots/new-books-${n}.png`});
+const flat=async l=>(await l.innerText()).replace(/\n+/g," | "); const tab=async(q,n)=>{await q.getByRole("button",{name:n,exact:true}).first().click();await W(q)};
+const open=async q=>{await q.goto(B+F+"/books");await tab(q,"Expenses");await q.locator("button").filter({hasText:/^\s*E-10\s*$/}).click();await W(q)};
+await as("care-accounts",async q=>{await open(q);const d=q.getByRole("dialog");console.log("enterer sees:",(await flat(d)).slice(0,500),"| approve buttons:",await d.getByRole("button",{name:"Approve"}).count())});
+await as("care-approver",async(q,T)=>{await open(q);const d=q.getByRole("dialog");await pic(q,"approve");await d.getByRole("button",{name:/^Approve/}).first().click();await W(q);console.log("approve:",await T(),await q.getByRole("dialog").count()?(await flat(q.getByRole("dialog"))).slice(0,400):"closed")});
+await as("care-accounts",async(q,T)=>{await open(q);await pic(q,"pay");console.log("to pay:",(await flat(q.getByRole("dialog"))).slice(0,700));await q.goto(B+F+"/books");await tab(q,"Cash book");await pic(q,"cash");console.log("cash:",(await flat(q.locator("main").last())).slice(0,800));await q.getByRole("button",{name:"Count the cash and close"}).first().click();await W(q);await pic(q,"count");console.log("count:",(await flat(q.getByRole("dialog"))).slice(0,600))});
+process.exit(0);

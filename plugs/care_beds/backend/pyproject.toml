@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "care-beds"
+version = "0.1.0"
+description = "Bed board, bed booking and daily bed charges for CARE"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+# Runs inside CARE and uses only packages CARE already installs.
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/care_beds"]

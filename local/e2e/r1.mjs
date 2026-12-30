@@ -1,0 +1,11 @@
+// Receptionist registers a new fictional patient (API, with the receptionist's own login); the doctor then admits in the visible window.
+import {open,login,dump,B,F} from "./step.mjs"; import fs from "fs"; const geo=process.argv[2]; const A="http://localhost:9010/api/v1/";
+const tok=async u=>(await (await fetch(A+"auth/login/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:"Ohcn@123"})})).json()).access;
+const r=await fetch(A+"patient/",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+await tok("care-reception")},body:JSON.stringify({name:"Sita Testpatient",gender:"female",phone_number:"+919000000002",emergency_phone_number:"+919000000002",address:"Test address, fictional",permanent_address:"Test address, fictional",pincode:682001,date_of_birth:"1990-01-01",blood_group:"O_positive",geo_organization:geo,tags:[],identifiers:[]})}); const j=await r.json(); console.log("RECEPTION register",r.status,j.id??JSON.stringify(j).slice(0,500)); if(!j.id) process.exit(1);
+fs.writeFileSync("r-state.json",JSON.stringify({pid:j.id}));
+const {p,bad}=await open(); try{ await login(p,"care-doctor","Ohcn@123"); await p.goto(`${B}${F}/patients/home?phone_number=%2B919000000002&year_of_birth=1990&partial_id=${j.id.slice(0,5)}`); await p.waitForTimeout(3000);
+const adm=p.getByRole("button",{name:/Admission/}); console.log("doctor sees Admission:",await adm.count()); await adm.first().click(); await p.waitForTimeout(1500);
+await p.getByRole("button",{name:"Select Bed"}).click(); await p.waitForTimeout(2500); const d=p.getByRole("dialog",{name:"Select Bed"}); await d.locator('[role=radio]:not([aria-disabled=true])').first().click(); await p.waitForTimeout(700); await d.getByRole("button",{name:"Done"}).click();
+const acc=p.getByRole("radio",{name:"Create New Account"}); console.log("doctor can create account:",await acc.count()); if(await acc.count()) await acc.click(); await p.waitForTimeout(500);
+await p.getByRole("button",{name:"Admit Patient",exact:true}).click(); await p.waitForTimeout(4000); console.log("toast",await p.locator("[data-sonner-toast]").allInnerTexts());
+}catch(e){console.log("FAIL",e.message.slice(0,300))} console.log(p.url()); await dump(p,"r1-doctor-admits",bad); process.exit(0);

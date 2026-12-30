@@ -1,0 +1,1 @@
+{% if state == "new" %}<span class="tag new">Not connected yet</span>{% elif state == "silent" %}<span class="tag silent">No contact since {{ seen|date:"j M, g:i A" }}</span>{% elif state == "waiting" %}<span class="tag waiting">Change on its way</span>{% else %}<span class="tag">Up to date</span>{% endif %}

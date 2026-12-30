@@ -1,0 +1,18 @@
+CARE Payroll's own code uses the MIT license in LICENSE.
+
+CARE UI components and helpers in src/components/ui, src/hooks and
+src/lib/utils.ts come from ohcnetwork/care_fe at
+ce84840af1d125808d0f202285c530648d00da0b. CARE-UI-LICENSE contains the original
+MIT notice; ui-sources.lock.json records paths and checksums.
+
+The Vite configuration, stylesheet header, scripts/external-store.mjs and
+scripts/verify-ui-source.mjs are adapted from CARE Imaging (MIT),
+Copyright (c) 2026 CARE Imaging contributors.
+
+These use the same MIT terms:
+- State variants from shadcn, Copyright (c) 2023 shadcn
+- React's use-sync-external-store selector, Copyright (c) Meta Platforms, Inc.
+  and affiliates
+
+The runtime helpers of @originjs/vite-plugin-federation use the Mulan
+Permissive Software License, Version 2. See that package's LICENSE.

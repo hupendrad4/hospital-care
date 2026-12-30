@@ -1,0 +1,11 @@
+{% extends "hospitals/base.html" %}
+{% block live %}data-live{% endblock %}
+{% block main %}
+<div class="head"><h1>Hospitals</h1><a class="button main" id="add" href="{% url 'new' %}">Add a hospital</a></div>
+{% if rows %}<ul class="rows">{% for h in rows %}<li><a id="h-{{ h.pk }}" href="{% url 'hospital' h.pk %}">
+<span><b>{{ h.name }}</b>{% if h.place %}<br><span class="soft small">{{ h.place }}</span>{% endif %}</span>
+<span>{{ h.package }}<br><span class="soft small">{{ h.parts|length }} of {{ total }} parts on</span></span>
+<span>{% include "hospitals/state.html" with state=h.state seen=h.seen_at %}{% if h.asked %} <span class="tag asked">Asks for {{ h.asked_names|join:", " }}</span>{% endif %}</span>
+</a></li>{% endfor %}</ul>
+{% else %}<div class="card"><h2>No hospitals yet</h2><p class="soft">Add the first one, choose its package, and put its connection code on its server.</p></div>{% endif %}
+{% endblock %}

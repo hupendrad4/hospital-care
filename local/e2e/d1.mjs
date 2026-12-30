@@ -1,0 +1,3 @@
+// Reception and queue screens on a phone and a tablet.
+import {as,B,F} from "./b0.mjs"; import {root} from "./step.mjs";
+await as("care-reception",async q=>{for(const [s,w,h] of [["tab",820,1180],["phone",390,844]]){await q.setViewportSize({width:w,height:h});for(const [n,u] of [["overview","/overview"],["appointments","/appointments"],["queues","/queues"],["register","/patient/create"],["search","/patients"]]){await q.goto(B+F+u);await q.waitForLoadState("networkidle",{timeout:3000}).catch(()=>{});await q.waitForTimeout(500);await q.screenshot({path:`${root}docs/screenshots/dev-${s}-${n}.png`});console.log(s,n,q.url().slice(-60),"overflow",await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth))}}});process.exit(0);

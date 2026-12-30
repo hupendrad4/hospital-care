@@ -1,0 +1,3 @@
+import {as,B,F} from "./b0.mjs"; import {root} from "./step.mjs";
+const t0=Date.now(),L=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(1)+"s",...a);
+await as("admin",async q=>{await q.goto(B+F+"/overview");await q.getByText("beds are free").waitFor();L("shown");const fps=await q.evaluate(()=>new Promise(r=>{let n=0;const s=performance.now();const f=()=>{n++;performance.now()-s<1000?requestAnimationFrame(f):r(n)};requestAnimationFrame(f);setTimeout(()=>r("no frames "+document.visibilityState),4000)}));L("frames in 1s:",fps);await q.screenshot({path:`${root}docs/screenshots/look-ov-admin.png`});L("picture taken")});process.exit(0);

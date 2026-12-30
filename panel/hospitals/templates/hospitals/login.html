@@ -1,0 +1,13 @@
+{% extends "hospitals/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block main %}
+<form method="post" class="card stack narrow">
+{% csrf_token %}<input type="hidden" name="next" value="{{ next|default:'' }}">
+<h1>Sign in</h1>
+<p class="soft">For the provider of the hospital app. Hospital staff sign in at their own hospital's address.</p>
+{% if problem %}<p class="note bad" role="alert">{{ problem }}</p>{% elif form.errors %}<p class="note bad" role="alert">The user name or password is wrong.</p>{% endif %}
+<label>User name<input type="text" name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="main">Sign in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,9 @@
+// Shared helper: connect to the visible window, log in, dump the page after a step.
+import { createRequire } from "module"; export const root=new URL("../../",import.meta.url).pathname;
+const { chromium }=createRequire(root+"care_fe/package.json")("@playwright/test");
+export const B="http://localhost:4000",F="/facility/0b375f8c-d6f9-476c-8255-117f24de3b73",PID="e88d1a51-c113-4ada-9477-d8ce46b61c62";
+export async function open(){const b=await chromium.connectOverCDP("http://127.0.0.1:9333");const c=b.contexts()[0]??await b.newContext();const p=c.pages()[0]??await c.newPage();p.setDefaultTimeout(9000);
+ const bad=[];p.on("response",async r=>{if(r.status()>=400)bad.push(`${r.status()} ${r.request().method()} ${r.url().slice(0,150)} ${(await r.text().catch(()=>"" )).slice(0,250)}`)});p.on("pageerror",e=>bad.push("CRASH "+e.message.slice(0,200)));return{b,c,p,bad}}
+export async function login(p,u,pw){await p.goto(B+"/login");await p.evaluate(()=>localStorage.clear());await p.goto(B+"/login");await p.getByRole("textbox",{name:/username/i}).pressSequentially(u,{delay:50});await p.getByLabel(/^password$/i).pressSequentially(pw,{delay:50});await p.getByRole("button",{name:/^sign in$/i}).click();await p.waitForURL(x=>!x.pathname.includes("login"))}
+export async function dump(p,n,bad=[]){await p.waitForTimeout(1200);await p.screenshot({path:`${root}docs/screenshots/journey-${n}.png`});console.log("URL",p.url());console.log((await Promise.all((await p.locator("main,[role=dialog],[role=alertdialog],[role=listbox]").all()).map(l=>l.ariaSnapshot().catch(()=>"")))).join("\n=====\n").split("\n").filter(l=>!/^\s*- (img|text: ·)/.test(l)).join("\n").slice(-6500));if(bad.length)console.log("PROBLEMS",bad)}
+export const EID="da00a468-ff06-4c24-98f2-38d872b92581", ENC=`${B}${F}/patient/${PID}/encounter/${EID}`;

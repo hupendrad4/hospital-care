@@ -1,0 +1,6 @@
+// First look at the new add-ons: every tab for each kind of user.
+import {as,B,F} from "./b0.mjs"; import {root} from "./step.mjs"; const only=process.argv[2];
+const look=(u,path,h)=>as(u,async(q,T,shot)=>{await q.goto(B+F+path);await q.getByRole("heading",{name:h,level:1}).waitFor();await q.waitForTimeout(1800);const n=u.replace("care-","");await q.screenshot({path:`${root}docs/screenshots/new${path.replace("/","-")}-${n}-0.png`});
+ const tabs=q.locator("main [role=group] button[aria-pressed]");const c=Math.min(await tabs.count(),7);const names=[];for(let i=0;i<c;i++){names.push(await tabs.nth(i).innerText());if(i){await tabs.nth(i).click();await q.waitForTimeout(1300);await q.screenshot({path:`${root}docs/screenshots/new${path.replace("/","-")}-${n}-${i}.png`})}}console.log(u,path,names.join(" / "),"| last buttons:",(await q.locator("main button").allInnerTexts()).filter(Boolean).slice(c,c+12).join(", "))});
+for(const g of [[["care-payroll","/payroll","Attendance and pay"],["care-kitchen","/kitchen","Kitchen"],["care-ambulance","/ambulance","Ambulance"]],[["care-duty","/payroll","Attendance and pay"],["care-nurse","/payroll","Attendance and pay"],["care-admin","/ambulance","Ambulance"],["care-admin","/kitchen","Kitchen"]]]) await Promise.all(g.map(a=>look(...a)));
+process.exit(0);

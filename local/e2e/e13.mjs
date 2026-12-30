@@ -1,0 +1,3 @@
+// The administrator opens today's cash count again, so today's cash book is usable.
+import {as,B,F} from "./b0.mjs"; const W=(q,n=900)=>q.waitForTimeout(n);
+await as("care-admin",async(q,T)=>{await q.goto(B+F+"/books");await q.getByRole("button",{name:"Cash book",exact:true}).click();await W(q);await q.locator("summary").first().click();await W(q,400);await q.getByRole("button",{name:"Open this day again"}).first().click();const d=q.getByRole("dialog");await W(q,400);await d.getByRole("textbox").fill("Test finished");await d.getByRole("button",{name:"Open this day again"}).click();await W(q);console.log("reopen:",await T(),(await q.locator("main").last().innerText()).replace(/\n+/g," | ").slice(80,420))});process.exit(0);

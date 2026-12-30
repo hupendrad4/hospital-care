@@ -1,0 +1,987 @@
+979	Hospital Manager
+3398	No locations found
+3506	No services found
+3636	Observation Definitions
+3825	Patient Identifier Config
+3831	Patient Management
+3945	Permissions
+3950	Pharmacy
+4085	Prescription Queue
+4162	Print Templates
+4195	Product
+4439	Referral availability
+5285	Set default visit
+5334	sidebar
+5529	Tag config
+5564	Template
+5589	Templates
+5950	ValueSets
+6443	Workspaces
+3306	No categories found for this resource type
+4795	Resource is required
+2787	Invalid latitude
+2789	Invalid longitude
+38	ABDM Records
+511	Alt.
+774	Assign This Visit
+783	Associate
+786	Associate a device to this visit
+790	Associating...
+809	Audit Information
+813	Author role
+934	Boolean
+1079	Clear Preview
+1162	Component
+449	Advance Directive
+1240	Consent given in anticipation of a potential need for medical treatment
+1241	Advance Care Directive
+1242	Consent for actions to be taken if they are no longer able to make decisions for themselves
+1243	Do Not Resuscitate
+1244	Consent to not receive CPR or resuscitation initiated in case of a cardiac event
+1248	Consent to participate in research protocol and information sharing
+1257	Consent not found
+1258	The requested consent document could not be found or you don't have permission to view it.
+1363	Create Your First Template
+1397	Create Template
+1496	Default Format
+1562	Detected issue
+1653	Issues
+1654	You do not have access to detected issues
+1655	Your permissions do not allow you to view the detected issues of this visit. Contact your hospital administrator if you need access.
+1656	Could not load detected issues
+1657	Showing the latest {{limit}} issues.
+1658	Detected issues are not available
+1659	This server does not support detected issues yet.
+1674	No past issues
+1675	Resolved issues, and issues entered in error, are kept here.
+1676	No active issues
+1677	Issues raised by clinicians or connected systems stay here until they are resolved.
+1691	Report issue
+1701	Select an issue to see its details.
+1716	View all issues
+1717	View all {{total}} issues
+1719	Issue lists
+1724	Device associated successfully
+1766	Disassociate
+1767	Disassociate device from visit
+1773	Discard {{title}}
+1874	Local
+1877	Saved as a shared draft
+2043	Visit navigation
+2058	Searching visit names, visit IDs and patient identifiers
+2067	Remove name filter
+2068	Remove visit ID filter
+2071	Visit ID contains <strong>{{term}}</strong>
+2072	Visit section
+2073	Visit section: {{section}}
+2074	Visit sections
+2075	This visit has been set as primary for the account.
+2083	{{count}} Visit tag
+2084	{{count}} Visit tags
+2099	This widget’s configuration is invalid.
+2100	Workspace
+2101	This column configuration is invalid. Valid widgets are still shown.
+2102	Workspace: {{name}}
+2103	No widgets are visible for this visit status.
+2104	Some parts of this workspace configuration are invalid. Valid pages and widgets are still shown.
+2105	Unable to load available workspaces. You can continue using the current visit pages.
+2106	Unable to load your default workspace. The standard visit pages are shown.
+2107	Loading workspace…
+2108	This workspace has no visible pages.
+2109	This page could not be displayed. Other workspace pages are still available.
+2110	Some parts of this page configuration are invalid. Valid widgets are still shown.
+2111	This page is unavailable. Check its workspace configuration.
+2112	Reset to standard workspace
+2113	This workspace uses an unsupported schema version. Compatible pages and widgets are still shown.
+2114	Could not select this workspace. Please try again.
+2115	Standard workspace
+2117	Unavailable workspace
+2119	This widget could not be displayed. Other visit information is still available.
+2181	Enter slug (e.g., patient-discharge-summary)
+2185	Enter your Jinja2 template here...
+2186	Enter template name
+2199	{{count}} {{entity}}
+2200	{{count}} {{entity}}s
+2269	External Identifier
+2339	Fields
+2384	Includes {{count}} added questionnaire.
+2385	Includes {{count}} added questionnaires.
+2470	Failed to discard form submission
+2471	Form submission discarded
+2564	HTML preview not available
+2565	This report is an HTML file and can't be previewed here. Download it to view.
+2776	Interpretation
+3105	Navigate to Discharge Disposition
+3123	You've reached the limit. Only {{count}} forms can be favourited.
+3322	No results available. Try creating a new consent if applicable.
+3459	No observation charts configured
+3488	Try adjusting your filters (if applicable) or generate a new report.
+3530	No templates found
+3531	No templates match your search criteria.
+3554	No workspaces found
+3919	PDF
+3922	PDF Preview Not Available
+3923	Your browser doesn't support inline PDF viewing. Please open the PDF in a new tab.
+4098	Preview Template
+4659	Regenerate
+4726	Report generation started successfully
+4727	Report generation is taking longer than expected.
+4728	Report History
+4730	Report Preview
+4849	Retired
+4917	Save Template
+4990	Search existing consent
+5044	Search templates
+5052	Search workspaces by name
+5086	Select Context
+5087	Select a context to view available fields
+5109	Select format
+5344	Slug
+5524	System
+5567	Template Builder
+5568	Build your report template by selecting sections and fields
+5578	Template HTML
+5579	Create and manage templates for generating standardized reports and clinical documentation.
+4950	Template Name
+5582	Template not found
+5584	Template preview generated successfully
+5585	Report template saved successfully
+5586	Report template updated successfully
+5595	Test Results actions
+5871	Valid Period
+5962	Version
+6009	Viewing another visit
+6030	Width ({{unit}})
+6162	Observation chart
+6164	No charts match this configuration.
+6165	No matching orders among the most recent requests. Load more to search older orders.
+6166	Raised {{time}}
+6169	Recent orders
+6181	Your choice applies to all your visits and clinical history.
+6346	Latest {{count}} readings · last entered by {{name}}
+421	Role for {{name}}
+423	Change role for {{name}}
+441	System Default
+2032	Future date is only allowed for planned visits
+2041	Show {{count}} more tag
+2042	Show {{count}} more tags
+2056	Visit created, but the care team from the schedule could not be added. Add it from the visit.
+2057	From the appointment's schedule. These members will be added to the visit's care team.
+2080	Location & doctor
+2082	Status & time
+2095	Was scheduled for
+2986	Location History
+3098	Mark as Primary
+4058	Plugin Actions
+4989	Type a command or search
+5403	Starred
+266	Add Category
+306	/facility/... or https://example.com
+380	Adjust crop area for captured image
+504	Allowed formats are {{formats}}.
+836	GIFs are not allowed as avatars.
+933	Bookmark Page
+990	Category created successfully
+992	Optional description for this category
+995	The saved category type is no longer available. Choose a category type before saving.
+996	Category updated successfully
+1019	Charge Item Definition
+223	Check
+1050	Children
+1062	Choose other search types
+1081	Clear Selection
+1086	Click on the map to select the location
+1087	Click star to add to favorites
+1237	To confirm, please type <code>{{ confirmationText }}</code> below.
+1273	Call {{number}}
+1274	Email {{email}}
+1349	Create Category
+1350	Create a new category to organize charge items
+1351	Create Charge Item Definition
+1352	Define pricing components for services or items
+1371	Create New
+1406	Create your first category to get started
+1424	Crop
+1425	Cropping...
+1428	Current Visit
+1491	Decimal
+1508	Definitions
+1531	Deleting...
+1556	Description
+1865	Download to play locally
+1880	Drag & drop image to upload
+1912	Edit Avatar
+1914	Edit Category
+1915	Edit the category details
+2133	Enter a number...
+2137	Enter category description
+2138	Enter category slug
+2139	Enter category title
+2307	Failed to create category
+2309	Failed to crop image. Using original image
+2312	Failed to load categories
+2324	Failed to update category
+2334	Favorites
+165	Field
+2358	File Preview
+2501	Get Current Location
+2502	Getting Location...
+2558	Highlight
+2364	Image
+2573	Image cropped successfully!
+2746	Include filters
+2779	Invalid date
+2801	Please enter a valid URL
+2884	Items will appear here
+2926	Level
+2932	This link is already pinned.
+2964	Loading organizations...
+2971	Location Details
+3126	Max size for image uploaded should be {{maxSize}}.
+3177	Metadata
+3199	Monetary components saved successfully
+3208	MOV file not supported in this browser
+3209	MOV files are only supported in Safari browser. Please use Safari to view this file or download it to play locally.
+3266	Newest
+3268	Next
+3307	No categories found for "{{term}}".
+3326	No data available
+3371	No icons found
+3372	No image found
+3384	No items found
+3439	No organization found
+3460	No plottable values
+3466	No preview available
+3483	No recent items
+3495	No results found for {{term}}
+3497	No roles found
+3501	No search options available
+3619	Now using the latest version of Hospital Manager
+3637	Observation History
+3649	Occurrence
+3666	Open in browser
+3761	Go to first page
+3762	Go to page {{page}}
+3763	Go to last page
+3765	Go to next page
+3766	Go to previous page
+3963	Pin/Add to Overview
+3964	This page is already pinned to your dashboard. You can unpin it from the dashboard if you wish to pin a different page.
+3965	Pin current page
+3966	Pin this page to your dashboard for quick access.
+3967	You have reached the maximum of {{max}} pinned links for this hospital. Please unpin an existing link before adding a new one.
+3968	Pin page
+3969	Enter a title for the pinned link
+4094	Preview of cropped image. Click upload to save.
+4100	Previous
+4214	WARNING: You are on PRODUCTION! Be careful with write operations.
+4378	Recent
+4381	Recommended aspect ratio for the image is {{aspectRatio}}.
+4396	{{count}} recording
+4397	{{count}} recordings
+4402	Redo
+4702	Remove organization
+4785	Reset
+4805	Resource Sub Type
+4806	Choose the sub type for additional categorization
+4878	Clear formatting
+4879	Formatting
+4880	Formatting could not be loaded. You can still edit the text below.
+4881	Text style
+2287	Root
+4898	Rotate Left
+4899	Rotate Right
+4967	Search by external ID
+4978	Search categories...
+4979	Search charge item definitions
+4992	Search hospital features here
+5008	Search icons...
+5024	Search organization
+5025	Search Organizations
+5035	Search Roles
+5110	Select Forms
+5113	Select an icon
+5127	Select managed responsibility
+5128	Select managing organization
+5143	Choose an organization from the list
+5286	Set Monetary Components
+5287	Configure monetary components for the {{category}} category
+5309	Show current visit recordings
+5326	Showing all {{count}} record
+5327	Showing all {{count}} recordings
+5337	Sign out
+5340	Size
+5345	Slug must only contain letters, numbers, underscores, and hyphens, and must start and end with a letter or number
+5348	Software Update
+5362	Source Files
+5562	Taxes
+5737	Unbookmark Page
+5740	Undo
+5771	Unpin/Remove from Overview
+5772	Unpin page
+5785	Update Category
+5809	Updated successfully
+5815	Upload an image
+1293	URL
+5965	Your browser does not support video playback.
+6452	Zoom In
+6453	Zoom Out
+123	Failed to rebalance account
+124	Account rebalanced successfully
+237	Active Credit Notes
+300	Add Items
+370	Adding...
+448	Advance
+476	All Categories
+714	Back to Appointment
+852	Back to Medication Return
+859	Balance
+876	Bed Association
+942	By {{label}}
+963	Are you sure you want to mark this payment as cancelled? This will permanently update the payment status and cannot be reversed.
+984	Care Completed
+1012	Change Returned
+1014	Change to return
+1029	Failed to change account for charge items
+1030	Charge items moved to new account successfully
+1109	The account was not created in error, however the organization has decided not to charge any transactions for this account.
+1224	Are you sure you want to change the status of '{{title}}' to '{{status}}'? This action cannot be undone.
+1230	Confirm Mark as Entered in Error
+1235	Confirm Status Change
+1326	Copy payment ID
+1327	Couldn't copy the payment ID
+1417	Credit
+1419	Credit Card
+1420	Credit Note Recorded Successfully!
+1421	Credit Notes Issued Against This Invoice
+1175	Days
+1487	Debit Card
+1494	Decrease quantity
+1762	Direct Deposit
+1824	Dispense Now
+1841	Disposition
+1861	Down
+1923	Edit Details
+1936	Edit Items
+2261	Expiry
+2318	Failed to lock invoice
+2319	Failed to mark invoice as balanced
+2323	Failed to unlock invoice
+2402	Filter by category
+2407	Filter by User
+2495	Generated by:
+2518	Group by Parent Category
+2549	Hide Category Grouping
+2550	Hide Details
+2552	Hide Header
+2556	Hide Payment Type Grouping
+2265	Hours
+2745	Include Cancelled
+2748	Includes all applicable taxes
+2756	Increase quantity
+2797	Invalid QR code
+2821	This invoice has active payments or credit notes. Cancelling this invoice will not automatically cancel those transactions. You may need to cancel the payments or issue refunds as needed.
+2841	Issue Date, Payment Terms & Note
+2859	Issue Date
+2860	Issue date cannot be in the future
+2861	Issue Invoice
+2862	Issuer
+2863	Issuer Type
+2865	Item
+2871	{{count}} items
+2879	Items to Add
+2901	Last calculated {{time}}
+3009	Locked
+3019	Lot
+3075	Mark as balanced
+3077	Mark as Cancelled
+3087	Mark as Entered in Error with Active Payments
+3089	Are you sure you want to mark this payment as entered in error? This indicates that the payment record was created by mistake and should not have been recorded.
+3100	Mark as '{{status}}'
+3178	Method
+3194	Mobile Number
+3207	More options
+3227	Moving
+3228	MRP
+3243	Name is required
+3280	This patient does not have an active billing account. Proceeding with this action will create a new billing account for the patient.
+3355	No visit associated
+3356	A visit must be associated to view bed charge items
+3393	No locations
+3397	No location history found for this visit
+3561	Not counted
+3656	Only active or draft payments can be moved to another account
+3657	Only billable charge items can be moved to another account
+3727	out
+3736	Outstanding Balance
+3747	Packages
+3748	{{count}} packages
+3891	Payments recorded against an invoice can't be moved to another account
+3899	The payment you are looking for may not exist.
+3911	Payment Timeline
+3912	Payment transferred successfully
+3915	Failed to change account for payments
+3916	Payments moved to new account successfully
+3930	Pending from Patient
+3938	Performer
+4069	Prepared by
+4090	Preserve Header Space
+4110	Primary Visit
+4181	Proceed
+4194	Processing...
+4277	Qty
+4278	Quantity
+4282	Quantity must be positive
+4345	Quick Add
+4352	Rate
+4371	Rebalance
+4372	Rebalancing
+4382	Reconciliation Type
+4383	Record Credit Note
+4403	Reference
+4405	Reference Number
+4406	Transaction ID, check number, or other reference
+4713	Removing...
+622	Required
+4865	Returned
+4866	Returned payments
+5082	Select charge item definition
+5147	Select a package to add all items to the cart
+5153	Select performer
+5160	Select primary visit
+5212	Selected payments
+5262	Back to Service Request
+5268	Service Resource
+5292	Settle & Close
+5308	Show Created By
+5321	Show Status
+5351	Sort By
+5360	Sort by Title
+5506	Summary
+5591	Tendered
+5602	This action cannot be undone.
+5682	Total Billed Before Adjustments
+5683	Total Credit Notes
+5699	Transfer a payment amount from this account to another account
+5700	Transferring...
+5738	Uncategorized
+2599	Unit
+5770	was unpaid and has been added to the account due.
+5781	Up
+5990	View Items
+5996	View payment {{id}}
+6006	View Statement
+274	Add Condition
+323	Add notes
+357	Add tax
+706	Apply to All
+1035	{{count}} unpaid
+1164	Component Wise Breakdown
+1176	Months
+1177	Years
+1183	Patient Age
+1184	Patient Gender
+1189	Equals to
+1190	Has tag
+1191	In range
+1210	Conditional
+1211	Conditional discounts not applied to total
+1934	Update the issue date, payment terms, and note for this draft invoice.
+2503	Global
+3118	Max
+3127	Max Value
+3180	Metric
+3183	Min
+3186	Min Value
+3346	No discounts configured
+3529	No taxes configured
+3673	Operation
+3717	Other Charge Items
+3739	Override with local value
+4267	Purpose
+4999	Search for discount code
+5004	Search for tax code
+5063	Select a value
+5101	Select discount components
+5194	Select tax components
+5832	Use hospital global value
+6448	years
+324	Add notes (optional)
+369	Added on
+398	Administer
+401	Administer Now
+404	Administration Notes
+470	ago
+487	Prescriptions in Group
+765	As Needed / PRN
+941	by
+972	Cannot view slots before the earliest prescription date
+1156	{{name}} will be marked as completed. This cannot be undone here.
+1168	This is a computer generated medication administration.
+1169	This is a computer generated nutritional product administration.
+1331	Could not load the dispense history
+1439	Custom Date Range
+1784	Discontinue
+1786	{{name}} will be marked as ended. This cannot be undone here.
+1819	Dispense History
+110	Abandoned
+1883	Drug Chart
+1897	eg. 5 days
+1898	Between {{low}} and {{high}} {{unit}}
+1899	Range of days
+1902	Set fixed start & end dates
+1903	Set a range of days
+1911	Edit Administration
+2011	Visit Date
+2127	End Time
+2128	End time cannot be before start time
+2129	End time cannot be in the future
+2131	Ends
+2311	Could not load the administration chart.
+2476	Type eg. 1-0-1, SOS, Q6H
+2477	eg. 1-0-1
+2546	Hide
+2770	Intake Chart
+2900	Last administered
+2907	Last Modified
+2924	Less options
+3145	{{name}} ({{count}} orders)
+3237	{{count}} discontinued nutritional product(s) hidden
+3347	No dispense history found
+3354	Type a number for suggestions
+3369	No frequency found
+3428	No Nutritional Products
+3429	No nutritional products found for this visit.
+3430	No nutritional products to administer
+3461	No prescriptions
+3624	Nutrition
+3626	Nutritional Product Administration Record
+3627	Nutritional Product Administration saved
+3682	Oral
+3693	Orders
+4174	PRN Nutritional Products
+4271	Put on hold
+4384	Record Intake
+4385	Record Intake Now
+4386	Record Statement
+4679	Regular Nutritional Products
+4846	Resume
+5019	Search Nutritional Product
+5066	Select additional instructions
+5303	Show
+5311	Show discontinued
+5313	Show discontinued nutritional products
+5325	Showing all nutritional products
+5411	Start Time
+5412	Start time cannot be in the future
+4432	Starts
+5417	STAT
+5614	Time slots per day
+5831	Use "{{duration}}"
+5981	View Drug Chart
+5987	View Intake Chart
+5994	View Order
+3176	Messages
+3265	New Thread
+3573	All Discussions
+3574	View and manage visit notes discussion threads
+3575	The message was delivered
+3576	Be the first to send a message
+3577	Check delivery
+3578	Choose a template or enter a custom title
+3579	Create a new discussion thread to organize your conversation topics.
+3580	We could not confirm whether your message was delivered. Refresh and check the discussion before sending it again.
+3581	Discussion
+3582	Discussion title
+3583	Discussions
+3584	Your changes could not be saved. The draft is still available; try again.
+3585	Edit message
+3586	Edited
+3587	Enter discussion title...
+3588	Failed to create thread
+3589	The discussion could not be refreshed. Try again.
+3590	Load older messages
+3591	Message
+3592	{{count}} messages
+3593	{{count}} message
+3594	Edit history ({{count}} changes)
+3595	Edit history ({{count}} change)
+3596	Discussion messages
+3597	No discussions yet
+3598	Please enter a custom title for thread
+3599	You cannot access this discussion.
+3600	Refresh discussion
+3601	Give this discussion a title that helps the care team find it.
+3602	Rename discussion
+3603	The discussion title could not be saved. Try again.
+3604	I checked; retry sending
+3605	Your message could not be sent. The draft is still available; try again.
+3606	Send message
+3607	Start the Conversation
+3608	Start New Discussion
+3609	Thread created successfully
+3610	Type your message...
+3611	Unknown author
+3612	Welcome to Discussions
+3613	Start a new discussion or select an existing thread to begin messaging
+3614	You do not have permission to send or edit messages in this discussion.
+5610	Thread with this title already exists
+5611	Threads
+83	Block Panchayat
+84	Corporation
+86	State
+87	District
+88	District Panchayat
+89	Grama Panchayat
+90	Local Body
+91	Municipality
+2896	Enter {{orgType}} name to find hospitals.
+3830	For patients to book and manage their appointments.
+938	Breathe
+1144	Color
+1334	We are facing some difficulties showing the page you were looking for. Our Engineers have been notified and we'll make sure that this is resolved on the fly!
+2738	in
+2788	It appears that the password reset link you have used is either invalid or expired. Please request a new password reset link.
+2794	Invalid password reset link
+2800	Invalid Reset
+3010	Log in again
+3749	Couldn't Load the Page
+3751	Page Not Found
+4862	Return to Hospital Manager
+4864	Return to Password Reset
+5274	It looks like your session timed out for a moment. Take a quick breather, then log in again to continue.
+5777	Unsupported Browser
+5778	Your browser does not support some features this application needs, so parts of it may not work correctly. Please update your browser to the latest version or switch to a supported browser.
+21	Mon
+22	Tue
+23	Wed
+24	Thu
+25	Fri
+26	Sat
+27	Sun
+28	Monday
+29	Tuesday
+30	Wednesday
+31	Thursday
+32	Friday
+33	Saturday
+34	Sunday
+982	Hospital Manager Icons
+1313	Copy JSX
+2459	Footer Image
+2530	Header Image
+2758	Info
+3015	Logo
+3920	Couldn't prepare the document
+4072	Preparing the document…
+4126	Some images were left out
+4127	Couldn't load the {{images}} for this document. The image's host may not allow Hospital Manager to use it. Ask an administrator to check the hospital's print template.
+288	Add Exception
+723	View {{count}} scheduled appointment
+724	View {{count}} scheduled appointments
+826	Availabilities
+2242	Exception
+2245	Exceptions
+5229	Service
+5275	{{slots}} slots of {{minutes}} mins.
+5276	  {{intended_slots}} slots   {{actual_slots}} slots of {{minutes}} mins.
+1888	Please contact your district care coordinator, the shifting hospital or the patient themselves if you are not sure about the patient's year of birth.
+1889	Admit the patient record to your hospital by adding the year of birth
+1890	I confirm that the patient I want to create is not on the list.
+3841	Patient Records Found
+3842	It appears that there are patient records that contain the same phone number as the one you just entered.
+392	Admin Dashboard
+1447	Dashboard sections
+1448	These are the responsibilities - such as doctors, nurses, technicians, volunteers, or staff - that you are affiliated with.
+1449	These are the clinics, hospitals, or health centers you manage or belong to.
+1450	These are the Local Self-Government (LSG) networks or groups you're affiliated with, including State, District, Block, Municipality, Corporation, Panchayat, and Ward-level governance bodies.
+5984	View hospital details
+125	Account Report
+242	Activity
+243	Activity Definition
+512	Alternate
+815	Authored On
+828	Available
+897	Behavioral
+919	Biologic
+1173	Condition
+1268	Consultation
+1339	Counselling
+1454	DateTime
+1493	Declined
+1759	Diet
+1761	Differential
+1763	Directive
+1830	Dispense Status
+1882	Drug
+1969	Education
+2202	Environment
+2203	Equality
+2241	Exam
+2267	External
+2396	Filler Order
+2450	Final
+2458	Food
+2562	hour
+2741	In Range
+2766	Instance Order
+2771	Integer
+2780	Enter a valid range — the lower value must not exceed the higher value
+2781	Enter a valid duration
+2795	The end date must be on or after the start date
+2892	Lab
+2895	Laboratory
+3182	Mild
+1704	Moderate
+3196	Modified
+3197	Modified Date
+3200	Month
+3683	Order
+3690	Ordered
+3716	Original Order
+3771	Partial
+3979	Plan
+4065	Preferred
+4067	Preliminary
+4068	Preparation
+4091	Presumed
+4259	Proposal
+4261	Provisional
+4408	Referral
+4649	Reflex Order
+4667	Registered
+4682	Related Person
+4685	Remission
+4501	Request
+4760	Requester
+1707	Resolved
+4876	Revoked
+4903	Safety
+5347	Social History
+626	Source
+4586	Specimen
+5424	Status Reason
+5463	Subject Type
+5478	Continuing Therapy
+5479	Decision driven by desire to maintain consistency with pre-existing therapy. Same item/service provided as previously rather than exact order or lower-cost equivalent.
+5480	Formulary Policy
+5481	Decision driven by policy expressed within the formulary.
+5482	Out of Stock
+5483	For substitution: ordered item was not in stock. For no substitution: cheaper equivalent was not in stock.
+5484	Regulatory Requirement
+5485	Decision driven by jurisdictional regulatory requirement mandating or prohibiting substitution.
+5487	Brand Composition
+5488	Substitution occurred or is permitted between equivalent Brands but not Generics.
+5489	Substitution occurred or is permitted with another bioequivalent and therapeutically equivalent product.
+5490	Equivalent
+5491	Substitution occurred or is permitted with another product that is a: pharmaceutical alternative containing the same active ingredient but is formulated with different salt, ester OR pharmaceutical equivalent that has the same active ingredient, strength, dosage form and route of administration.
+5492	Equivalent Composition
+5493	This substitution was performed or is permitted based on formulary guidelines.
+5494	Formulary
+5495	Substitution occurred or is permitted between equivalent Generics but not Brands.
+5496	Generic Composition
+5497	No substitution occurred or is permitted.
+5498	Substitution occurred or is permitted between therapeutically equivalent Brands but not Generics.
+5499	Therapeutic Brand
+5500	Substitution occurred or is permitted with another product having the same therapeutic objective and safety profile.
+5501	Therapeutic Alternative
+5502	Substitution occurred or is permitted between therapeutically equivalent Generics but not Brands.
+5503	Therapeutic Generic
+1539	Delivery Order
+4744	Request Order
+5516	Survey
+98	Team
+5600	Therapy
+5631	Token Booking
+5733	Unable to Assess
+5736	Unavailable
+5739	Unconfirmed
+6012	Vital Signs
+947	Called
+5459	Sub Queue
+763	Arrived
+3559	No-show
+4260	Proposed
+4779	Rescheduled
+6015	Waitlist
+112	Aborted
+390	Adjustment
+861	Balanced
+1115	Closed Bad Debt
+1116	Closed Combined
+1117	Closed Completed
+1118	Closed Voided
+2752	Incoming Transfer
+2769	Insurer
+2843	Issued
+3655	Online
+3731	Outgoing Transfer
+299	Add Item
+1008	Change Location?
+1229	Confirm Dispense
+1771	Discard & Switch
+1836	Dispensing...
+2823	Invoice issued successfully
+2870	You’ve already added items for <strong>{{location}}</strong>, but haven’t marked them as dispensed. <br> <br> Switching to a new location will discard your current list.
+2874	Items dispensed successfully
+3382	No items added yet
+3515	No Stock Available
+3516	Remove this item to dispense other items from the list.
+3547	No valid requests to dispense
+4279	Quantity cannot be 0. Enter quantity for items: {{items}}
+5126	Select lots first
+5426	Stay here
+338	Add Reserved Bed
+751	Are you sure you want to mark the active bed assignment as an error?
+771	Assign Planned Bed Now
+772	Assign Reserved Bed Now
+965	Cancel Plan
+1157	Complete Patient Stay
+1481	Date must be on or after {{date}}
+2523	Has beds
+2705	Instance
+2887	Keep this location active as a linked, billable location.
+2950	Linked Locations
+2974	Area
+2975	Building
+2976	Cabinet
+2977	Corridor
+2978	House
+2979	Jurisdiction
+2980	Road
+2981	Room
+2982	Site
+2983	Vehicle
+2984	Wing
+3007	Locations under my care
+3188	Mine
+3210	Move
+3392	No location history available
+2993	Occupied
+3648	Occupied Selected
+3809	Patient's Current Location
+3833	Patient's Next Location
+3943	You do not have permission to perform this action
+3980	Planned Location
+4783	Reserved
+4943	Schedule for later
+5013	Search location
+5014	Search locations...
+5123	Select locations
+5204	Selected bed
+5306	Show Available Beds Only
+5806	Update time
+5037	Search Substitute Medications
+5070	Select an alternative medication and provide substitution details
+5189	Select Substitute Product
+5451	Sub.
+5472	Substitute Medication
+5475	Substituting for
+5477	Substitution Reason
+5486	Substitution Type
+1170	This is a computer generated prescription.
+3170	Medicine Instructions
+3829	Patient Location
+4077	Prescribed by
+4089	{{count}} Prescriptions
+6445	{{current}} of {{total}}
+35	DD/MM/YYYY
+170	Log a message (test)
+172	{{count}} instruction results
+173	Set visit priority
+174	Show a message
+175	Tag the visit
+176	Tag the patient
+219	Notification
+220	Performed
+221	Redirect
+452	after
+454	{{count}} day
+455	{{count}} days
+456	{{count}}d
+458	{{count}} month
+459	{{count}} months
+460	{{count}}m
+464	{{count}} week
+465	{{count}} weeks
+466	{{count}}w
+467	{{count}} year
+468	{{count}} years
+469	{{count}}y
+871	Batch
+950	Camera permission denied
+1484	Date/Time
+1288	Email
+2238	Escape
+2260	Expiring Soon
+2360	File size is too large
+3181	Microphone permission denied
+3253	Network Failure. Please check your internet connectivity.
+3565	Not Found
+3745	Pack Size
+4263	Purchase
+4759	Requested Quantity
+4904	Sale
+4919	Saved
+5300	Shift Patient
+5431	Storage
+5518	Switch
+5824	URI
+446	Admitted
+884	Bed Visit Details
+891	Held for a patient who is not on the bed yet.
+1007	Change location
+2400	Filter beds
+2473	Free
+2528	Has sub-locations
+2985	Choose a form to record information for this location.
+2988	Unable to load location details.
+2989	This location could not be found.
+2990	Housekeeping
+2991	Isolated
+2992	Contaminated
+2994	Unoccupied
+3003	Review forms submitted for this location.
+3203	More areas
+3298	No beds directly in this location
+3300	There are no beds in this location.
+3302	No beds match your search or filter.
+3357	This bed has no visit linked to it.
+3395	No locations are assigned to your departments yet.
+3399	None of your locations have beds.
+3663	Open one of the areas below to see its beds.
+4362	Ready for admission
+4964	Search beds or patients
+5465	Submit forms
+497	All Wards
+827	Availability Status
+877	Bed Availability Dashboard
+886	Bed Layout
+2314	Failed to load locations
+2399	Filter bed availability by ward and status
+2432	Filter Options
+2449	Filters
+3552	No wards found
+3553	No wards match the current filters
+3647	Occupancy Rate
+4364	Real-time bed status
+4650	Refresh
+5051	Search wards/units...
+5202	Select Ward
+5679	Total Beds
+6017	Ward/Unit
+6018	Wards/Units
+104	Preferences
+1722	Developer Mode
+2899	Language Selection
+4213	Show a warning banner when working on production to remind you to be careful with write operations.
+4242	Customize your language and manage application settings.
+5291	Set your local language
+2271	Purchase orders and deliveries are only available at locations whose inventory usage is Store.
+2272	External supply isn't available here
+2749	Incoming
+2806	Inventory and pharmacy are only available at locations whose inventory usage isn't None.
+2807	Inventory and pharmacy aren't available here
+3729	Outgoing
+96	Product Supplier
+4821	Responsibility

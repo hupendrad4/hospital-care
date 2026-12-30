@@ -1,0 +1,2 @@
+import {open} from "./step.mjs"; const {p}=await open(); try{ await p.getByRole("dialog").getByRole("button",{name:"Close"}).first().click(); await p.waitForTimeout(600);
+const m=p.locator("main"); console.log((await m.innerText()).split("Document checklist")[1]?.slice(0,1500)); console.log(await m.getByRole("listitem").first().ariaSnapshot());}catch(e){console.log("FAIL",e.message.slice(0,300))} process.exit(0);

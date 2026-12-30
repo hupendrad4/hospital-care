@@ -1,0 +1,621 @@
+{
+ "admin": [
+  {
+   "name": "LOGIN",
+   "url": "/",
+   "chars": 1,
+   "bad": [],
+   "err": "",
+   "ev": [],
+   "links": [
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/appointments",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/queues",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patients",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/patients/all",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/locations",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/services",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/referrals",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/resource",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/users",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/account",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/payments",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/settings/general",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre"
+   ]
+  },
+  {
+   "name": "home",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/overview",
+   "chars": 492,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "chart-maya",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patient/36eda95f-e8ec-4d50-b704-b1b91a680bbb/encounter/539e3f6d-1956-49ea-9966-a64885db7407/handover",
+   "chars": 1650,
+   "bad": [],
+   "err": "",
+   "ev": [
+    "console: Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and acce"
+   ]
+  },
+  {
+   "name": "chart-nila-inpatient",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patient/b0977158-912f-4e31-9318-3b02d7924061/encounter/0c67a09b-e42c-46d0-b0cf-569fe1e027f8/handover",
+   "chars": 2060,
+   "bad": [],
+   "err": "",
+   "ev": [
+    "console: Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and acce"
+   ]
+  },
+  {
+   "name": "invoice",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices/91006ddc-1380-4121-aeec-794ef0cb6d5c",
+   "chars": 1514,
+   "bad": [
+    "OHC"
+   ],
+   "err": "",
+   "ev": [
+    "console: Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition &"
+   ]
+  },
+  {
+   "name": "theatre-case",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre/cases/217b1395-0dfe-5ef5-b90c-8ac1117370ea",
+   "chars": 2852,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "insurance-claim",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance/claims/f8dc8746-eddd-49b0-8ac0-942b0c87ab84",
+   "chars": 2054,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "theatre",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre",
+   "chars": 793,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "insurance",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance",
+   "chars": 2241,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_appointments",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/appointments?practitioners=67dfb1ce-2c4a-4b90-8a63-72a725bd39c7&date_from=2026-12-28&date_to=2026-12-28",
+   "chars": 494,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_queues",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/queues?page=1&limit=14&date=2026-12-28",
+   "chars": 660,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_patients",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patients",
+   "chars": 473,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_encounters_patients_all",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/patients/all?page=1&limit=15&created_date_after=2026-12-28&created_date_before=2026-12-28",
+   "chars": 3342,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_encounters_locations",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/locations/a7e6bf3d-60c8-4a79-941b-a81e62bd4798",
+   "chars": 732,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_services",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/services",
+   "chars": 656,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_referrals",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/referrals",
+   "chars": 589,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_resource",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/resource",
+   "chars": 506,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_users",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/users",
+   "chars": 1228,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_account",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/account?status=active",
+   "chars": 2209,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_invoices",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices",
+   "chars": 1916,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_payments",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/payments?page=1&limit=14&ordering=-payment_datetime",
+   "chars": 442,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_settings_general",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/settings/general",
+   "chars": 1191,
+   "bad": [],
+   "err": "",
+   "ev": []
+  }
+ ],
+ "doctor": [
+  {
+   "name": "LOGIN",
+   "url": "/",
+   "chars": 1,
+   "bad": [],
+   "err": "",
+   "ev": [],
+   "links": [
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/appointments",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/queues",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patients",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/patients/all",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/locations",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/services",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/referrals",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/resource",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/users",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/account",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/payments",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/settings/general",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre"
+   ]
+  },
+  {
+   "name": "home",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/overview",
+   "chars": 508,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "chart-maya",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patient/36eda95f-e8ec-4d50-b704-b1b91a680bbb/encounter/539e3f6d-1956-49ea-9966-a64885db7407/updates",
+   "chars": 1305,
+   "bad": [
+    "OHC"
+   ],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "chart-nila-inpatient",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patient/b0977158-912f-4e31-9318-3b02d7924061/encounter/0c67a09b-e42c-46d0-b0cf-569fe1e027f8/updates",
+   "chars": 2201,
+   "bad": [],
+   "err": "",
+   "ev": [
+    "console: Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and acce"
+   ]
+  },
+  {
+   "name": "invoice",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices/91006ddc-1380-4121-aeec-794ef0cb6d5c",
+   "chars": 1525,
+   "bad": [
+    "OHC"
+   ],
+   "err": "",
+   "ev": [
+    "console: Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition &"
+   ]
+  },
+  {
+   "name": "theatre-case",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre/cases/217b1395-0dfe-5ef5-b90c-8ac1117370ea",
+   "chars": 330,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "insurance-claim",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance/claims/f8dc8746-eddd-49b0-8ac0-942b0c87ab84",
+   "chars": 1939,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "theatre",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre",
+   "chars": 788,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "insurance",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance",
+   "chars": 2252,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_appointments",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/appointments?practitioners=1eece38b-5e0e-46ac-84f9-6439609b36bf&date_from=2026-12-28&date_to=2026-12-28",
+   "chars": 651,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_queues",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/queues?page=1&limit=14&date=2026-12-28",
+   "chars": 560,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_patients",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patients",
+   "chars": 484,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_encounters_patients_all",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/patients/all?page=1&limit=15&created_date_after=2026-12-28&created_date_before=2026-12-28",
+   "chars": 3351,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_encounters_locations",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/locations/a7e6bf3d-60c8-4a79-941b-a81e62bd4798",
+   "chars": 743,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_services",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/services",
+   "chars": 667,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_referrals",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/referrals",
+   "chars": 600,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_resource",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/resource",
+   "chars": 517,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_users",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/users",
+   "chars": 1239,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_account",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/account?status=active",
+   "chars": 2220,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_invoices",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices",
+   "chars": 1927,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_payments",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/payments?page=1&limit=14&ordering=-payment_datetime",
+   "chars": 287,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_settings_general",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/settings/general",
+   "chars": 1133,
+   "bad": [],
+   "err": "",
+   "ev": []
+  }
+ ],
+ "nurse": [
+  {
+   "name": "LOGIN",
+   "url": "/",
+   "chars": 1,
+   "bad": [],
+   "err": "",
+   "ev": [],
+   "links": [
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/appointments",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/queues",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patients",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/patients/all",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/locations",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/services",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/referrals",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/resource",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/users",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/account",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/payments",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/settings/general",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance",
+    "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre"
+   ]
+  },
+  {
+   "name": "home",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/overview",
+   "chars": 501,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "chart-maya",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patient/36eda95f-e8ec-4d50-b704-b1b91a680bbb/encounter/539e3f6d-1956-49ea-9966-a64885db7407/updates",
+   "chars": 1214,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "chart-nila-inpatient",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patient/b0977158-912f-4e31-9318-3b02d7924061/encounter/0c67a09b-e42c-46d0-b0cf-569fe1e027f8/updates",
+   "chars": 2201,
+   "bad": [],
+   "err": "",
+   "ev": [
+    "console: Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and acce"
+   ]
+  },
+  {
+   "name": "invoice",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices/91006ddc-1380-4121-aeec-794ef0cb6d5c",
+   "chars": 1521,
+   "bad": [
+    "OHC"
+   ],
+   "err": "",
+   "ev": [
+    "console: Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s=\"%s\" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition &"
+   ]
+  },
+  {
+   "name": "theatre-case",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre/cases/217b1395-0dfe-5ef5-b90c-8ac1117370ea",
+   "chars": 326,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "insurance-claim",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance/claims/f8dc8746-eddd-49b0-8ac0-942b0c87ab84",
+   "chars": 415,
+   "bad": [
+    "permission for this insurance action"
+   ],
+   "err": "",
+   "ev": [
+    "403 GET http://localhost:9010/api/care_insurance/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/claim/f8dc8746-eddd-49b0-8ac0-942b0c87ab84/",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ]
+  },
+  {
+   "name": "theatre",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/theatre",
+   "chars": 784,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "insurance",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/insurance",
+   "chars": 602,
+   "bad": [
+    "permission for this insurance action"
+   ],
+   "err": "",
+   "ev": [
+    "403 GET http://localhost:9010/api/care_insurance/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/claim/?offset=0&limit=20",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "403 GET http://localhost:9010/api/care_insurance/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/payer/?limit=200",
+    "403 GET http://localhost:9010/api/care_insurance/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/claim/summary/"
+   ]
+  },
+  {
+   "name": "menu-_appointments",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/appointments?practitioners=5f8c02aa-3e9e-4311-9576-3f34514b46d8&date_from=2026-12-28&date_to=2026-12-28",
+   "chars": 501,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_queues",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/queues?page=1&limit=14&date=2026-12-28",
+   "chars": 501,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_patients",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/patients",
+   "chars": 480,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_encounters_patients_all",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/patients/all?page=1&limit=15&created_date_after=2026-12-28&created_date_before=2026-12-28",
+   "chars": 3349,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_encounters_locations",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/encounters/locations/a7e6bf3d-60c8-4a79-941b-a81e62bd4798",
+   "chars": 739,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_services",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/services",
+   "chars": 663,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_referrals",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/referrals",
+   "chars": 596,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_resource",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/resource",
+   "chars": 513,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_users",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/users",
+   "chars": 1235,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_account",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/account?status=active",
+   "chars": 2216,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_invoices",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/invoices",
+   "chars": 1923,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_billing_payments",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/billing/payments?page=1&limit=14&ordering=-payment_datetime",
+   "chars": 449,
+   "bad": [],
+   "err": "",
+   "ev": []
+  },
+  {
+   "name": "menu-_settings_general",
+   "url": "/facility/0b375f8c-d6f9-476c-8255-117f24de3b73/settings/general",
+   "chars": 1129,
+   "bad": [],
+   "err": "",
+   "ev": []
+  }
+ ]
+}

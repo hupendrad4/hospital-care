@@ -1,0 +1,60 @@
+# Local demo overrides. Port 9000 is used by another project (studentos_gotenberg).
+# Everything binds to 127.0.0.1 because the demo uses default passwords.
+x-plugs-volumes: &plugvols
+  - ../plugs/care_theatre/backend:/plugs/care_theatre/backend:ro
+  - ../plugs/care_insurance/backend:/plugs/care_insurance/backend:ro
+  - ../plugs/care_hospital_roles/backend:/plugs/care_hospital_roles/backend:ro
+  - ../plugs/care_beds/backend:/plugs/care_beds/backend:ro
+  - ../plugs/care_reports/backend:/plugs/care_reports/backend:ro
+  - ../plugs/care_shifts/backend:/plugs/care_shifts/backend:ro
+  - ../plugs/care_payroll/backend:/plugs/care_payroll/backend:ro
+  - ../plugs/care_kitchen/backend:/plugs/care_kitchen/backend:ro
+  - ../plugs/care_ambulance/backend:/plugs/care_ambulance/backend:ro
+  - ../plugs/care_books/backend:/plugs/care_books/backend:ro
+  - ../plugs/care_bloodbank/backend:/plugs/care_bloodbank/backend:ro
+  - ../plugs/care_opd/backend:/plugs/care_opd/backend:ro
+  - ../plugs/care_features/backend:/plugs/care_features/backend:ro
+x-plugs-env: &plugenv
+  PYTHONPATH: /plugs/care_theatre/backend/src:/plugs/care_insurance/backend/src:/plugs/care_hospital_roles/backend/src:/plugs/care_beds/backend/src:/plugs/care_reports/backend/src:/plugs/care_shifts/backend/src:/plugs/care_payroll/backend/src:/plugs/care_kitchen/backend/src:/plugs/care_kitchen/backend/src:/plugs/care_ambulance/backend/src:/plugs/care_books/backend/src:/plugs/care_bloodbank/backend/src:/plugs/care_opd/backend/src:/plugs/care_features/backend/src
+  AUDIT_LOG_ENABLED: "true"
+  # After discharge a bed shows "Cleaning" until staff mark it ready. U = free at once.
+  BED_STATUS_AFTER_DISCHARGE: "H"
+  # Names patients and staff see in emails and SMS. Change before real use.
+  EMAIL_FROM: "Hospital Manager <noreply@example.com>"
+  DJANGO_EMAIL_SUBJECT_PREFIX: "[Hospital Manager] "
+  OTP_SMS_LOGIN_CONTENT: "Hospital Manager OTP for login is {otp}. Please do not share this with anyone."
+  OTP_SMS_RESET_PASSWORD_CONTENT: "Hospital Manager OTP for password reset is {otp}. Please do not share this with anyone."
+  # Patients who sign in can see their own records, but only approved lab reports and
+  # prescriptions that are neither drafts nor entered in error.
+  OTP_QUERYSET_ENABLED: "true"
+  OTP_DIAGNOSTIC_REPORT_FILTERS: '[{"name":"status","properties":{"lookup_expr":"exact","value":"final"}}]'
+  OTP_OBSERVATION_FILTERS: '[{"name":"status","properties":{"lookup_expr":"in","value":["final","amended"]}}]'
+  OTP_MEDICATION_REQUEST_PRESCRIPTION_FILTERS: '[{"name":"status","properties":{"lookup_expr":"in","value":["active","on_hold","ended","stopped","completed"]}}]'
+  OTP_MEDICATION_REQUEST_FILTERS: '[{"name":"status","properties":{"lookup_expr":"in","value":["active","on_hold","ended","stopped","completed"]}}]'
+  ADDITIONAL_PLUGS: '[{"name":"care_theatre","package_name":"/plugs/care_theatre/backend","version":""},{"name":"care_insurance","package_name":"/plugs/care_insurance/backend","version":""},{"name":"care_hospital_roles","package_name":"/plugs/care_hospital_roles/backend","version":""},{"name":"care_beds","package_name":"/plugs/care_beds/backend","version":""},{"name":"care_reports","package_name":"/plugs/care_reports/backend","version":""},{"name":"care_shifts","package_name":"/plugs/care_shifts/backend","version":""},{"name":"care_payroll","package_name":"/plugs/care_payroll/backend","version":""},{"name":"care_kitchen","package_name":"/plugs/care_kitchen/backend","version":""},{"name":"care_ambulance","package_name":"/plugs/care_ambulance/backend","version":""},{"name":"care_books","package_name":"/plugs/care_books/backend","version":""},{"name":"care_bloodbank","package_name":"/plugs/care_bloodbank/backend","version":""},{"name":"care_opd","package_name":"/plugs/care_opd/backend","version":""},{"name":"care_features","package_name":"/plugs/care_features/backend","version":""}]'
+
+services:
+  celery:
+    volumes: *plugvols
+    # The usual check loads the whole program every 10 seconds; on a busy computer those pile up.
+    healthcheck: { test: [CMD-SHELL, "grep -qa '[c]elery_app' /proc/[0-9]*/cmdline"], interval: 30s, timeout: 10s, start_period: 120s, retries: 5 }
+    environment: *plugenv
+    # Keys for online payment. See the notes in that file.
+    env_file: &pay [{path: ../local/cashfree.env, required: false}, {path: ../local/panel.env, required: false}]
+  db:
+    ports: !override ["127.0.0.1:5433:5432"]
+  redis:
+    image: valkey/valkey:8-alpine  # BSD-licensed replacement for Redis 8
+    volumes: !override ["valkey-data:/data"]
+    ports: !override ["127.0.0.1:6380:6379"]
+  minio:
+    ports: !override ["127.0.0.1:9100:9000", "127.0.0.1:9001:9001"]
+  backend:
+    volumes: *plugvols
+    environment:
+      <<: *plugenv
+      BACKEND_DOMAIN: localhost:9010
+    env_file: *pay
+    ports: !override ["127.0.0.1:9010:9000"]
+volumes:
+  valkey-data:

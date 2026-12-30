@@ -1,0 +1,15 @@
+# Runs CARE's development containers with this plugin mounted from disk.
+# Set PLUGS_DIR to the folder that holds care_insurance (an absolute path).
+#
+# ADDITIONAL_PLUGS is one JSON list. Compose files replace it, they do not merge
+# it, so a second plugin must be added to this list, to PYTHONPATH and to volumes.
+x-insurance: &insurance
+  environment:
+    ADDITIONAL_PLUGS: '[{"name":"care_insurance","package_name":"/plugs/care_insurance/backend","version":""}]'
+    PYTHONPATH: /plugs/care_insurance/backend/src
+  volumes:
+    - ${PLUGS_DIR:?Set PLUGS_DIR}/care_insurance:/plugs/care_insurance:ro
+
+services:
+  backend: *insurance
+  celery: *insurance

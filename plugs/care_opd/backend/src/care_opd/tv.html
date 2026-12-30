@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPD</title>
+<style>
+/* Written for old TV browsers: no grid, no variables. Sizes follow the screen's width. */
+* { box-sizing: border-box; margin: 0; }
+html { font-size: 16px; font-size: 1.05vw; }
+body { font-family: "Noto Sans", "Noto Sans Devanagari", Roboto, Arial, sans-serif; background: #eef3f2; color: #10201e; height: 100vh; overflow: hidden; }
+header { background: #0d5a54; color: #fff; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; height: 5.5rem; }
+header h1 { font-size: 2.3rem; }
+header b { font-size: 2.8rem; }
+#boards { display: flex; flex-wrap: wrap; padding: 1rem; height: calc(100vh - 5.5rem); align-content: flex-start; }
+.board { padding: .7rem; width: 33.33%; height: 50%; }
+.few .board { width: 50%; }
+.one .board { width: 100%; height: 100%; }
+.two .board { height: 100%; }
+.box { background: #fff; border: 2px solid #b9c9c5; border-radius: .8rem; height: 100%; padding: 1rem 1.4rem; overflow: hidden; display: flex; flex-direction: column; }
+.called .box { border: .5rem solid #d9480f; background: #fff4ec; }
+.doctor { font-size: 1.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.room { font-size: 1.5rem; color: #3a4b48; }
+.now { text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.now small, .next small { font-size: 1.3rem; color: #3a4b48; font-weight: 600; }
+.token { font-size: 5.6rem; line-height: 1.1; font-weight: 800; color: #0d5a54; white-space: nowrap; }
+.called .token { color: #c2410c; }
+.one .token { font-size: 13rem; } .two .token { font-size: 8.5rem; }
+.name { font-size: 1.9rem; font-weight: 600; }
+.none { font-size: 2rem; color: #52605d; font-weight: 600; }
+.next { border-top: 2px solid #d5dfdc; padding-top: .6rem; white-space: nowrap; overflow: hidden; }
+.next span { display: inline-block; font-size: 1.8rem; font-weight: 700; background: #e3eeeb; border-radius: .5rem; padding: .15rem .8rem; margin: .3rem .5rem 0 0; }
+#empty { width: 100%; text-align: center; padding-top: 26vh; font-size: 3rem; font-weight: 700; color: #3a4b48; }
+#sound { font: inherit; font-size: 1.3rem; font-weight: 700; padding: .7rem 1.4rem; border-radius: .8rem; border: 0; background: #fff; color: #0d5a54; cursor: pointer; }
+#offline { position: fixed; left: 0; right: 0; bottom: 0; text-align: center; font-size: 1.6rem; font-weight: 700; padding: 1rem 2rem; background: #b91c1c; color: #fff; display: none; }
+@media (max-width: 900px) {
+  html { font-size: 11px; }
+  body { overflow: auto; height: auto; }
+  header { height: auto; flex-wrap: wrap; } #sound { order: 3; width: 100%; margin-top: 1rem; min-height: 44px; }
+  #boards { height: auto; padding-bottom: 7rem; }
+  .board, .few .board { width: 100%; height: auto; }
+  .token, .one .token, .two .token { font-size: 6rem; }
+  .next { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<header><h1 id="hospital"></h1><button id="sound" type="button"></button><b id="clock"></b></header>
+<div id="boards" aria-live="polite"></div>
+<div id="offline" role="alert"></div>
+<script>
+(function () {
+  "use strict";
+  var WORDS = {
+    en: { now: "Now with doctor", next: "Next", wait: "Please wait", none: "No patients are waiting now", sound: "Press here to turn on the sound", offline: "No connection. This list is from", more: "more", voice: "en-IN" },
+    hi: { now: "अभी डॉक्टर के पास", next: "अगला", wait: "कृपया प्रतीक्षा करें", none: "अभी कोई मरीज़ प्रतीक्षा में नहीं है", sound: "आवाज़ चालू करने के लिए यहाँ दबाएँ", offline: "कनेक्शन नहीं है। यह सूची इस समय की है", more: "और", voice: "hi-IN" },
+    mr: { now: "आता डॉक्टरांकडे", next: "पुढील", wait: "कृपया थांबा", none: "आता कोणी रुग्ण थांबलेले नाहीत", sound: "आवाज सुरू करण्यासाठी येथे दाबा", offline: "कनेक्शन नाही. ही यादी या वेळेची आहे", more: "आणखी", voice: "mr-IN" }
+  };
+  var SECONDS = 4, PER_PAGE = 6, PAGE_SECONDS = 12;
+  var last = null, fresh = 0, page = 0, heard = null, soundOn = false, audio = null, queue = [], busy = false;
+  function at(id) { return document.getElementById(id); }
+  function words() { return WORDS[(last && last.language) || "en"] || WORDS.en; }
+  // Text only, never markup: names come from people.
+  function add(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; parent.appendChild(e); return e; }
+  function both(key) { var w = words(); return w === WORDS.en ? w[key] : w[key] + " · " + WORDS.en[key]; }
+
+  function draw() {
+    if (!last) return;
+    var all = last.boards, pages = Math.max(1, Math.ceil(all.length / PER_PAGE)), box = at("boards"), i, j;
+    page = page % pages;
+    var shown = all.slice(page * PER_PAGE, (page + 1) * PER_PAGE), called = {};
+    for (i = 0; i < last.calls.length; i++) called[last.calls[i].token + "|" + last.calls[i].doctor] = 1;
+    at("hospital").textContent = last.hospital;
+    at("clock").textContent = last.time;
+    box.innerHTML = "";
+    box.className = shown.length === 1 ? "one" : shown.length === 2 ? "few two" : shown.length <= 4 ? "few" : "";
+    if (!all.length) add(box, "div", "", both("none")).id = "empty";
+    for (i = 0; i < shown.length; i++) {
+      var b = shown[i], outer = add(box, "div", "board"), card = add(outer, "div", "box");
+      add(card, "div", "doctor", b.doctor);
+      add(card, "div", "room", b.room);
+      var now = add(card, "div", "now");
+      if (b.now.length) add(now, "small", "", both("now"));
+      else add(now, "div", "none", both("wait"));
+      for (j = 0; j < b.now.length; j++) {
+        if (called[b.now[j].token + "|" + b.doctor]) outer.className = "board called";
+        add(now, "div", "token", b.now[j].token);
+        if (b.now[j].name) add(now, "div", "name", b.now[j].name);
+      }
+      if (b.next.length) {
+        var next = add(card, "div", "next");
+        add(next, "small", "", both("next") + " ");
+        add(next, "br");
+        for (j = 0; j < b.next.length; j++) add(next, "span", "", b.next[j].token + (b.next[j].name ? " " + b.next[j].name : ""));
+        if (b.more) add(next, "small", "", " +" + b.more + " " + words().more);
+      }
+    }
+    var sound = at("sound");
+    sound.textContent = both("sound");
+    sound.style.display = last.speak && !soundOn ? "block" : "none";
+  }
+
+  function voiceFor(lang) {
+    var voices = window.speechSynthesis ? speechSynthesis.getVoices() : [], i;
+    for (i = 0; i < voices.length; i++) if (voices[i].lang.replace("_", "-").slice(0, 2) === lang.slice(0, 2)) return voices[i];
+    return null;
+  }
+  function chime() {
+    if (!audio) return;
+    var tones = [660, 880], i;
+    for (i = 0; i < 2; i++) {
+      var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.25;
+      o.frequency.value = tones[i]; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      o.start(t); o.stop(t + 0.6);
+    }
+  }
+  function sentence(call, lang) {
+    var token = call.token.replace("-", " "), room = call.room;
+    if (lang === "hi") return "टोकन नंबर " + token + ", कृपया " + (room ? room + " में " : "") + call.doctor + " के पास जाएँ";
+    if (lang === "mr") return "टोकन नंबर " + token + ", कृपया " + (room ? room + " मध्ये " : "") + call.doctor + " यांच्याकडे जा";
+    return "Token number " + token + ", please go to " + (room ? room + ", " : "") + call.doctor;
+  }
+  function speakNext() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var call = queue.shift(), done = false;
+    function end() { if (done) return; done = true; busy = false; speakNext(); }
+    chime();
+    setTimeout(function () {
+      if (!window.speechSynthesis) return end();
+      var lang = last.language, voice = voiceFor(words().voice);
+      if (!voice) { lang = "en"; voice = voiceFor("en"); }
+      if (!voice) return end();
+      var u = new SpeechSynthesisUtterance(sentence(call, lang));
+      u.voice = voice; u.lang = voice.lang; u.rate = 0.85; u.onend = end; u.onerror = end;
+      speechSynthesis.speak(u);
+      setTimeout(end, 15000);
+    }, 900);
+  }
+  function listen() {
+    var calls = last.calls, i, first = heard === null;
+    if (first) heard = {};
+    for (i = 0; i < calls.length; i++) {
+      if (heard[calls[i].id]) continue;
+      heard[calls[i].id] = 1;
+      // What was called before this page opened is shown, not spoken.
+      if (!first && soundOn && last.speak) queue.push(calls[i]);
+    }
+    speakNext();
+  }
+  function load() {
+    var x = new XMLHttpRequest();
+    x.open("GET", "data/"); x.timeout = 8000;
+    x.onload = function () {
+      if (x.status === 200) {
+        try { last = JSON.parse(x.responseText); } catch (e) { return again(); }
+        fresh = Date.now(); listen(); draw();
+      } else if (x.status === 404) {
+        last = null; at("boards").innerHTML = ""; at("sound").style.display = "none";
+        add(at("boards"), "div", "", "This link no longer works. Ask the hospital's office for the new one.").id = "empty";
+      }
+      again();
+    };
+    x.onerror = x.ontimeout = again;
+    x.send();
+  }
+  function again() {
+    var old = last && Date.now() - fresh > 20000;
+    at("offline").style.display = old ? "block" : "none";
+    if (old) at("offline").textContent = both("offline") + " " + last.time;
+    setTimeout(load, SECONDS * 1000);
+  }
+  at("sound").onclick = function () {
+    soundOn = true;
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (A) { audio = new A(); chime(); }
+    if (window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(" "));
+    draw();
+  };
+  setInterval(function () { page++; draw(); }, PAGE_SECONDS * 1000);
+  load();
+})();
+</script>
+</body>
+</html>

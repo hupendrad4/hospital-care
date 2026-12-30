@@ -1,0 +1,4 @@
+import {as,B,F} from "./b0.mjs"; const [,,P,E]=process.argv;
+await as("care-reception",async(q,T,shot)=>{await q.goto(`${B}${F}/patient/${P}/encounter/${E}/updates`);await q.waitForTimeout(3500);for(const b of await q.locator("main button").all()){const x=(await b.innerText()).replace(/\n/g," ");if(/Mark|Dispense|Edit/i.test(x))console.log(x,"| visible",await b.isVisible(),"| enabled",await b.isEnabled(),"|",(await b.evaluate(e=>e.parentElement.className)).slice(0,120))}
+ const m=q.getByRole("button",{name:"Mark for discharge"}).first();if(await m.isVisible()){await m.click();await q.waitForTimeout(1500);await shot("desk-discharge");const d=q.locator("[role=dialog],[role=alertdialog]").last();console.log((await d.innerText().catch(()=>"none")).replace(/\n+/g," | ").slice(0,400))}});
+process.exit(0);
