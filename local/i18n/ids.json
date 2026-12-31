@@ -8704,5 +8704,6 @@
 "Ward added": 8703,
 "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Add prices and change amounts in Settings, Rate list.": 8704,
 "From the rate list in Settings. It is added to the patient's bill on delivery.": 8705,
-"Rooms above ₹5,000 a day, except ICU, usually need 5% GST. Set it in Accounts, GST. Bills already made do not change.": 8706
+"Rooms above ₹5,000 a day, except ICU, usually need 5% GST. Set it in Accounts, GST. Bills already made do not change.": 8706,
+"Search the rate list": 8707
 }

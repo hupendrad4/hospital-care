@@ -350,7 +350,8 @@ export function ChargeItemDefinitionForm({
 
     const submissionDataWithDiscountConfiguration = {
       ...finalData,
-      discount_configuration: null,
+      // This form does not show the rate's own discount rule, so it keeps it.
+      discount_configuration: initialData?.discount_configuration ?? null,
     } as ChargeItemDefinitionCreate;
 
     upsert(submissionDataWithDiscountConfiguration);
