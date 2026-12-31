@@ -8728,5 +8728,7 @@
 "Will pay later. Add to the queue": 8727,
 "{{amount}} paid": 8728,
 "UPI QR and online payment": 8729,
-"The hospital's UPI ID for the QR code at the reception, in the Settings tab": 8730
+"The hospital's UPI ID for the QR code at the reception, in the Settings tab": 8730,
+"The hospital's UPI ID for the QR code at the reception": 8731,
+"No QR code yet. The administrator adds the hospital's UPI ID in Accounts settings.": 8732
 }

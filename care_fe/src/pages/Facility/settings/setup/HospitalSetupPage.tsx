@@ -35,6 +35,7 @@ interface Step {
   /** Text: setup__<key> and setup_about__<key>. */
   key: string;
   path: string;
+  hash?: string;
   icon: LucideIcon;
   permission: string;
   /** Left out when this part of the app is switched off. */
@@ -102,6 +103,7 @@ const STEPS: { title: string; steps: Step[] }[] = [
       {
         key: "gst",
         path: "books",
+        hash: "gst",
         icon: Landmark,
         permission: "can_manage_books",
         part: "books",
@@ -109,6 +111,7 @@ const STEPS: { title: string; steps: Step[] }[] = [
       {
         key: "payments",
         path: "books",
+        hash: "settings",
         icon: QrCode,
         permission: "can_manage_books",
         part: "books",
@@ -234,10 +237,11 @@ export function HospitalSetupPage({ facilityId }: { facilityId: string }) {
             {t(title)}
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2">
-            {steps.map(({ key, path, icon: Icon }) => (
+            {steps.map(({ key, path, hash, icon: Icon }) => (
               <li key={key}>
                 <Link
                   to={`/facility/${facilityId}/${path}` as string}
+                  hash={hash}
                   className="flex h-full items-center gap-4 rounded-lg border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <Icon

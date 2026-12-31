@@ -7,6 +7,7 @@ from care.emr.api.viewsets.scheduling.availability import (
     lock_create_appointment,
 )
 from care.emr.models.scheduling import TokenBooking, TokenSlot
+from care.emr.models.scheduling.schedule import Availability
 from care.emr.models.scheduling.token import (
     Token,
     TokenCategory,
@@ -14,7 +15,10 @@ from care.emr.models.scheduling.token import (
     TokenSubQueue,
 )
 from care.emr.resources.encounter.constants import StatusChoices
-from care.emr.resources.scheduling.schedule.spec import SchedulableResourceTypeOptions
+from care.emr.resources.scheduling.schedule.spec import (
+    SchedulableResourceTypeOptions,
+    SlotTypeOptions,
+)
 from care.emr.resources.scheduling.slot.spec import (
     CANCELLED_STATUS_CHOICES,
     BookingStatusChoices,
@@ -25,7 +29,7 @@ from care.emr.resources.scheduling.token_sub_queue.spec import (
 )
 from care.utils.time_util import care_now
 from django.db.models import F
-from django.utils.timezone import localdate
+from django.utils.timezone import localdate, localtime
 from rest_framework.exceptions import APIException, ValidationError
 
 PRACTITIONER = SchedulableResourceTypeOptions.practitioner.value
@@ -222,8 +226,43 @@ def next_free_slot(resource):
     )
 
 
+def extra_place(resource):
+    """The day is full or over, but the patient is here and pays the usual fee.
+
+    Belongs to the doctor's timetable, so that CARE adds the fee and knows the free
+    revisit days. One place only, so nobody can book it from outside.
+    """
+    today, now = localdate(), localtime()
+    hours = (
+        Availability.objects.filter(
+            schedule__resource=resource,
+            schedule__deleted=False,
+            schedule__valid_from__date__lte=today,
+            schedule__valid_to__date__gte=today,
+            slot_type=SlotTypeOptions.appointment.value,
+            tokens_per_slot__gte=1,
+        )
+        # A timetable with a fee first.
+        .order_by(F("schedule__charge_item_definition").asc(nulls_last=True), "pk")
+        .first()
+    )
+    if not hours:
+        return None
+    midnight = now.replace(hour=23, minute=59, second=59, microsecond=0)
+    return TokenSlot.objects.create(
+        resource=resource,
+        availability=hours,
+        start_datetime=now,
+        end_datetime=max(
+            min(now + timedelta(minutes=hours.slot_size_in_minutes or 5), midnight),
+            now + timedelta(seconds=1),
+        ),
+        allocated=hours.tokens_per_slot - 1,
+    )
+
+
 def book_now(resource, patient, user):
-    slot = next_free_slot(resource)
+    slot = next_free_slot(resource) or extra_place(resource)
     return lock_create_appointment(slot, patient, user, "") if slot else None
 
 

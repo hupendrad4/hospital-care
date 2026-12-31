@@ -40,7 +40,11 @@ export function BooksPage() {
     { id: "online", name: t("Online payments"), show: can.view, view: <Online /> },
     { id: "settings", name: t("Accounts settings"), show: can.manage, view: <Settings /> },
   ].filter((tab) => tab.show);
-  const [chosen, setChosen] = useState(tabs[0]?.id);
+  // Another page can open one tab: …/books#settings.
+  const [chosen, setChosen] = useState(
+    () =>
+      (tabs.find((tab) => tab.id === window.location.hash.slice(1)) ?? tabs[0])?.id,
+  );
   return (
     <PageShell title={t("Accounts")}>
       <div role="group" aria-label={t("View")} className="flex flex-wrap gap-2">

@@ -8,11 +8,14 @@ from care.emr.models.charge_item_definition import ChargeItemDefinition
 from care.emr.models.invoice import Invoice
 from care.emr.models.payment_reconciliation import PaymentReconciliation
 from care.emr.models.resource_category import ResourceCategory
-from care.emr.models.scheduling.schedule import Schedule
+from care.emr.models.scheduling import TokenBooking
+from care.emr.models.scheduling.schedule import Availability, Schedule
 from care.emr.models.scheduling.token import Token
 from care.security.permissions.token import TokenPermissions
 from care.utils.tests.base import CareAPITestBase
+from care.utils.time_util import care_now
 from django.apps import apps
+from django.utils.timezone import localdate
 
 from care_opd import fees, opd
 from care_opd.permissions import OpdPermissions
@@ -67,6 +70,33 @@ class FeeTests(OpdFixtures, CareAPITestBase):
             },
             status,
         )
+
+    def test_fee_when_the_day_is_full_or_over(self):
+        place = Availability.objects.get(schedule__resource=self.asha)
+        # The doctor does not sit on this weekday: no free place at all today.
+        place.availability = [
+            {**x, "day_of_week": (localdate().weekday() + 1) % 7}
+            for x in place.availability[:1]
+        ]
+        place.save()
+        first = self.ask()
+        self.assertEqual((first["label"], first["due"]), (None, 550))
+        self.assertTrue(self.pay(first["booking"])["paid"])
+        booking = TokenBooking.objects.get(external_id=first["booking"])
+        slot = booking.token_slot
+        # Taken, so that nobody can book it from outside.
+        self.assertEqual(slot.allocated, place.tokens_per_slot)
+        self.assertEqual(localdate(slot.start_datetime), localdate())
+        self.assertLessEqual(slot.start_datetime, slot.end_datetime)
+        # An old timetable is not used.
+        Schedule.objects.filter(pk=place.schedule_id).update(
+            valid_to=care_now() - timedelta(days=2)
+        )
+        self.patient = self.person("Ravi Das", "+919000000125")
+        other = self.come(
+            phone_number="+919000000125", partial_id=str(self.patient.external_id)[:5]
+        )
+        self.assertEqual(other, {"label": "OP-2", "fee": False, "paid": False})
 
     def ask(self):
         self.login(self.reception)

@@ -45,7 +45,7 @@
   "New token": "नया टोकन",
   "Next": "अगला",
   "No": "नहीं",
-  "No QR code yet. The administrator adds the hospital's UPI ID in Accounts, Settings.": "अभी QR कोड नहीं है। एडमिन खाते, सेटिंग्स में अस्पताल की UPI ID जोड़ता है।",
+  "No QR code yet. The administrator adds the hospital's UPI ID in Accounts settings.": "अभी QR कोड नहीं है। एडमिन हिसाब की सेटिंग में अस्पताल की UPI ID जोड़ता है।",
   "No connection. This list may be old.": "इंटरनेट नहीं है। यह सूची पुरानी हो सकती है।",
   "No doctor's fee was added. Add it to the bill if the patient must pay.": "डॉक्टर की फ़ीस नहीं जुड़ी। मरीज़ को फ़ीस देनी हो तो बिल में जोड़ें।",
   "No more bookings for today.": "आज की और कोई बुकिंग नहीं।",

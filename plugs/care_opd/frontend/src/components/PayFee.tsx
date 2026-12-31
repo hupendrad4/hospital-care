@@ -1,5 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { Banknote, CircleCheck, MessageCircle, QrCode, Smartphone } from "lucide-react";
+import {
+  Banknote,
+  CircleCheck,
+  MessageCircle,
+  QrCode,
+  Smartphone,
+} from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useEffectEvent, useState } from "react";
 
@@ -57,7 +63,11 @@ export function PayFee({
     return () => window.clearTimeout(timer);
   }, [paid]);
   const amount = rupees(bill.amount);
-  const received = (method: Take["method"], text: string, reference?: string) => (
+  const received = (
+    method: Take["method"],
+    text: string,
+    reference?: string,
+  ) => (
     <Received
       text={text}
       amount={amount}
@@ -70,7 +80,7 @@ export function PayFee({
     <Button
       size="xl"
       variant={way === id ? "default" : "outline"}
-      className="h-20 flex-col gap-1 text-lg"
+      className="h-14 text-lg"
       aria-pressed={way === id}
       disabled={take.isPending || Boolean(paid)}
       onClick={() => setWay(id)}
@@ -97,11 +107,16 @@ export function PayFee({
         (config.online ? (
           <CompanyCode bill={bill} paid={paid} onPaid={setPaid} />
         ) : config.upi ? (
-          <OwnCode bill={bill} upi={config.upi} paid={Boolean(paid)} received={received} />
+          <OwnCode
+            bill={bill}
+            upi={config.upi}
+            paid={Boolean(paid)}
+            received={received}
+          />
         ) : (
           <p className="rounded-md border-2 border-amber-300 bg-amber-50 p-3 text-base text-amber-950 dark:bg-amber-950 dark:text-amber-50">
             {t(
-              "No QR code yet. The administrator adds the hospital's UPI ID in Accounts, Settings.",
+              "No QR code yet. The administrator adds the hospital's UPI ID in Accounts settings.",
             )}
           </p>
         ))}
@@ -109,9 +124,12 @@ export function PayFee({
         <Button
           size="lg"
           variant="ghost"
+          className="h-auto min-h-11 py-2 whitespace-normal"
           disabled={later.isPending || take.isPending}
           onClick={() =>
-            later.mutate(undefined, { onSuccess: ({ label }) => onDone(label, false) })
+            later.mutate(undefined, {
+              onSuccess: ({ label }) => onDone(label, false),
+            })
           }
         >
           {t("Will pay later. Add to the queue")}
@@ -137,7 +155,12 @@ function Received({
 }) {
   if (paid) return <Green amount={amount} />;
   return (
-    <Button size="xl" className="h-16 w-full text-lg" disabled={busy} onClick={onClick}>
+    <Button
+      size="xl"
+      className="h-auto min-h-16 w-full text-lg whitespace-normal"
+      disabled={busy}
+      onClick={onClick}
+    >
       {text} · {amount}
     </Button>
   );
@@ -162,10 +185,10 @@ function Code({ value }: { value: string }) {
     <div className="mx-auto rounded-lg border border-gray-300 bg-white p-3">
       <QRCodeSVG
         value={value}
-        size={200}
+        size={176}
         bgColor="#ffffff"
         fgColor="#000000"
-        className="h-auto w-full max-w-50"
+        className="h-auto w-full max-w-44"
       />
     </div>
   );
@@ -181,31 +204,39 @@ function OwnCode({
   bill: Bill;
   upi: { id: string; name: string };
   paid: boolean;
-  received: (method: "upi", text: string, reference?: string) => React.ReactNode;
+  received: (
+    method: "upi",
+    text: string,
+    reference?: string,
+  ) => React.ReactNode;
 }) {
   const t = useT();
   const [reference, setReference] = useState("");
   const link = upiLink(upi, bill.amount, `OPD ${bill.booking.slice(0, 8)}`);
   return (
     <>
-      <Code value={link} />
-      <p className="text-center text-base">
-        {t("Scan with PhonePe, Google Pay, Paytm or any UPI app.")}
-        <b className="block">{upi.name}</b>
-        <span className="text-sm wrap-anywhere">{upi.id}</span>
-      </p>
+      <div className="grid items-center gap-3 sm:grid-cols-[auto_1fr]">
+        <Code value={link} />
+        <p className="text-center text-base sm:text-left">
+          {t("Scan with PhonePe, Google Pay, Paytm or any UPI app.")}
+          <b className="block">{upi.name}</b>
+          <span className="text-sm wrap-anywhere">{upi.id}</span>
+        </p>
+      </div>
       {/* Only on a phone: a computer has no payment app to open. */}
-      <a
-        className={linkButton({
-          size: "lg",
-          variant: "outline",
-          className: "pointer-fine:[display:none]",
-        })}
-        href={link}
-      >
-        <Smartphone />
-        {t("Open a payment app on this phone")}
-      </a>
+      <div className="pointer-fine:hidden">
+        <a
+          className={linkButton({
+            size: "lg",
+            variant: "outline",
+            className: "h-auto min-h-11 w-full py-2 whitespace-normal",
+          })}
+          href={link}
+        >
+          <Smartphone />
+          {t("Open a payment app on this phone")}
+        </a>
+      </div>
       {!paid && (
         <Labelled
           text={t("UPI reference number (optional)")}
@@ -223,7 +254,10 @@ function OwnCode({
           )}
         </Labelled>
       )}
-      {received("upi", t("Money received"), reference.trim() || undefined)}
+      {/* Always in sight, also on a small phone. */}
+      <div className="sticky bottom-0 bg-inherit py-1">
+        {received("upi", t("Money received"), reference.trim() || undefined)}
+      </div>
     </>
   );
 }
@@ -288,11 +322,17 @@ function CompanyCode({
         {t("Scan with the phone's camera and pay. This turns green by itself.")}
       </p>
       {link.data.is_test && (
-        <p className="text-center text-sm">{t("Test only. No real money moves.")}</p>
+        <p className="text-center text-sm">
+          {t("Test only. No real money moves.")}
+        </p>
       )}
       <div className="flex flex-wrap gap-2">
         <a
-          className={linkButton({ size: "lg", variant: "outline", className: "grow" })}
+          className={linkButton({
+            size: "lg",
+            variant: "outline",
+            className: "h-auto min-h-11 grow py-2 whitespace-normal",
+          })}
           href={link.data.url}
           target="_blank"
           rel="noreferrer"
@@ -302,7 +342,11 @@ function CompanyCode({
         </a>
         {chat && (
           <a
-            className={linkButton({ size: "lg", variant: "outline", className: "grow" })}
+            className={linkButton({
+              size: "lg",
+              variant: "outline",
+              className: "h-auto min-h-11 grow py-2 whitespace-normal",
+            })}
             href={chat}
             target="_blank"
             rel="noreferrer"
