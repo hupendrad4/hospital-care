@@ -242,8 +242,9 @@ const CountrySelect = ({
     }
   };
   const finalFocus = () => (picked && pickedFocus?.current) || true;
+  // No country when the number does not belong to one, such as a mistyped number.
   const selectedLabel = countryList.find(
-    (entry) => entry.value === selectedCountry,
+    (entry) => entry.value && entry.value === selectedCountry,
   )?.label;
   const selectedValue = selectedLabel
     ? `${selectedLabel} +${RPNInput.getCountryCallingCode(selectedCountry)}`
