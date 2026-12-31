@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+from decimal import Decimal
 from typing import Annotated, Literal
 
 from care.emr.api.viewsets.base import EMRBaseViewSet
@@ -12,14 +13,20 @@ from care.security.authorization.base import AuthorizationController
 from care.utils.lock import Lock
 from care.utils.shortcuts import get_object_or_404
 from care.utils.time_util import care_now
-from django.db import transaction
+from django.db import DatabaseError, transaction
+from django.utils.decorators import method_decorator
 from django.utils.timezone import localdate
 from pydantic import UUID4, BaseModel, ConfigDict, Field, model_validator
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
+from rest_framework.exceptions import (
+    APIException,
+    NotFound,
+    PermissionDenied,
+    ValidationError,
+)
 from rest_framework.response import Response
 
-from care_opd import opd
+from care_opd import fees, opd
 from care_opd.models import Call, Screen, new_key
 
 Name = Annotated[str, Field(min_length=1, max_length=60)]
@@ -44,12 +51,21 @@ class WalkInSpec(Spec):
     patient: UUID4 | None = None
     phone_number: str | None = None
     partial_id: str | None = Field(None, min_length=5, max_length=5)
+    # The patient pays before joining the queue. Without a fee the token comes at once.
+    pay_first: bool = False
 
     @model_validator(mode="after")
     def one_way(self):
         if not self.patient and not (self.phone_number and self.partial_id):
             raise ValueError("Choose a patient")
         return self
+
+
+class PaySpec(Spec):
+    method: Literal["cash", "upi"]
+    # What the screen showed: another amount means that the screen is old.
+    amount: Decimal = Field(gt=0, max_digits=20, decimal_places=6)
+    reference: str = Field("", max_length=60)
 
 
 class ScreenSpec(Spec):
@@ -90,6 +106,18 @@ class OpdViewSet(EMRBaseViewSet):
         return self.may(
             "can_manage_opd_screen_in_facility", self.request.user, self.facility
         )
+
+    def takes_fees(self):
+        return self.may(
+            "can_take_opd_fee_in_facility", self.request.user, self.facility
+        )
+
+    def require_fees(self):
+        if not self.takes_fees():
+            raise PermissionDenied("You do not have permission to do this")
+
+    def fee_data(self, state, amount):
+        return {"state": state, "amount": amount}
 
     def all_doctors(self):
         return (
@@ -137,6 +165,9 @@ class ConfigViewSet(OpdViewSet):
                 "can_move": any(
                     self.may("can_write_token", x, request.user) for x in doctors[:1]
                 ),
+                "take_fee": self.takes_fees(),
+                "upi": fees.upi_of(self.facility),
+                "online": bool(fees.company()),
             }
         )
 
@@ -151,6 +182,7 @@ class TodayViewSet(OpdViewSet):
             rooms[room.resource_id] = room.name
         ids = {x.pk: x.external_id for x in doctors}
         rows = sorted(opd.todays(doctors), key=opd.order)
+        due = fees.fees_of([booking for _, _, booking, _ in rows if booking])
         return Response(
             {
                 "day": localdate(),
@@ -175,6 +207,7 @@ class TodayViewSet(OpdViewSet):
                         # Booked by the patient on the hospital's own page.
                         "online": bool(booking and booking.booked_by_id is None),
                         "since": token and token.created_date,
+                        "fee": booking and self.fee_data(*due[booking.pk]),
                         "name": patient.name if patient else None,
                         "phone": patient.phone_number if patient else None,
                     }
@@ -186,13 +219,25 @@ class TodayViewSet(OpdViewSet):
 
 
 class BookingViewSet(OpdViewSet):
-    def act(self, change, *states):
-        booking = get_object_or_404(
+    def booking(self):
+        return get_object_or_404(
             TokenBooking,
             external_id=self.kwargs["external_id"],
             token_slot__resource__facility=self.facility,
             token_slot__resource__resource_type=opd.PRACTITIONER,
         )
+
+    def join(self, resource, booking):
+        """Into the queue once paid. Someone already there keeps their number."""
+        token = opd.live(booking.token)
+        if opd.state_of(token, booking) in (opd.EXPECTED, opd.MISSED):
+            token = opd.give_token(
+                resource, booking.patient, booking, self.request.user
+            )
+        return {"label": token and opd.label(token), "paid": True}
+
+    def act(self, change, *states):
+        booking = self.booking()
         resource = booking.token_slot.resource
         self.require_write(resource)
         with Lock(f"opd:doctor:{resource.pk}"), one_at_a_time(resource):
@@ -222,6 +267,73 @@ class BookingViewSet(OpdViewSet):
             booking.save(update_fields=["status", "updated_by", "modified_date"])
 
         return self.act(change, opd.EXPECTED)
+
+    @action(detail=True, methods=["POST"])
+    def pay(self, request, *args, **kwargs):
+        self.require_fees()
+        data = PaySpec.model_validate(request.data)
+
+        def change(resource, booking):
+            fees.take(
+                booking,
+                method=data.method,
+                amount=data.amount,
+                reference=data.reference,
+                user=request.user,
+            )
+            bill = booking.charge_item.paid_invoice_id
+            # After saving: the payment company is not asked while others wait.
+            transaction.on_commit(lambda: fees.stop_links(bill), robust=True)
+            return self.join(resource, booking)
+
+        return self.act(change, *opd.EVERY)
+
+
+# Each step saves by itself: the payment company is asked between them.
+@method_decorator(transaction.non_atomic_requests, name="dispatch")
+class OnlineFeeViewSet(BookingViewSet):
+    """The payment company's own code. It tells us itself when the money has arrived."""
+
+    def ready(self):
+        self.require_fees()
+        company = fees.company()
+        if not company:
+            raise ValidationError("Online payment is not set up")
+        return company
+
+    @action(detail=True, methods=["POST"])
+    def start(self, request, *args, **kwargs):
+        company, found = self.ready(), {}
+
+        def change(resource, booking):
+            if fees.fee_of(booking)[0] != fees.DUE:
+                raise opd.Conflict
+            found["bill"] = fees.issue(booking, request.user)
+
+        self.act(change, *opd.EVERY)
+        link = company.start(found["bill"], user=request.user)
+        return Response(
+            {"url": link.url, "amount": link.amount, "is_test": link.is_test}
+        )
+
+    @action(detail=True, methods=["POST"])
+    def check(self, request, *args, **kwargs):
+        company = self.ready()
+        booking = self.booking()
+        bill = booking.charge_item and booking.charge_item.paid_invoice
+        for link in company.links_of(bill) if bill else ():
+            try:
+                company.settle(link)
+            except (company.ProviderError, APIException, DatabaseError):
+                # Asked again in a few seconds.
+                continue
+
+        def change(resource, booking):
+            if not fees.close_if_paid(booking, request.user):
+                return {"label": None, "paid": False}
+            return self.join(resource, booking)
+
+        return self.act(change, *opd.EVERY)
 
 
 class TokenViewSet(OpdViewSet):
@@ -317,25 +429,39 @@ class WalkInViewSet(OpdViewSet):
             raise PermissionDenied("You do not have permission to do this")
         patient = self.patient(data)
         with Lock(f"opd:doctor:{resource.pk}"), one_at_a_time(resource):
+            pay_first = data.pay_first and self.takes_fees()
             for _, token, booking, state in opd.todays([resource]):
                 if (token or booking).patient_id != patient.pk:
                     continue
                 if state in (opd.EXPECTED, opd.MISSED):
                     # Already booked for today: that is the visit they came for.
-                    return self.answer(resource, patient, booking)
+                    return self.answer(resource, patient, booking, pay_first)
                 if state in (opd.WAITING, opd.INSIDE):
                     raise opd.Conflict(
                         f"{patient.name} already has a token today"
                         + (f": {opd.label(token)}" if token else "")
                     )
             booking = opd.book_now(resource, patient, request.user)
-            return self.answer(resource, patient, booking)
+            return self.answer(resource, patient, booking, pay_first)
 
-    def answer(self, resource, patient, booking):
+    def answer(self, resource, patient, booking, pay_first):
+        due = fees.fee_of(booking) if booking else (fees.NONE, 0)
+        if pay_first and due[0] == fees.DUE:
+            # No token yet: the number is given when the fee is paid.
+            return Response(
+                {
+                    "label": None,
+                    "fee": True,
+                    "booking": booking.external_id,
+                    "due": due[1],
+                }
+            )
         given = opd.give_token(resource, patient, booking, self.request.user)
         # Without a place in the doctor's timetable CARE has no fee to add.
         fee = bool(booking and booking.charge_item_id)
-        return Response({"label": opd.label(given), "fee": fee})
+        return Response(
+            {"label": opd.label(given), "fee": fee, "paid": due[0] == fees.PAID}
+        )
 
 
 class ScreenViewSet(OpdViewSet):

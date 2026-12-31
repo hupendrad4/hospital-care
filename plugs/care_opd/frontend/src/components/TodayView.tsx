@@ -2,8 +2,9 @@ import { CalendarClock, CircleCheck, Hourglass, Stethoscope, Ticket } from "luci
 import { useState } from "react";
 
 import { Choice, ErrorState, Labelled, Loading } from "@/components/Common";
-import { GiveToken } from "@/components/GiveToken";
+import { GiveToken, Slip } from "@/components/GiveToken";
 import { PatientCard, type Step } from "@/components/PatientCard";
+import { PayFee } from "@/components/PayFee";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -16,7 +17,7 @@ import {
 import { opdPath } from "@/lib/api";
 import { useApi, useOpd, useT, useWrite } from "@/lib/opd";
 import { busyFirst, LISTS, split } from "@/lib/today";
-import type { Patient, State, Today } from "@/types";
+import type { Doctor, Patient, State, Today } from "@/types";
 
 const ICONS = {
   with_doctor: Stethoscope,
@@ -33,6 +34,7 @@ export function TodayView() {
   const [only, setOnly] = useState<State | null>(null);
   const [giving, setGiving] = useState(false);
   const [asking, setAsking] = useState<{ step: Step; patient: Patient } | null>(null);
+  const [paying, setPaying] = useState<Patient | null>(null);
   const today = useApi<Today>(opdPath(facilityId, "today/"), { refetchInterval: 8_000 });
   const move = useWrite<{ step: Step; patient: Patient; finish?: boolean }>(
     ({ step, patient, finish }) => ({
@@ -139,6 +141,7 @@ export function TodayView() {
                     doctor={doctors.find((d) => d.id === patient.doctor)}
                     busy={move.isPending}
                     onStep={onStep}
+                    onPay={setPaying}
                   />
                 ))}
               </ul>
@@ -158,6 +161,13 @@ export function TodayView() {
         ))}
       </div>
       {giving && <GiveToken onClose={() => setGiving(false)} />}
+      {paying && (
+        <TakeFee
+          patient={paying}
+          doctor={doctors.find((d) => d.id === paying.doctor)}
+          onClose={() => setPaying(null)}
+        />
+      )}
       {asking && (
         <Ask
           {...asking}
@@ -168,6 +178,42 @@ export function TodayView() {
         />
       )}
     </>
+  );
+}
+
+/** Who had booked, or joined the queue without paying. */
+function TakeFee({
+  patient,
+  doctor,
+  onClose,
+}: {
+  patient: Patient;
+  doctor?: Doctor;
+  onClose: () => void;
+}) {
+  const [done, setDone] = useState<{ label: string | null; paid: boolean } | null>(null);
+  const name = patient.name ?? "";
+  const place = { name: doctor?.name ?? "", room: doctor?.room ?? null };
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
+        {done ? (
+          <Slip given={{ ...done, fee: true, doctor: place }} name={name} onClose={onClose} />
+        ) : (
+          <PayFee
+            bill={{
+              booking: patient.booking ?? "",
+              amount: patient.fee?.amount ?? 0,
+              name,
+              phone: patient.phone,
+              doctor: place.name,
+              inQueue: Boolean(patient.token),
+            }}
+            onDone={(label, paid) => setDone({ label, paid })}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
 

@@ -1,6 +1,7 @@
 import {
   Check,
   FileText,
+  IndianRupee,
   Megaphone,
   MessageCircle,
   Undo2,
@@ -14,6 +15,7 @@ import { linkButton } from "@/components/Common";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDay, formatTime } from "@/lib/format";
+import { rupees } from "@/lib/money";
 import { useOpd, useT } from "@/lib/opd";
 import { whatsAppLink } from "@/lib/whatsapp";
 import type { Doctor, Patient } from "@/types";
@@ -26,15 +28,19 @@ export function PatientCard({
   doctor,
   busy,
   onStep,
+  onPay,
 }: {
   patient: Patient;
   doctor?: Doctor;
   busy: boolean;
   onStep: (step: Step, patient: Patient) => void;
+  onPay: (patient: Patient) => void;
 }) {
   const t = useT();
   const { config, facilityId } = useOpd();
-  const { state } = patient;
+  const { state, fee } = patient;
+  const due = fee?.state === "due";
+  const pay = config.take_fee && due && patient.booking;
   // Opens WhatsApp on this phone or computer with the text ready. A person sends it.
   const chat =
     state === "expected" && patient.time
@@ -90,15 +96,37 @@ export function PatientCard({
         {patient.again && state === "waiting" && (
           <Badge variant="secondary">{t("Doctor will see again")}</Badge>
         )}
+        {fee?.state === "paid" && (
+          <Badge variant="success">
+            <Check aria-hidden />
+            {t("Fee paid")}
+          </Badge>
+        )}
+        {due && state !== "expected" && state !== "missed" && (
+          <Badge variant="warning">{t("Fee not paid")}</Badge>
+        )}
         {state === "missed" && (
           <Badge variant="destructive">{t("Did not come")}</Badge>
         )}
       </div>
+      {pay && state !== "missed" && (
+        <Button
+          size="xl"
+          variant={state === "expected" ? "default" : "outline"}
+          className="w-full"
+          disabled={busy}
+          onClick={() => onPay(patient)}
+        >
+          <IndianRupee />
+          {t("Take fee {{amount}}", { amount: rupees(fee.amount) })}
+        </Button>
+      )}
       {config.can_move && (
         <div className="flex flex-wrap gap-2 empty:[display:none]">
           {state === "expected" && (
             <>
-              {act("arrive", <UserCheck />, t("Patient has come"), true)}
+              {/* With a fee to take, paying is what brings the patient into the queue. */}
+              {!pay && act("arrive", <UserCheck />, t("Patient has come"), true)}
               {act("missed", <UserX />, t("Did not come"))}
               {chat && (
                 <a

@@ -1,8 +1,9 @@
-import { Printer, UserPlus } from "lucide-react";
+import { CircleCheck, Printer, UserPlus } from "lucide-react";
 import { useEffect, useEffectEvent, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { ErrorState, Labelled, linkButton, Loading } from "@/components/Common";
+import { PayFee } from "@/components/PayFee";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -35,7 +36,18 @@ export function GiveToken({
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
-        {given && who ? (
+        {given?.booking && given.due && who && !given.label ? (
+          <PayFee
+            bill={{
+              booking: given.booking,
+              amount: given.due,
+              name: who.name,
+              phone: who.phone_number,
+              doctor: given.doctor.name,
+            }}
+            onDone={(label, paid) => setGiven({ ...given, label, paid })}
+          />
+        ) : given && who ? (
           <Slip given={given} name={who.name} onClose={onClose} />
         ) : who ? (
           <>
@@ -165,6 +177,7 @@ function ChooseDoctor({
       doctor: doctor.id,
       phone_number: who.phone_number,
       partial_id: who.partial_id,
+      pay_first: true,
     },
   }));
   if (today.error)
@@ -199,12 +212,12 @@ function ChooseDoctor({
   );
 }
 
-function Slip({
+export function Slip({
   given,
   name,
   onClose,
 }: {
-  given: Given & { doctor: Doctor };
+  given: Given & { doctor: Pick<Doctor, "name" | "room"> };
   name: string;
   onClose: () => void;
 }) {
@@ -221,6 +234,17 @@ function Slip({
         <span className="text-xl font-semibold">{given.doctor.name}</span>
         <span className="text-lg">{given.doctor.room}</span>
       </div>
+      {given.paid && (
+        <p className="flex items-center justify-center gap-2 rounded-md bg-green-700 p-3 text-base font-bold text-white">
+          <CircleCheck aria-hidden />
+          {t("Fee paid. The patient is in the queue.")}
+        </p>
+      )}
+      {given.fee && !given.paid && (
+        <p className="rounded-md border-2 border-amber-300 bg-amber-50 p-3 text-base text-amber-950 dark:bg-amber-950 dark:text-amber-50">
+          {t("The doctor's fee is not paid yet.")}
+        </p>
+      )}
       {!given.fee && (
         <p className="rounded-md border-2 border-amber-300 bg-amber-50 p-3 text-base text-amber-950 dark:bg-amber-950 dark:text-amber-50">
           {t("No doctor's fee was added. Add it to the bill if the patient must pay.")}
@@ -252,7 +276,7 @@ function PrintSlip({
   name,
   onDone,
 }: {
-  given: Given & { doctor: Doctor };
+  given: Given & { doctor: Pick<Doctor, "name" | "room"> };
   name: string;
   onDone: () => void;
 }) {

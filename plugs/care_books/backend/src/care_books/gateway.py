@@ -60,6 +60,15 @@ def due(invoice):
     return max(care_round(invoice.total_gross) - care_round(paid), Decimal(0))
 
 
+def links_of(invoice):
+    """Links of this bill whose money is not recorded yet, newest first."""
+    return (
+        OnlinePayment.objects.filter(invoice=invoice, payment__isnull=True)
+        .exclude(status=OnlinePayment.FAILED)
+        .order_by("-pk")[:3]
+    )
+
+
 def mobile(number):
     found = re.fullmatch(r"(?:\+?91)?([6-9]\d{9})", re.sub(r"[\s-]", "", number or ""))
     return found and found[1]

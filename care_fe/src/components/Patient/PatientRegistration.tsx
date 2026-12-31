@@ -287,6 +287,8 @@ export const PatientRegistration = ({ patientId }: { patientId?: string }) => {
     mutationFn: mutate(patientApi.create),
     onSuccess: (resp: PatientRead) => {
       toast.success(t("patient_registration_success"));
+      // The OPD add-on asks for the doctor and the fee next, once.
+      if (!flow) sessionStorage.setItem("patient_just_registered", resp.id);
       // Navigate the user to the patients home page to access the newly created patient
       navigate({
         to: "/facility/$facilityId/patients/home",

@@ -41,9 +41,12 @@ export function useT() {
 
 export function OpdProvider({
   facilityId,
+  quiet,
   children,
 }: {
   facilityId: string;
+  /** Opened by itself, not by the person: then show nothing instead of an error. */
+  quiet?: boolean;
   children: ReactNode;
 }) {
   const t = useT();
@@ -64,6 +67,7 @@ export function OpdProvider({
     () => (config.data ? { facilityId, key, config: config.data } : null),
     [facilityId, key, config.data],
   );
+  if (quiet && !value) return null;
   if (config.error)
     return (
       <ErrorState

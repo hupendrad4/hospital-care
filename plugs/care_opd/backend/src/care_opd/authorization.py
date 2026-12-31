@@ -17,3 +17,8 @@ class OpdAccess(AuthorizationHandler):
         return self.check_permission_in_facility_organization(
             [TokenPermissions.can_list_token.name], user, facility=facility, root=True
         )
+
+    def can_take_opd_fee_in_facility(self, user, facility):
+        return self.check_permission_in_facility_organization(
+            [OpdPermissions.can_take_opd_fee.name], user, facility=facility
+        )

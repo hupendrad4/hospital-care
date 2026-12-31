@@ -7123,5 +7123,7 @@
   "you_cannot_change_once_submitted": "You cannot change once submitted.",
   "zoom_in": "Zoom In",
   "zoom_out": "Zoom Out",
-  "℞": "℞"
+  "℞": "℞",
+  "setup__payments": "UPI QR and online payment",
+  "setup_about__payments": "The hospital's UPI ID for the QR code at the reception, in the Settings tab"
 }

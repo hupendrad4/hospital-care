@@ -32,7 +32,7 @@ MANAGE = [OpdPermissions.can_manage_opd_screen.name]
 PHONE = "+919000000123"
 
 
-class OpdTests(CareAPITestBase):
+class OpdFixtures:
     def setUp(self):
         self.facility = self.new_facility()
         self.desk = self.member(DESK)
@@ -154,6 +154,8 @@ class OpdTests(CareAPITestBase):
         self.login(self.desk)
         return response.json()
 
+
+class OpdTests(OpdFixtures, CareAPITestBase):
     # The whole day, as the reception and the doctor see it
 
     def test_booked_online_to_done(self):

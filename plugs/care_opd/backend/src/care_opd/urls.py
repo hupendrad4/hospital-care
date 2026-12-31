@@ -10,6 +10,7 @@ for name, viewset in (
     ("config", views.ConfigViewSet),
     ("today", views.TodayViewSet),
     ("bookings", views.BookingViewSet),
+    ("online_fees", views.OnlineFeeViewSet),
     ("tokens", views.TokenViewSet),
     ("walk_in", views.WalkInViewSet),
     ("screens", views.ScreenViewSet),

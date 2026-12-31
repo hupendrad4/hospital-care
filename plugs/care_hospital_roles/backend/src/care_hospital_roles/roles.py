@@ -40,7 +40,7 @@ class HospitalRole:
 RECEPTIONIST = HospitalRole(
     "Receptionist",
     "Registers and admits patients, books appointments and beds, and runs queues. Sees what a "
-    "patient owes. No clinical data, payments or discharges. "
+    "patient owes and takes the doctor's fee. No clinical data, other payments or discharges. "
     "Give at the top level, or in the departments of the doctors they book for.",
     (
         "can_book_bed",
@@ -61,6 +61,7 @@ RECEPTIONIST = HospitalRole(
         "can_read_encounter",
         "can_reschedule_booking",
         "can_run_ambulance_desk",
+        "can_take_opd_fee",
         "can_view_bed_board",
         "can_write_booking",
         "can_write_patient",

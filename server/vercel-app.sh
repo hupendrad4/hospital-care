@@ -26,4 +26,6 @@ export BUCKET_REGION=${AWS_REGION:-ap-southeast-1} BUCKET_KEY=${AWS_ACCESS_KEY_I
 export FILE_UPLOAD_BUCKET=patient-bucket FACILITY_S3_BUCKET=facility-bucket
 export AUDIT_LOG_ENABLED=true RATELIMIT_IP_META_KEY=HTTP_X_REAL_IP BED_STATUS_AFTER_DISCHARGE=H OTP_QUERYSET_ENABLED=true USE_SMS=False
 [ -z "$BUCKET_ENDPOINT" ] || python /server/vercel_files.py &
+# Once after each release: new rights and roles, from here because this server remembers them for days.
+[ "${VERCEL_ENV:-}" != production ] || python /server/vercel_roles.py &
 exec gunicorn --config python:config.gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-80}" --workers 1 --threads 8 --timeout 280 --worker-tmp-dir /dev/shm --access-logfile - --error-logfile -

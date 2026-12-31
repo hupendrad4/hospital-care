@@ -2723,5 +2723,7 @@
   "yes_cancel_appointment": "होय, रद्द करा",
   "yesterday": "काल",
   "zoom_in": "मोठे करा",
-  "zoom_out": "लहान करा"
+  "zoom_out": "लहान करा",
+  "setup__payments": "UPI QR आणि ऑनलाइन पेमेंट",
+  "setup_about__payments": "रिसेप्शनच्या QR कोडसाठी रुग्णालयाचा UPI ID, सेटिंग्ज टॅबमध्ये"
 }

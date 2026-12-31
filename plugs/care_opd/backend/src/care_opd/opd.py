@@ -45,6 +45,8 @@ EXPECTED, WAITING, INSIDE, DONE, MISSED = (
     "missed",
 )
 
+EVERY = (EXPECTED, WAITING, INSIDE, DONE, MISSED)
+
 
 class Conflict(APIException):
     status_code = 409
@@ -97,6 +99,7 @@ def todays(resources, day=None):
         "patient",
         "token_slot",
         "associated_encounter",
+        "charge_item__paid_invoice",
         *(f"token__{x}" for x in people),
     )
     rows, seen = [], set()
@@ -109,7 +112,12 @@ def todays(resources, day=None):
         Token.objects.filter(queue__resource__in=resources, queue__date=day)
         .exclude(pk__in=seen)
         .exclude(status__in=GONE)
-        .select_related(*people, "booking__token_slot", "booking__associated_encounter")
+        .select_related(
+            *people,
+            "booking__token_slot",
+            "booking__associated_encounter",
+            "booking__charge_item__paid_invoice",
+        )
     )
     rows += [(token.queue.resource_id, token, token.booking) for token in alone]
     return [

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { rupees, upiLink } from "../src/lib/money";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
@@ -34,4 +35,13 @@ test("doctors with patients come first", () => {
 test("the English texts are up to date", () => {
   const saved = JSON.parse(readFileSync(new URL("../src/locale/en.json", import.meta.url), "utf8"));
   assert.deepEqual(saved, collect());
+});
+
+test("a UPI link has the exact amount and safe text", () => {
+  assert.equal(
+    upiLink({ id: "care@bank", name: "City & Sons" }, "550.000000", "OPD 1a2b"),
+    "upi://pay?pa=care@bank&pn=City%20%26%20Sons&am=550.00&cu=INR&tn=OPD%201a2b",
+  );
+  assert.equal(rupees("550.000000"), "₹550");
+  assert.equal(rupees(1250.5), "₹1,250.50");
 });

@@ -4,6 +4,11 @@ export interface Config {
   me: string | null;
   hospital: string;
   can_move: boolean;
+  take_fee: boolean;
+  /** Where the hospital receives UPI money. */
+  upi: { id: string; name: string } | null;
+  /** A payment company is set up. */
+  online: boolean;
 }
 export type State = "expected" | "waiting" | "with_doctor" | "done" | "missed";
 export interface Doctor {
@@ -25,6 +30,7 @@ export interface Patient {
   since: string | null;
   name: string | null;
   phone: string | null;
+  fee: { state: "none" | "due" | "paid"; amount: string } | null;
 }
 export interface Today {
   day: string;
@@ -37,8 +43,21 @@ export interface Found {
   gender: string;
 }
 export interface Given {
-  label: string;
+  /** Null while the fee is still to be paid. */
+  label: string | null;
   fee: boolean;
+  paid?: boolean;
+  booking?: string;
+  due?: string;
+}
+export interface Paid {
+  label: string | null;
+  paid: boolean;
+}
+export interface Link {
+  url: string;
+  amount: string;
+  is_test: boolean;
 }
 export interface Screen {
   id: string;
