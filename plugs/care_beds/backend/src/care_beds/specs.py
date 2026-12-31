@@ -36,6 +36,8 @@ class CategorySpec(Spec):
     color: Color = Color.slate
     sort_index: int = Field(default=0, ge=0, le=1000)
     charge_definition: UUID4 | None = None
+    # Rupees a day. Typed here, it is written into the price list.
+    price: Decimal | None = Field(default=None, ge=0, le=10_000_000, decimal_places=2)
 
     @field_validator("amenities")
     @classmethod
@@ -49,6 +51,35 @@ class CategorySpec(Spec):
 class LocationCategorySpec(Spec):
     location: UUID4
     category: UUID4 | None = None
+
+
+class AddBedsSpec(Spec):
+    """More beds in a ward, or a new ward with its first beds."""
+
+    ward: UUID4 | None = None
+    ward_name: str = Field(default="", max_length=100)
+    inside: UUID4 | None = None
+    departments: list[UUID4] = Field(default=[], max_length=20)
+    count: int = Field(ge=0, le=100)
+    prefix: str = Field(default="", max_length=20)
+    category: UUID4 | None = None
+
+    @model_validator(mode="after")
+    def says_where(self):
+        if not self.ward and not self.ward_name:
+            raise ValueError("Enter the ward's name")
+        if self.ward and not self.count:
+            raise ValueError("Enter how many beds")
+        return self
+
+
+class RenameSpec(Spec):
+    location: UUID4
+    name: str = Field(min_length=1, max_length=100)
+
+
+class RemoveSpec(Spec):
+    location: UUID4
 
 
 class PeriodSpec(Spec):

@@ -42,7 +42,7 @@
   "Food allergy: {{list}}": "खाण्याची अ‍ॅलर्जी: {{list}}",
   "Food choice": "आहाराची पसंती",
   "For someone staying with the patient. It is not the patient's own meal.": "रुग्णासोबत राहणाऱ्यासाठी. हे रुग्णाचे स्वतःचे जेवण नाही.",
-  "From the hospital's price list. It is added to the patient's bill on delivery.": "रुग्णालयाच्या दर यादीतून. जेवण दिल्यावर रुग्णाच्या बिलात जोडले जाते.",
+  "From the rate list in Settings. It is added to the patient's bill on delivery.": "सेटिंग्जमधील दर यादीतून. जेवण दिल्यावर रुग्णाच्या बिलात जमा होते.",
   "From {{start}} until you end it": "{{start}} पासून, तुम्ही संपवेपर्यंत",
   "From {{start}} until {{end}}": "{{start}} पासून {{end}} पर्यंत",
   "From {{time}}": "{{time}} पासून",

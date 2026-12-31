@@ -492,7 +492,7 @@ function PriceForm({
         </DialogHeader>
         <Labelled
           text={t("Base price, from the hospital's price list")}
-          hint={t("Not there? Add it to the price list first, under Billing settings.")}
+          hint={t("Not there? Add it first in Settings, Rate list. Amounts are changed there too.")}
         >
           {(id) => (
             <Input

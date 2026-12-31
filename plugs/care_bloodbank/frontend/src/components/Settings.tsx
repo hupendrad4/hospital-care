@@ -188,7 +188,7 @@ function SettingsForm({ page }: { page: SettingsPage }) {
       </Section>
       <Section title={t("Prices")}>
         <p className="text-sm text-muted-foreground">
-          {t("Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Make prices first in Billing.")}
+          {t("Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Add prices and change amounts in Settings, Rate list.")}
         </p>
         <div className="flex max-w-xl flex-col gap-3">
           {Object.entries(COMPONENTS).map(([component, name]) => (

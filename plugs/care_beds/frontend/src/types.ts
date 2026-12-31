@@ -87,7 +87,16 @@ export interface Stay {
       }[]
     | null;
 }
+export interface Named {
+  id: string;
+  name: string;
+}
 export interface Setup {
+  /** Who may type a price, and who may add wards and beds. */
+  permissions: { price: boolean; places: boolean };
+  /** Buildings, wings and floors a ward can be in. */
+  places: Named[];
+  departments: Named[];
   categories: Category[];
   wards: {
     id: string;

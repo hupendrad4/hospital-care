@@ -10,7 +10,7 @@
   "Accepted by {{doctor}}: {{reason}}": "Accepted by {{doctor}}: {{reason}}",
   "Add a donor": "Add a donor",
   "Add bags": "Add bags",
-  "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Make prices first in Billing.": "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Make prices first in Billing.",
+  "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Add prices and change amounts in Settings, Rate list.": "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Add prices and change amounts in Settings, Rate list.",
   "All in stock": "All in stock",
   "All results are in. A second person must confirm them and the blood group.": "All results are in. A second person must confirm them and the blood group.",
   "All results are in. Someone who did not enter this bag or its tests must now confirm it.": "All results are in. Someone who did not enter this bag or its tests must now confirm it.",

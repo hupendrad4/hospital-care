@@ -103,7 +103,7 @@ test.describe("Shared workspace navigation", () => {
         ["Services", "/services"],
         ["Requests to other hospitals", "/resource"],
         ["Users", "/users"],
-        ["Settings", "/settings/general"],
+        ["Settings", "/settings/setup"],
       ]) {
         await expect(
           navigation.getByRole("link", { name, exact: true }),

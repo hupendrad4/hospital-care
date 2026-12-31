@@ -10,7 +10,7 @@
   "Accepted by {{doctor}}: {{reason}}": "{{doctor}} यांनी मान्य केले: {{reason}}",
   "Add a donor": "रक्तदाता जोडा",
   "Add bags": "पिशव्या जोडा",
-  "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Make prices first in Billing.": "पिशवी दिल्यावर रुग्णाच्या बिलात जोडले जाते, आणि अंतिम बिलापूर्वी न वापरता परत आल्यास काढले जाते. आधी बिलिंगमध्ये दर तयार करा.",
+  "Added to the patient's bill when a bag is given out, and taken off if it comes back unused before the final bill. Add prices and change amounts in Settings, Rate list.": "पिशवी दिल्यावर रुग्णाच्या बिलात जमा होते, आणि अंतिम बिलापूर्वी न वापरता परत आल्यास काढले जाते. दर सेटिंग्ज, दर यादीत जोडा आणि बदला.",
   "All in stock": "साठ्यातील सर्व",
   "All results are in. A second person must confirm them and the blood group.": "सर्व निकाल आले आहेत. दुसऱ्या व्यक्तीने ते आणि रक्तगट यांची खात्री करायची आहे.",
   "All results are in. Someone who did not enter this bag or its tests must now confirm it.": "सर्व निकाल आले आहेत. ज्यांनी ही पिशवी किंवा तिच्या तपासण्या नोंदवल्या नाहीत अशा व्यक्तीने आता खात्री करायची आहे.",

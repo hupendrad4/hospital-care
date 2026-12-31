@@ -42,7 +42,7 @@
   "Food allergy: {{list}}": "Food allergy: {{list}}",
   "Food choice": "Food choice",
   "For someone staying with the patient. It is not the patient's own meal.": "For someone staying with the patient. It is not the patient's own meal.",
-  "From the hospital's price list. It is added to the patient's bill on delivery.": "From the hospital's price list. It is added to the patient's bill on delivery.",
+  "From the rate list in Settings. It is added to the patient's bill on delivery.": "From the rate list in Settings. It is added to the patient's bill on delivery.",
   "From {{start}} until you end it": "From {{start}} until you end it",
   "From {{start}} until {{end}}": "From {{start}} until {{end}}",
   "From {{time}}": "From {{time}}",

@@ -126,8 +126,10 @@ import { Route as AppFacilityFacilityIdSettingsPrintTemplatesRouteImport } from 
 import { Route as AppFacilityFacilityIdSettingsProductRouteImport } from "./routes/_app/facility.$facilityId.settings/product";
 import { Route as AppFacilityFacilityIdSettingsProduct_knowledgeRouteImport } from "./routes/_app/facility.$facilityId.settings/product_knowledge";
 import { Route as AppFacilityFacilityIdSettingsQuestionnairesRouteImport } from "./routes/_app/facility.$facilityId.settings/questionnaires";
+import { Route as AppFacilityFacilityIdSettingsRatesRouteImport } from "./routes/_app/facility.$facilityId.settings/rates";
 import { Route as AppFacilityFacilityIdSettingsReferralsRouteImport } from "./routes/_app/facility.$facilityId.settings/referrals";
 import { Route as AppFacilityFacilityIdSettingsResponsesRouteImport } from "./routes/_app/facility.$facilityId.settings/responses";
+import { Route as AppFacilityFacilityIdSettingsSetupRouteImport } from "./routes/_app/facility.$facilityId.settings/setup";
 import { Route as AppFacilityFacilityIdSettingsSpecimen_definitionsRouteImport } from "./routes/_app/facility.$facilityId.settings/specimen_definitions";
 import { Route as AppFacilityFacilityIdSettingsTag_configRouteImport } from "./routes/_app/facility.$facilityId.settings/tag_config";
 import { Route as AppFacilityFacilityIdSettingsToken_categoryRouteImport } from "./routes/_app/facility.$facilityId.settings/token_category";
@@ -1031,6 +1033,12 @@ const AppFacilityFacilityIdSettingsQuestionnairesRoute =
     path: "/questionnaires",
     getParentRoute: () => AppFacilityFacilityIdSettingsRouteRoute,
   } as any);
+const AppFacilityFacilityIdSettingsRatesRoute =
+  AppFacilityFacilityIdSettingsRatesRouteImport.update({
+    id: "/rates",
+    path: "/rates",
+    getParentRoute: () => AppFacilityFacilityIdSettingsRouteRoute,
+  } as any);
 const AppFacilityFacilityIdSettingsReferralsRoute =
   AppFacilityFacilityIdSettingsReferralsRouteImport.update({
     id: "/referrals",
@@ -1041,6 +1049,12 @@ const AppFacilityFacilityIdSettingsResponsesRoute =
   AppFacilityFacilityIdSettingsResponsesRouteImport.update({
     id: "/responses",
     path: "/responses",
+    getParentRoute: () => AppFacilityFacilityIdSettingsRouteRoute,
+  } as any);
+const AppFacilityFacilityIdSettingsSetupRoute =
+  AppFacilityFacilityIdSettingsSetupRouteImport.update({
+    id: "/setup",
+    path: "/setup",
     getParentRoute: () => AppFacilityFacilityIdSettingsRouteRoute,
   } as any);
 const AppFacilityFacilityIdSettingsSpecimen_definitionsRoute =
@@ -2847,8 +2861,10 @@ export interface FileRoutesByFullPath {
   "/facility/$facilityId/settings/product": typeof AppFacilityFacilityIdSettingsProductRouteWithChildren;
   "/facility/$facilityId/settings/product_knowledge": typeof AppFacilityFacilityIdSettingsProduct_knowledgeRouteWithChildren;
   "/facility/$facilityId/settings/questionnaires": typeof AppFacilityFacilityIdSettingsQuestionnairesRouteWithChildren;
+  "/facility/$facilityId/settings/rates": typeof AppFacilityFacilityIdSettingsRatesRoute;
   "/facility/$facilityId/settings/referrals": typeof AppFacilityFacilityIdSettingsReferralsRoute;
   "/facility/$facilityId/settings/responses": typeof AppFacilityFacilityIdSettingsResponsesRoute;
+  "/facility/$facilityId/settings/setup": typeof AppFacilityFacilityIdSettingsSetupRoute;
   "/facility/$facilityId/settings/specimen_definitions": typeof AppFacilityFacilityIdSettingsSpecimen_definitionsRouteWithChildren;
   "/facility/$facilityId/settings/tag_config": typeof AppFacilityFacilityIdSettingsTag_configRouteWithChildren;
   "/facility/$facilityId/settings/token_category": typeof AppFacilityFacilityIdSettingsToken_categoryRoute;
@@ -3189,8 +3205,10 @@ export interface FileRoutesByTo {
   "/facility/$facilityId/settings/general": typeof AppFacilityFacilityIdSettingsGeneralRoute;
   "/facility/$facilityId/settings/plan": typeof AppFacilityFacilityIdSettingsPlanRoute;
   "/facility/$facilityId/settings/print-templates": typeof AppFacilityFacilityIdSettingsPrintTemplatesRoute;
+  "/facility/$facilityId/settings/rates": typeof AppFacilityFacilityIdSettingsRatesRoute;
   "/facility/$facilityId/settings/referrals": typeof AppFacilityFacilityIdSettingsReferralsRoute;
   "/facility/$facilityId/settings/responses": typeof AppFacilityFacilityIdSettingsResponsesRoute;
+  "/facility/$facilityId/settings/setup": typeof AppFacilityFacilityIdSettingsSetupRoute;
   "/facility/$facilityId/settings/token_category": typeof AppFacilityFacilityIdSettingsToken_categoryRoute;
   "/facility/$facilityId/template/$": typeof AppFacilityFacilityIdTemplateSplatRoute;
   "/organization/$id/settings/referrals": typeof AppOrganizationIdSettingsReferralsRoute;
@@ -3548,8 +3566,10 @@ export interface FileRoutesById {
   "/_app/facility/$facilityId/settings/product": typeof AppFacilityFacilityIdSettingsProductRouteWithChildren;
   "/_app/facility/$facilityId/settings/product_knowledge": typeof AppFacilityFacilityIdSettingsProduct_knowledgeRouteWithChildren;
   "/_app/facility/$facilityId/settings/questionnaires": typeof AppFacilityFacilityIdSettingsQuestionnairesRouteWithChildren;
+  "/_app/facility/$facilityId/settings/rates": typeof AppFacilityFacilityIdSettingsRatesRoute;
   "/_app/facility/$facilityId/settings/referrals": typeof AppFacilityFacilityIdSettingsReferralsRoute;
   "/_app/facility/$facilityId/settings/responses": typeof AppFacilityFacilityIdSettingsResponsesRoute;
+  "/_app/facility/$facilityId/settings/setup": typeof AppFacilityFacilityIdSettingsSetupRoute;
   "/_app/facility/$facilityId/settings/specimen_definitions": typeof AppFacilityFacilityIdSettingsSpecimen_definitionsRouteWithChildren;
   "/_app/facility/$facilityId/settings/tag_config": typeof AppFacilityFacilityIdSettingsTag_configRouteWithChildren;
   "/_app/facility/$facilityId/settings/token_category": typeof AppFacilityFacilityIdSettingsToken_categoryRoute;
@@ -3910,8 +3930,10 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/product"
     | "/facility/$facilityId/settings/product_knowledge"
     | "/facility/$facilityId/settings/questionnaires"
+    | "/facility/$facilityId/settings/rates"
     | "/facility/$facilityId/settings/referrals"
     | "/facility/$facilityId/settings/responses"
+    | "/facility/$facilityId/settings/setup"
     | "/facility/$facilityId/settings/specimen_definitions"
     | "/facility/$facilityId/settings/tag_config"
     | "/facility/$facilityId/settings/token_category"
@@ -4252,8 +4274,10 @@ export interface FileRouteTypes {
     | "/facility/$facilityId/settings/general"
     | "/facility/$facilityId/settings/plan"
     | "/facility/$facilityId/settings/print-templates"
+    | "/facility/$facilityId/settings/rates"
     | "/facility/$facilityId/settings/referrals"
     | "/facility/$facilityId/settings/responses"
+    | "/facility/$facilityId/settings/setup"
     | "/facility/$facilityId/settings/token_category"
     | "/facility/$facilityId/template/$"
     | "/organization/$id/settings/referrals"
@@ -4610,8 +4634,10 @@ export interface FileRouteTypes {
     | "/_app/facility/$facilityId/settings/product"
     | "/_app/facility/$facilityId/settings/product_knowledge"
     | "/_app/facility/$facilityId/settings/questionnaires"
+    | "/_app/facility/$facilityId/settings/rates"
     | "/_app/facility/$facilityId/settings/referrals"
     | "/_app/facility/$facilityId/settings/responses"
+    | "/_app/facility/$facilityId/settings/setup"
     | "/_app/facility/$facilityId/settings/specimen_definitions"
     | "/_app/facility/$facilityId/settings/tag_config"
     | "/_app/facility/$facilityId/settings/token_category"
@@ -5702,6 +5728,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppFacilityFacilityIdSettingsQuestionnairesRouteImport;
       parentRoute: typeof AppFacilityFacilityIdSettingsRouteRoute;
     };
+    "/_app/facility/$facilityId/settings/rates": {
+      id: "/_app/facility/$facilityId/settings/rates";
+      path: "/rates";
+      fullPath: "/facility/$facilityId/settings/rates";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsRatesRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsRouteRoute;
+    };
     "/_app/facility/$facilityId/settings/referrals": {
       id: "/_app/facility/$facilityId/settings/referrals";
       path: "/referrals";
@@ -5714,6 +5747,13 @@ declare module "@tanstack/react-router" {
       path: "/responses";
       fullPath: "/facility/$facilityId/settings/responses";
       preLoaderRoute: typeof AppFacilityFacilityIdSettingsResponsesRouteImport;
+      parentRoute: typeof AppFacilityFacilityIdSettingsRouteRoute;
+    };
+    "/_app/facility/$facilityId/settings/setup": {
+      id: "/_app/facility/$facilityId/settings/setup";
+      path: "/setup";
+      fullPath: "/facility/$facilityId/settings/setup";
+      preLoaderRoute: typeof AppFacilityFacilityIdSettingsSetupRouteImport;
       parentRoute: typeof AppFacilityFacilityIdSettingsRouteRoute;
     };
     "/_app/facility/$facilityId/settings/specimen_definitions": {
@@ -7952,8 +7992,10 @@ interface AppFacilityFacilityIdSettingsRouteRouteChildren {
   AppFacilityFacilityIdSettingsProductRoute: typeof AppFacilityFacilityIdSettingsProductRouteWithChildren;
   AppFacilityFacilityIdSettingsProduct_knowledgeRoute: typeof AppFacilityFacilityIdSettingsProduct_knowledgeRouteWithChildren;
   AppFacilityFacilityIdSettingsQuestionnairesRoute: typeof AppFacilityFacilityIdSettingsQuestionnairesRouteWithChildren;
+  AppFacilityFacilityIdSettingsRatesRoute: typeof AppFacilityFacilityIdSettingsRatesRoute;
   AppFacilityFacilityIdSettingsReferralsRoute: typeof AppFacilityFacilityIdSettingsReferralsRoute;
   AppFacilityFacilityIdSettingsResponsesRoute: typeof AppFacilityFacilityIdSettingsResponsesRoute;
+  AppFacilityFacilityIdSettingsSetupRoute: typeof AppFacilityFacilityIdSettingsSetupRoute;
   AppFacilityFacilityIdSettingsSpecimen_definitionsRoute: typeof AppFacilityFacilityIdSettingsSpecimen_definitionsRouteWithChildren;
   AppFacilityFacilityIdSettingsTag_configRoute: typeof AppFacilityFacilityIdSettingsTag_configRouteWithChildren;
   AppFacilityFacilityIdSettingsToken_categoryRoute: typeof AppFacilityFacilityIdSettingsToken_categoryRoute;
@@ -8000,10 +8042,14 @@ const AppFacilityFacilityIdSettingsRouteRouteChildren: AppFacilityFacilityIdSett
       AppFacilityFacilityIdSettingsProduct_knowledgeRouteWithChildren,
     AppFacilityFacilityIdSettingsQuestionnairesRoute:
       AppFacilityFacilityIdSettingsQuestionnairesRouteWithChildren,
+    AppFacilityFacilityIdSettingsRatesRoute:
+      AppFacilityFacilityIdSettingsRatesRoute,
     AppFacilityFacilityIdSettingsReferralsRoute:
       AppFacilityFacilityIdSettingsReferralsRoute,
     AppFacilityFacilityIdSettingsResponsesRoute:
       AppFacilityFacilityIdSettingsResponsesRoute,
+    AppFacilityFacilityIdSettingsSetupRoute:
+      AppFacilityFacilityIdSettingsSetupRoute,
     AppFacilityFacilityIdSettingsSpecimen_definitionsRoute:
       AppFacilityFacilityIdSettingsSpecimen_definitionsRouteWithChildren,
     AppFacilityFacilityIdSettingsTag_configRoute:

@@ -8,6 +8,7 @@ from care.emr.models import (
     Encounter,
     FacilityLocation,
     FacilityLocationEncounter,
+    FacilityOrganization,
     Patient,
 )
 from care.facility.models import Facility
@@ -19,7 +20,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
-from care_beds import specs
+from care_beds import setup, specs
 from care_beds.beds import (
     ACTIVE,
     BOOKED,
@@ -466,6 +467,11 @@ class CategoryViewSet(BedsViewSet):
         }
         beds = list(beds_of(self.facility).select_related("parent").order_by("name"))
         wards = {bed.parent_id: bed.parent for bed in beds if bed.parent}
+        places = FacilityLocation.objects.filter(
+            facility=self.facility, mode="kind", status="active"
+        )
+        # A new ward has no beds yet, and is where the first ones are added.
+        wards |= {ward.pk: ward for ward in places.filter(form=setup.WARD)}
 
         def row(location):
             return {
@@ -474,8 +480,29 @@ class CategoryViewSet(BedsViewSet):
                 "category": links.get(location.pk),
             }
 
+        def names(rows, field="name"):
+            return [
+                {"id": str(row.external_id), "name": getattr(row, field)}
+                for row in rows.order_by(field)
+            ]
+
         return Response(
             {
+                "permissions": {
+                    "price": self.may_price(),
+                    "places": allowed(
+                        "can_create_facility_location_obj",
+                        request.user,
+                        None,
+                        self.facility,
+                    ),
+                },
+                "places": names(places.filter(form__in=setup.PLACES)),
+                "departments": names(
+                    FacilityOrganization.objects.filter(facility=self.facility).exclude(
+                        org_type="root"
+                    )
+                ),
                 "categories": [
                     specs.category_json(c)
                     for c in BedCategory.objects.filter(facility=self.facility)
@@ -499,7 +526,15 @@ class CategoryViewSet(BedsViewSet):
             }
         )
 
+    def may_price(self):
+        return allowed(
+            "can_write_facility_charge_item_definition",
+            self.request.user,
+            self.facility,
+        )
+
     def save(self, category, data):
+        had_price = category.charge_definition_id is not None
         definition = None
         if data.charge_definition:
             definition = get_object_or_404(
@@ -515,6 +550,13 @@ class CategoryViewSet(BedsViewSet):
         category.updated_by = self.request.user
         try:
             with transaction.atomic():
+                if data.price is not None:
+                    if not self.may_price():
+                        raise PermissionDenied("You may not change prices")
+                    setup.set_day_price(category, data.price, self.request.user)
+                if category.pk and not had_price:
+                    # Its first price. The days before it are not billed afterwards.
+                    category.charge_from = care_now()
                 category.save()
         except IntegrityError as exc:
             raise Conflict("There is already a category with this name") from exc
@@ -550,3 +592,41 @@ class CategoryViewSet(BedsViewSet):
             defaults={"category": category, "updated_by": request.user},
         )
         return Response({"category": str(category.external_id)})
+
+    def place_to_change(self, external_id):
+        """A ward or a bed. Other rooms are changed in the settings for places."""
+        location = get_object_or_404(
+            FacilityLocation, external_id=external_id, facility=self.facility
+        )
+        if (
+            location.form not in ("bd", setup.WARD)
+            and not beds_of(self.facility).filter(parent=location).exists()
+        ):
+            raise ValidationError("Choose a ward or a bed")
+        return location
+
+    @action(detail=False, methods=["POST"], url_path="add-beds")
+    def add_beds(self, request, *args, **kwargs):
+        data = specs.AddBedsSpec.model_validate(request.data)
+        category = None
+        if data.category:
+            category = get_object_or_404(
+                BedCategory, external_id=data.category, facility=self.facility
+            )
+        with transaction.atomic():
+            ward, names = setup.add_beds(request, self.facility, data, category)
+        return Response({"ward": str(ward.external_id), "beds": names})
+
+    @action(detail=False, methods=["POST"])
+    def rename(self, request, *args, **kwargs):
+        data = specs.RenameSpec.model_validate(request.data)
+        with transaction.atomic():
+            setup.rename(request, self.place_to_change(data.location), data.name)
+        return Response({"name": data.name})
+
+    @action(detail=False, methods=["POST"])
+    def remove(self, request, *args, **kwargs):
+        data = specs.RemoveSpec.model_validate(request.data)
+        with transaction.atomic():
+            setup.remove(request, self.place_to_change(data.location))
+        return Response({})

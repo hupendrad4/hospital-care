@@ -9,6 +9,7 @@ import {
   FileText,
   HeartPulse,
   IdCard,
+  IndianRupee,
   LayoutDashboard,
   ListChecks,
   LucideIcon,
@@ -18,6 +19,7 @@ import {
   Package,
   Printer,
   Receipt,
+  SlidersHorizontal,
   Stethoscope,
   Syringe,
   Tags,
@@ -39,6 +41,7 @@ import useCurrentFacility from "@/pages/Facility/utils/useCurrentFacility";
 
 interface SettingsPermissions {
   canUpdateFacility: boolean;
+  canReadRates: boolean;
   canListTokenCategories: boolean;
   canReadPatientIdentifierConfig: boolean;
   canListTemplate: boolean;
@@ -63,6 +66,18 @@ interface SettingsGroup {
 const SETTINGS_GROUPS: SettingsGroup[] = [
   {
     pages: [
+      {
+        path: "settings/setup",
+        title: "hospital_setup",
+        icon: SlidersHorizontal,
+        permission: "canUpdateFacility",
+      },
+      {
+        path: "settings/rates",
+        title: "rate_list",
+        icon: IndianRupee,
+        permission: "canReadRates",
+      },
       { path: "settings/general", title: "general", icon: Building2 },
       {
         path: "settings/plan",
@@ -248,6 +263,10 @@ export function FacilitySettingsNav() {
       hasPermission,
       facility?.root_org_permissions ?? [],
     ).canUpdateFacility,
+    canReadRates: hasPermission(
+      "can_read_charge_item_definition",
+      facility?.permissions ?? [],
+    ),
   };
   const baseUrl = `/facility/${facilityId}`;
 

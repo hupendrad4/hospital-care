@@ -10,7 +10,8 @@ from rest_framework.views import APIView
 
 # Only these made-up people. The account that can do everything ("admin") must stay out of this list.
 STAFF = {
-    "admin": "care-admin",
+    # Facility Admin: may also change rates, wards, beds, medicines and staff.
+    "admin": "care-fac-admin",
     "doctor": "care-doctor",
     "nurse": "care-nurse",
     "reception": "care-reception",

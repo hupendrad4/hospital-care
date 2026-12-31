@@ -259,7 +259,7 @@ function MealDialog({
         </div>
         <Labelled
           text={t("Price of a visitor's meal")}
-          hint={t("From the hospital's price list. It is added to the patient's bill on delivery.")}
+          hint={t("From the rate list in Settings. It is added to the patient's bill on delivery.")}
         >
           {(id) => (
             <Choice

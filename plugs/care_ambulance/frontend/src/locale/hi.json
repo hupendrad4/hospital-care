@@ -127,7 +127,7 @@
   "Not in use: {{why}}": "इस्तेमाल में नहीं: {{why}}",
   "Not linked. Link a visit to put the trip on the patient's bill.": "जुड़ा नहीं है। यात्रा को मरीज़ के बिल में डालने के लिए विज़िट जोड़ें।",
   "Not on the bill yet": "अभी बिल में नहीं है",
-  "Not there? Add it to the price list first, under Billing settings.": "सूची में नहीं है? पहले बिल की सेटिंग में कीमत सूची में जोड़ें।",
+  "Not there? Add it first in Settings, Rate list. Amounts are changed there too.": "नहीं मिला? पहले सेटिंग्स, दर सूची में जोड़ें। रकम भी वहीं बदलती है।",
   "Not urgent": "जल्दी नहीं है",
   "Nothing booked for later.": "बाद के लिए कुछ बुक नहीं है।",
   "Now": "अभी",

@@ -481,9 +481,6 @@
 797	Attempted to update non-existent processing step
 801	Please grant microphone permission to record audio.
 809	Audit Information
-8597	Appointments, beds, medicines, lab reports and bills. Your whole hospital in one simple system.
-8598	Appointments, prescriptions and bills. Your whole clinic in one simple system.
-8599	Less paperwork. More patient care.
 813	Author role
 814	Show responses from authors in this role organization.
 816	Auto-fill slot duration
@@ -917,7 +914,6 @@
 1542	Are you sure you want to mark this delivery order as entered in error? All active items will be cancelled and any stock added by this order will be removed from inventory. Cancellation will fail if there is insufficient available stock. This action cannot be undone.
 1543	Delivery order not found
 1544	This request is to dispatch items from <strong>{{from}}</strong> to <strong>{{to}}</strong>.
-1548	Department
 1550	Unable to load department memberships.
 1551	Departments/Teams
 1552	Departments with access
@@ -1415,7 +1411,6 @@
 2276	{{count}} hospitals
 2278	Hospital created successfully
 2279	{{name}} has been deleted successfully.
-2280	Hospital details
 2281	Hospital for Care Support
 2282	Choose a form to record information for this hospital.
 2283	Unable to load this hospital. Please try again.
@@ -1526,7 +1521,6 @@
 2433	overlaps
 2434	Pick one
 2435	Pick one or more
-2436	Rename {{name}}
 2437	Save filter
 2438	Save current filters
 2439	Save frequently used filters for quick access.
@@ -2274,7 +2268,6 @@
 3616	now
 3620	Must be at least {{min}}
 3622	Number of slots:
-3623	Nurse
 3624	Nutrition
 3625	Nutritional Product
 3626	Nutritional Product Administration Record
@@ -2967,7 +2960,6 @@
 4640	Unable to update this referral. Please try again.
 4641	Referral updated
 4642	Upload and share
-4643	Upload file
 4644	Upload a file and share it with people who can access this referral.
 4645	View referral
 4646	View all referrals

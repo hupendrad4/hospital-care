@@ -42,7 +42,7 @@
   "Food allergy: {{list}}": "खाने की एलर्जी: {{list}}",
   "Food choice": "खाने की पसंद",
   "For someone staying with the patient. It is not the patient's own meal.": "मरीज़ के साथ रहने वाले के लिए। यह मरीज़ का खाना नहीं है।",
-  "From the hospital's price list. It is added to the patient's bill on delivery.": "अस्पताल की कीमत सूची से। खाना देने पर मरीज़ के बिल में जुड़ता है।",
+  "From the rate list in Settings. It is added to the patient's bill on delivery.": "सेटिंग्स की दर सूची से। खाना पहुँचने पर मरीज़ के बिल में जुड़ता है।",
   "From {{start}} until you end it": "{{start}} से, जब तक आप समाप्त न करें",
   "From {{start}} until {{end}}": "{{start}} से {{end}} तक",
   "From {{time}}": "{{time}} से",

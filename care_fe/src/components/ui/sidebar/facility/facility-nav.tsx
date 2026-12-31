@@ -157,7 +157,7 @@ function generateFacilityLinks(
     {
       id: "facility.settings",
       name: t("settings"),
-      url: `${baseUrl}/settings/general`,
+      url: `${baseUrl}/settings/setup`,
       icon: <FacilitySidebarIcon name="settings" />,
     },
   ];

@@ -6,6 +6,8 @@ import { expect, test } from "tests/test";
 test.use({ storageState: "tests/.auth/user.json" });
 
 const SETTINGS_DESTINATIONS = [
+  ["Hospital setup", "/settings/setup"],
+  ["Rate list", "/settings/rates"],
   ["General", "/settings/general"],
   ["Departments", "/settings/departments"],
   ["Questionnaires", "/settings/questionnaires"],
@@ -87,14 +89,14 @@ test.describe("Facility settings navigation", () => {
       });
       await expect(settingsLink).toHaveAttribute(
         "href",
-        `${facilityPath}/settings/general`,
+        `${facilityPath}/settings/setup`,
       );
       await expect(
         sidebar.getByRole("button", { name: "Settings", exact: true }),
       ).toHaveCount(0);
       await settingsLink.click();
-      await expect(page).toHaveURL(`${facilityPath}/settings/general`);
-      await expectCurrentSettingsPage(page, "General");
+      await expect(page).toHaveURL(`${facilityPath}/settings/setup`);
+      await expectCurrentSettingsPage(page, "Hospital setup");
 
       const breadcrumb = settingsHeader(page).getByRole("navigation", {
         name: "breadcrumb",
@@ -125,11 +127,12 @@ test.describe("Facility settings navigation", () => {
         ).toHaveCount(0);
       }
       await expect(
-        sidebar.getByRole("link", { name: "General", exact: true }),
+        sidebar.getByRole("link", { name: "Hospital setup", exact: true }),
       ).toHaveAttribute("aria-current", "page");
     });
 
     await test.step("General provides a Responses entry point", async () => {
+      await sidebar.getByRole("link", { name: "General", exact: true }).click();
       const forms = page.locator('[data-cy="facility-forms"]');
       await expect(
         forms.getByRole("button", { name: /^Submit forms/ }),
@@ -167,7 +170,7 @@ test.describe("Facility settings navigation", () => {
         sidebar.getByRole("link", { name: "General", exact: true }),
       ).toBeVisible();
       await expect(
-        sidebar.getByRole("link", { name: "Back to facility", exact: true }),
+        sidebar.getByRole("link", { name: "Back to hospital", exact: true }),
       ).toBeVisible();
       await expect(
         sidebar.locator('[data-sidebar="header"]'),
@@ -202,7 +205,7 @@ test.describe("Facility settings navigation", () => {
       await expect(toggle).toHaveAttribute("aria-expanded", "true");
       await expect(sidebar).toBeInViewport({ ratio: 1 });
       await expect(
-        sidebar.getByRole("link", { name: "Back to facility", exact: true }),
+        sidebar.getByRole("link", { name: "Back to hospital", exact: true }),
       ).toBeVisible();
       await expect
         .poll(() =>
@@ -271,7 +274,7 @@ test.describe("Facility settings navigation", () => {
       await page.reload();
       await expectCurrentSettingsPage(page, "Templates");
       await sidebar
-        .getByRole("link", { name: "Back to facility", exact: true })
+        .getByRole("link", { name: "Back to hospital", exact: true })
         .click();
       await expect(page).toHaveURL(`${facilityPath}/overview`);
       await expect(settingsHeader(page)).toHaveCount(0);
@@ -320,13 +323,13 @@ test.describe("Facility settings navigation", () => {
       );
       await configurations.click();
       await page
-        .getByRole("menuitem", { name: "Edit Facility Details", exact: true })
+        .getByRole("menuitem", { name: "Edit Hospital Details", exact: true })
         .click();
       const editor = page.getByRole("dialog", {
-        name: "Edit Facility",
+        name: "Edit Hospital",
         exact: true,
       });
-      const name = editor.getByRole("textbox", { name: "Facility Name" });
+      const name = editor.getByRole("textbox", { name: "Hospital Name" });
       await expect(name).toHaveValue(facilityName);
       const unsavedName = `Unsaved facility edit ${Date.now()}`;
       await name.fill(unsavedName);
@@ -334,7 +337,7 @@ test.describe("Facility settings navigation", () => {
       await failedResponse;
       await expect(
         page.getByText(
-          "Unable to refresh facility details. Please try again.",
+          "Unable to refresh hospital details. Please try again.",
           {
             exact: true,
           },
@@ -363,8 +366,8 @@ test.describe("Facility settings navigation", () => {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${facilityPath}/settings`);
-    await expect(page).toHaveURL(`${facilityPath}/settings/general`);
-    await expectCurrentSettingsPage(page, "General");
+    await expect(page).toHaveURL(`${facilityPath}/settings/setup`);
+    await expectCurrentSettingsPage(page, "Hospital setup");
     const toggle = settingsHeader(page).getByRole("button", {
       name: "Toggle Sidebar",
       exact: true,
@@ -376,7 +379,7 @@ test.describe("Facility settings navigation", () => {
       await toggle.click();
       await expect(drawer).toBeVisible();
       await expect(
-        drawer.getByRole("link", { name: "General", exact: true }),
+        drawer.getByRole("link", { name: "Hospital setup", exact: true }),
       ).toHaveAttribute("aria-current", "page");
       await drawer
         .getByRole("button", { name: "Billing", exact: true })
@@ -412,7 +415,7 @@ test.describe("Facility settings navigation", () => {
       );
       await toggle.click();
       await drawer
-        .getByRole("link", { name: "Back to facility", exact: true })
+        .getByRole("link", { name: "Back to hospital", exact: true })
         .click();
       await expect(drawer).toBeHidden();
       await expect(page).toHaveURL(`${facilityPath}/overview`);
